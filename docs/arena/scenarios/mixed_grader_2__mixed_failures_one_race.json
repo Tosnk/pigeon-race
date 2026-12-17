@@ -1,0 +1,92 @@
+{
+ "name": "mixed_failures_one_race",
+ "source": "arena p4 mixed_grader#2 (deepseek), expected recomputed by oracle.py",
+ "category": "mixed_grader",
+ "trap": "A naive implementation that accepts the later duplicate updates L2's arrival to 08:31; one that ignores the late clock_check or requires it before the arrival drops UA-003; one that doesn't union ring_replaced misses UA-002; one that doesn't skip pre-release entries includes UA-001.",
+ "race_id": "R1",
+ "events": [
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "UA-002B",
+   "clock": "2026-06-01T08:30:00Z"
+  },
+  {
+   "type": "ring_replaced",
+   "old_ring": "UA-002",
+   "new_ring": "UA-002B"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "UA-001",
+   "clock": "2026-06-01T07:50:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "UA-002B",
+   "clock": "2026-06-01T08:31:00Z"
+  },
+  {
+   "type": "race",
+   "race_id": "R1",
+   "release_at": "2026-06-01T08:00:00Z",
+   "entries": [
+    {
+     "ring": "UA-001",
+     "loft_id": "L1"
+    },
+    {
+     "ring": "UA-002",
+     "loft_id": "L2"
+    },
+    {
+     "ring": "UA-003",
+     "loft_id": "L1"
+    }
+   ],
+   "distances_m": {
+    "L1": 60000,
+    "L2": 60000
+   }
+  },
+  {
+   "type": "power_on",
+   "timer_id": "L1",
+   "seq": 2,
+   "clock": "2026-06-01T00:05:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 3,
+   "race_id": "R1",
+   "ring": "UA-003",
+   "clock": "2026-06-01T00:35:00Z"
+  },
+  {
+   "type": "clock_check",
+   "timer_id": "L1",
+   "seq": 4,
+   "clock": "2026-06-01T00:40:00Z",
+   "true_time": "2026-06-01T08:40:00Z"
+  }
+ ],
+ "expected": [
+  {
+   "ring": "UA-002",
+   "speed_m_per_min": 2000.0
+  },
+  {
+   "ring": "UA-003",
+   "speed_m_per_min": 1714.29
+  }
+ ]
+}

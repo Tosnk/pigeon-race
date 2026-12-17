@@ -1,0 +1,108 @@
+{
+ "name": "silent_loft_burst_clock_reset",
+ "source": "arena p4 silence_burst#1 (deepseek), expected recomputed by oracle.py",
+ "category": "silence_burst",
+ "trap": "A naive implementation that finalizes results on receipt or trusts L2's post-power-cut clock either drops the L2 bird as unknown, uses its pre-release or repeat entry, or fails to apply the later clock_check offset to earlier-seq arrivals in the same reset segment.",
+ "race_id": "R1",
+ "events": [
+  {
+   "type": "race",
+   "race_id": "R1",
+   "release_at": "2026-06-01T07:00:00Z",
+   "entries": [
+    {
+     "ring": "UA-26-0001",
+     "loft_id": "L1"
+    },
+    {
+     "ring": "UA-26-0002",
+     "loft_id": "L2"
+    },
+    {
+     "ring": "UA-26-0003",
+     "loft_id": "L3"
+    }
+   ],
+   "distances_m": {
+    "L1": 120000,
+    "L2": 180000,
+    "L3": 240000
+   }
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "UA-26-0001",
+   "clock": "2026-06-01T10:00:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L3",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "UA-26-0003",
+   "clock": "2026-06-01T11:00:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 3,
+   "race_id": "R1",
+   "ring": "UA-26-0002",
+   "clock": "2026-06-01T00:10:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 4,
+   "race_id": "R1",
+   "ring": "UA-26-0002",
+   "clock": "2026-06-01T00:15:00Z"
+  },
+  {
+   "type": "power_on",
+   "timer_id": "L2",
+   "seq": 2,
+   "clock": "2026-06-01T00:00:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "UA-26-0002",
+   "clock": "2026-06-01T06:50:00Z"
+  },
+  {
+   "type": "clock_check",
+   "timer_id": "L2",
+   "seq": 5,
+   "clock": "2026-06-01T00:20:00Z",
+   "true_time": "2026-06-01T12:10:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 6,
+   "race_id": "R1",
+   "ring": "UA-26-0002",
+   "clock": "2026-06-01T00:25:00Z"
+  }
+ ],
+ "expected": [
+  {
+   "ring": "UA-26-0003",
+   "speed_m_per_min": 1000.0
+  },
+  {
+   "ring": "UA-26-0001",
+   "speed_m_per_min": 666.67
+  },
+  {
+   "ring": "UA-26-0002",
+   "speed_m_per_min": 600.0
+  }
+ ]
+}

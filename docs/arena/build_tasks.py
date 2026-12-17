@@ -22,8 +22,16 @@ def answers(reps):
     tasks = []
     for q in qs:
         for k in range(reps):
-            tasks.append({"id": f"{q['id']}#{k}", "text": f"{LENSES[k % len(LENSES)]}\n\n{q['text']}"})
+            tasks.append({"id": f"{q['id']}#{k}",
+                          "text": f"{LENSES[k % len(LENSES)]}\nAnswer question {q['id']} ({q['title']}) from the question list in the system prompt. Answer only that question."})
     return tasks
+
+
+def system_with_questions():
+    """Brief + all questions, sent once per batch as --system."""
+    qs = json.loads((HERE / "prompts" / "questions.json").read_text())
+    body = "\n\n".join(f"### {q['id']}: {q['title']}\n{q['text']}" for q in qs)
+    return (HERE / "prompts" / "system.md").read_text() + "\n\n## Question list\n\n" + body + "\n"
 
 
 def main():
@@ -31,6 +39,7 @@ def main():
     ap.add_argument("kind", choices=["answers"]); ap.add_argument("--reps", type=int, default=20)
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
+    (HERE / "prompts" / "system_answers.md").write_text(system_with_questions())
     tasks = answers(a.reps)
     p = pathlib.Path(a.out); p.parent.mkdir(parents=True, exist_ok=True)
     data = json.dumps(tasks, ensure_ascii=False, indent=1)

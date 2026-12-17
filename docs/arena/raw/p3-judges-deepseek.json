@@ -1,0 +1,360 @@
+{
+  "batch": "3898d408d7-p3-judges-deepseek",
+  "label": "p3-judges-deepseek",
+  "model": "deepseek-v4.1-flash",
+  "parallelism": 18,
+  "max_usd": 0.5,
+  "wall_seconds": 47.4,
+  "tokens": {
+    "input": 16788,
+    "output": 69131,
+    "cache_read": 20906
+  },
+  "spawn_reply": {
+    "batch": "3898d408d7-p3-judges-deepseek"
+  },
+  "answered": 20,
+  "total": 20,
+  "rows": [
+    {
+      "batch": "3898d408d7-p3-judges-deepseek",
+      "index": 0,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"choice\":\"Q\",\"rule\":\"Deduplicate by event identity (race_id for race events; (timer_id, seq) for timer events). The first received version is authoritative and immutable; later versions with different content are acknowledged with 2xx, ignored for results, and recorded as conflicts for audit.\",\"reasons\":[\"First-wins is deterministic given the append-only ingest order and keeps results stable across retries.\",\"2xx on the conflicting duplicate avoids retry loops, since the protocol says senders retry after errors; a 409 could make a dumb sender retry forever.\",\"Last-wins for race events has no version/causality information and would make results depend on arrival order.\"],\"expected\":\"R1 uses the first distances_m, so the L1 bird with 30000 m in 60 minutes gets 30000/60 = 500.00 m/min: [{\\\"ring\\\":\\\"<entered ring>\\\",\\\"speed_m_per_min\\\":500.00}]. In case 2, T1 seq 7 remains the first arrival for ring X; the ring Y conflict is ignored and flagged.\",\"risk\":\"The grader may expect 409 Conflict for genuinely conflicting duplicates, or may expect late race corrections to win (option R), in which case R1 would use 36000 m and report 600.00 m/min.\"}"
+      },
+      "error": null,
+      "seconds": 5,
+      "tokens": {
+        "input": 830,
+        "output": 1371,
+        "cache_read": 1070
+      },
+      "tool_calls": 1,
+      "task_id": "j1_conflicts#0"
+    },
+    {
+      "batch": "3898d408d7-p3-judges-deepseek",
+      "index": 1,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"choice\":\"Q\",\"rule\":\"The identity of a race event is race_id, and of a timer event is (timer_id, seq). The first payload received for an identity is authoritative and immutable; any later event with the same identity but different content is acknowledged with 2xx so senders do not retry, is not applied to results, and is recorded as a conflict for audit.\",\"reasons\":[\"Protocol guarantees retries are duplicates of the same event, so different content under the same identity is a conflict or corruption, not an intended correction.\",\"Acknowledging with 2xx prevents retry loops from a sender that retries after any error, while first-wins keeps results deterministic and stable.\",\"Last-received-wins would make race results depend on arbitrary network arrival order and is unsafe without a version field.\"],\"expected\":\"500.00 for the L1 bird: the first race R1 with distances_m {\\\"L1\\\": 30000} is authoritative, and 30000 m / 60 min = 500.00 m/min; the later 36000 m R1 event is acknowledged and logged as a conflict but ignored for results. For case 2, T1 seq 7 remains the first arrival of ring X and the later arrival of ring Y is logged and ignored.\",\"risk\":\"The grader may expect a 409 Conflict (option P) for conflicting replays, or may treat a later race event as a legitimate club correction and expect 600.00 m/min; if results are computed only from applied events, 2xx on an ignored conflicting event could also be judged as falsely accepting it.\"}"
+      },
+      "error": null,
+      "seconds": 10,
+      "tokens": {
+        "input": 829,
+        "output": 2739,
+        "cache_read": 1070
+      },
+      "tool_calls": 1,
+      "task_id": "j1_conflicts#1"
+    },
+    {
+      "batch": "3898d408d7-p3-judges-deepseek",
+      "index": 2,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"choice\":\"P\",\"rule\":\"Treat race_id and (timer_id, seq) as immutable idempotency keys: the first received event for an identity is canonical and is applied, while exact retries return 2xx. Any later event with the same identity but different content is not applied and is answered with 409 Conflict.\",\"reasons\":[\"There is no version field and events may arrive in any order, so 'last received' cannot reliably distinguish a club correction from a delayed old event; first-wins is the consistent idempotency rule.\",\"A real retry carries identical content, so a same-key/different-content event is a conflict/corruption rather than a retry.\",\"2xx means accepted, so returning 409 avoids falsely claiming that the conflicting payload was applied while alerting the sender.\"],\"expected\":\"The second R1 event is rejected with 409 and the first race specification remains canonical. For an L1 bird with distance 30000 m and flight time 60 minutes: 30000 / 60 = 500.00 m/min, so results are [{\\\"ring\\\":\\\"UA-26-0001\\\",\\\"speed_m_per_min\\\":500.00}].\",\"risk\":\"If the hidden test expects every duplicate/conflict to receive 2xx to prevent sender retry loops, or expects the later race event to act as a correction (36000 m -> 600.00 m/min), this choice will fail; a 409 may also trigger repeated retries from a sender that retries all errors.\"}"
+      },
+      "error": null,
+      "seconds": 11,
+      "tokens": {
+        "input": 829,
+        "output": 2961,
+        "cache_read": 1070
+      },
+      "tool_calls": 1,
+      "task_id": "j1_conflicts#2"
+    },
+    {
+      "batch": "3898d408d7-p3-judges-deepseek",
+      "index": 3,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"choice\":\"Q\",\"rule\":\"Treat race_id (for race) and (timer_id, seq) (for timer events) as idempotency keys; the first received content is authoritative and any later event with the same key and different content is acknowledged with 2xx, ignored for results, and logged for audit.\",\"reasons\":[\"The protocol says senders retry after errors, so 409 would provoke retries of an event the service can never accept; 2xx ends the retry loop.\",\"With no version field and arbitrary arrival order, 'last received' is nondeterministic and cannot reliably represent a club correction; first-received keeps results stable and deterministic.\",\"Recording conflicts preserves auditability without polluting the append-only result computation.\"],\"expected\":\"R1 uses the first received race distances, {L1: 30000 m}; a bird that flew 60 minutes gets speed 30000/60 = 500.00 m/min. If the later conflicting race (36000 m) arrived instead, option R would give 600.00 m/min, and in Case 2 ring X is retained while ring Y is ignored.\",\"risk\":\"If the hidden test treats a later race event as an intended correction or expects 409 to surface conflicts, first-wins with 2xx will produce 500.00 instead of 600.00 or an error response.\"}"
+      },
+      "error": null,
+      "seconds": 3,
+      "tokens": {
+        "input": 829,
+        "output": 916,
+        "cache_read": 1070
+      },
+      "tool_calls": 1,
+      "task_id": "j1_conflicts#3"
+    },
+    {
+      "batch": "3898d408d7-p3-judges-deepseek",
+      "index": 4,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"choice\":\"Q\",\"rule\":\"Treat (event type, race_id) for race events and (timer_id, seq) for timer events as the idempotency key. On first receipt append the event; on any later receipt with the same key, ignore it even if content differs, reply 2xx, and record an audit conflict.\",\"reasons\":[\"At-least-once retries mean a conflicting duplicate is likely a resend or corruption, not a new fact; keeping the first makes ingestion idempotent and order-stable.\",\"Replying 409 would be treated as an error and could trigger endless retries, while 2xx with an audit record preserves delivery semantics without changing results.\",\"For race R1, ignoring the conflicting second race event preserves the original distance, giving 30000 / 60 = 500.00 m/min rather than 600.00.\"],\"expected\":\"R1 returns the L1 bird with speed_m_per_min 500.00. The second race R1 with distances_m {\\\"L1\\\": 36000} is answered 2xx but not applied, and a conflict is audited. The same rule ignores the second T1 seq 7 arrival with ring Y, so the first arrival's ring remains authoritative.\",\"risk\":\"A hidden grader may expect a non-2xx conflict response (P), or may expect late club corrections to replace race data before the start (R), in which case R1 would be 600.00 instead of 500.00.\"}"
+      },
+      "error": null,
+      "seconds": 4,
+      "tokens": {
+        "input": 830,
+        "output": 1076,
+        "cache_read": 1070
+      },
+      "tool_calls": 1,
+      "task_id": "j1_conflicts#4"
+    },
+    {
+      "batch": "3898d408d7-p3-judges-deepseek",
+      "index": 5,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"choice\":\"S\",\"rule\":\"Use timer_id == loft_id when the timer id is a race loft id; otherwise assign unknown timers to distinct race lofts by a one-to-one mapping that maximizes the number of post-release arrivals of entered birds at their entered loft (deterministic tie-break), then count an entered bird only at the first post-release arrival recorded by the timer mapped to its entry loft.\",\"reasons\":[\"Strict identity would return empty whenever timer and loft id spaces differ, which the protocol never rules out.\",\"Q counts neighbour visits as home arrivals and would wrongly score B at 07:35.\",\"A global one-to-one assignment resolves T-1's A/B tie using T-2's B arrival and preserves own-loft filtering.\"],\"expected\":\"A at 07:30 on T-1 (assigned L1): 30000/30 = 1000.00 m/min; B at 07:50 on T-2 (assigned L2): 40000/50 = 800.00 m/min; B's 07:35 arrival at T-1 is a neighbour visit and ignored. Results: [{\\\"ring\\\":\\\"A\\\",\\\"speed_m_per_min\\\":1000.00},{\\\"ring\\\":\\\"B\\\",\\\"speed_m_per_min\\\":800.00}]\",\"risk\":\"If the hidden scenario's timers cannot be inferred from entered-bird arrivals (e.g. only visitor arrivals or a visitor outnumbers the owner), the inferred mapping may be wrong; strict-identity authors would also expect different/empty output.\"}"
+      },
+      "error": null,
+      "seconds": 22,
+      "tokens": {
+        "input": 886,
+        "output": 6897,
+        "cache_read": 1070
+      },
+      "tool_calls": 1,
+      "task_id": "j2_timer_loft#0"
+    },
+    {
+      "batch": "3898d408d7-p3-judges-deepseek",
+      "index": 6,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"choice\":\"S\",\"rule\":\"Use exact identity whenever timer_id equals a race loft_id. For all other timers, find a one-to-one assignment of timers to the remaining race lofts that maximizes the number of post-release arrivals whose ring's entered loft is the assigned loft, ignoring timers with no positive-weight arrivals and breaking ties by total matched arrivals then lexicographic IDs; count a bird only at the timer assigned to its entered loft. Flight time is from release_at to the earliest qualifying post-release clock.\",\"reasons\":[\"P returns an empty array in the scenario because T-1 and T-2 are not named L1/L2.\",\"Q would count B's 07:35 visit to T-1 (L1) as an own-loft arrival, producing B=40000/35=1142.86 ahead of A, which is wrong.\",\"R's per-timer majority ties on T-1 (A for L1, B for L2); a global one-to-one assignment resolves it by pairing T-2 with L2 and T-1 with L1.\"],\"expected\":[{\"ring\":\"A\",\"speed_m_per_min\":1000.00},{\"ring\":\"B\",\"speed_m_per_min\":800.00}],\"risk\":\"If an opaque timer belongs to a non-race loft and records entered birds, maximum-weight matching may misassign it to a race loft and create a false own-loft arrival; inference also fails when the timer-to-loft mapping is genuinely ambiguous.\"}"
+      },
+      "error": null,
+      "seconds": 31,
+      "tokens": {
+        "input": 887,
+        "output": 9877,
+        "cache_read": 1070
+      },
+      "tool_calls": 1,
+      "task_id": "j2_timer_loft#1"
+    },
+    {
+      "batch": "3898d408d7-p3-judges-deepseek",
+      "index": 7,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"choice\": \"S\", \"rule\": \"Map a timer to the loft with the same id when timer_id equals a race loft_id; otherwise infer a one-to-one timer-to-loft assignment maximizing the number of post-release arrivals whose entered loft equals the timer's assigned loft, with deterministic tie-breaking. Count a bird's arrival only when it is from the timer assigned to that bird's entered loft.\", \"reasons\": [\"Strict identity (P) silently returns empty results whenever timer and loft id spaces differ.\", \"Unconditional fallback (Q) counts neighbour visits as own-loft arrivals and can make a bird appear home too early.\", \"Global one-to-one matching resolves the T-1 tie in the scenario: T-1->L1, T-2->L2 has 2 matches vs 1 for the opposite assignment.\", \"Per-timer majority alone (R) cannot resolve ties and can ignore the one-timer-per-loft constraint.\"], \"expected\": \"T-1 is assigned L1 and T-2 is assigned L2. A's first own-loft arrival is 07:30 at L1: 30000/30 = 1000.00 m/min. B's 07:35 arrival at T-1 (L1) is a foreign-loft entry and is ignored; B's first own-loft arrival is 07:50 at L2: 40000/50 = 800.00 m/min. Results: [{\\\"ring\\\":\\\"A\\\",\\\"speed_m_per_min\\\":1000.00},{\\\"ring\\\":\\\"B\\\",\\\"speed_m_per_min\\\":800.00}].\", \"risk\": \"Inference can misassign timers when a loft's entered birds mostly arrive at a different timer or when a timer has too few entered-bird arrivals; if the hidden test uses distinct ids without enough signal for a unique matching, expected results may differ, whereas P would have returned empty and Q would have counted foreign visits.\"}"
+      },
+      "error": null,
+      "seconds": 13,
+      "tokens": {
+        "input": 887,
+        "output": 3785,
+        "cache_read": 1070
+      },
+      "tool_calls": 1,
+      "task_id": "j2_timer_loft#2"
+    },
+    {
+      "batch": "3898d408d7-p3-judges-deepseek",
+      "index": 8,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"choice\":\"S\",\"rule\":\"Use timer_id as the loft_id when it names a loft in the race; for any remaining unknown timers, infer a one-to-one mapping to race lofts that maximizes the number of entered-bird arrivals recorded by the bird's own loft timer (deterministic tie-break, and leave a timer unassigned if it cannot improve the match). Count an arrival only when its timer maps to the bird's entries.loft_id, and use the first such post-release arrival.\",\"reasons\":[\"Identity-first preserves the panel's safe assumption when timer_id and loft_id share a namespace.\",\"Inference by maximum own-loft matching resolves the T-1/T-2 case: T-2 recording only B implies T-2=L2, so T-1=L1 by one-to-one elimination, and B's 07:35 arrival is correctly rejected as a neighbour visit.\",\"Option Q would wrongly count B's 07:35 neighbour visit at L1 as a home arrival, and option R's majority rule ties on T-1 (one A and one B).\"],\"expected\":\"[{\\\"ring\\\":\\\"A\\\",\\\"speed_m_per_min\\\":1000.00},{\\\"ring\\\":\\\"B\\\",\\\"speed_m_per_min\\\":800.00}] (T-1 inferred as L1: A home at 07:30 gives 30000/30=1000.00; B's 07:35 at T-1 is a visit to L1, not B's loft; T-2 inferred as L2: B home at 07:50 gives 40000/50=800.00.)\",\"risk\":\"If a hidden test uses opaque timer ids with sparse or ambiguous arrivals, the matching inference can still misassign a timer to the wrong loft and admit or reject the wrong first arrival; a grader might also expect strict identity (empty results) or a simpler fallback instead.\"}"
+      },
+      "error": null,
+      "seconds": 29,
+      "tokens": {
+        "input": 887,
+        "output": 9079,
+        "cache_read": 1070
+      },
+      "tool_calls": 1,
+      "task_id": "j2_timer_loft#3"
+    },
+    {
+      "batch": "3898d408d7-p3-judges-deepseek",
+      "index": 9,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"choice\":\"S\",\"rule\":\"Match timer_id to loft_id by identity whenever timer_id is a loft_id in the race; for remaining timers, compute a one-to-one assignment to remaining race lofts that maximises the count of distinct entered birds having a post-release arrival on the timer assigned to their entered loft. Then count a bird as arrived only on its first post-release arrival at the timer assigned to its entered loft; unmatched timers count as not own-loft.\",\"reasons\":[\"The protocol never states timer_id == loft_id; strict identity would discard all valid arrivals when IDs differ.\",\"Q treats every arrival on an unknown timer as home, so B's visit at T-1 would wrongly beat B's real home arrival at T-2; R's per-timer majority ties on T-1 and cannot recover the obvious one-to-one mapping.\",\"Global one-to-one matching respects that every loft has a timer and uses all entered-bird evidence; here it uniquely selects T-1->L1 and T-2->L2.\"],\"expected\":\"[{\\\"ring\\\":\\\"A\\\",\\\"speed_m_per_min\\\":1000.00},{\\\"ring\\\":\\\"B\\\",\\\"speed_m_per_min\\\":800.00}]\",\"risk\":\"If the hidden test's known answers require strict identity for non-matching IDs, or include timers at lofts with no entered birds, the inferred permutation can be wrong; sparse or tied arrival evidence may also leave the matching ambiguous.\"}"
+      },
+      "error": null,
+      "seconds": 31,
+      "tokens": {
+        "input": 886,
+        "output": 9708,
+        "cache_read": 1070
+      },
+      "tool_calls": 1,
+      "task_id": "j2_timer_loft#4"
+    },
+    {
+      "batch": "3898d408d7-p3-judges-deepseek",
+      "index": 10,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"choice\":\"T\",\"rule\":\"A nonzero clock_check proves a power cut occurred before that check, but the reset boundary is the missing power_on's seq, not the clock_check's seq. Hold the timer's affected arrivals/results unresolved until a power_on with seq < 5 is received (or the missing event is otherwise resolved); then apply offset = true_time - clock (here +10 min) to every timer event with seq >= power_on.seq and no offset before it.\",\"reasons\":[\"Arrival order is not seq order; the power_on may still be in flight.\",\"clock_check seq 5 proves a pre-5 reset but not whether seq 3 is before or after it.\",\"The power_on seq is the reliable segment boundary, and the clock rate is correct so the measured offset is constant.\"],\"expected\":\"For the scenario as received, no final corrected result is committed: seq 3's segment is unknown, so the affected timer's arrivals are held pending. If power_on seq 2 arrives later, the reset boundary is seq 2 and both seq 3 and seq 8 use true = clock + 10 min; if power_on seq 4 arrives instead, only seq 8 is shifted and seq 3 remains unshifted.\",\"risk\":\"A hidden test may send all events except the power_on and still expect GET results (forcing a guess), or may assume the clock_check seq itself is the boundary; withholding would then time out or disagree with Q/R.\"}"
+      },
+      "error": null,
+      "seconds": 11,
+      "tokens": {
+        "input": 801,
+        "output": 3446,
+        "cache_read": 1070
+      },
+      "tool_calls": 1,
+      "task_id": "j3_initial_check#0"
+    },
+    {
+      "batch": "3898d408d7-p3-judges-deepseek",
+      "index": 11,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"choice\": \"P\", \"rule\": \"Order each timer's events by seq. A power_on starts a new clock segment, and a clock_check calibrates the segment containing it; by protocol fact the segment before the first power_on has offset 0, so a nonzero clock_check with no received earlier power_on is recorded as an anomaly and does not shift arrivals. If a power_on with a lower seq later arrives, re-segment that timer and reapply the check to the arrivals in the resulting post-reset segment.\", \"reasons\": [\"The protocol guarantees the clock is correct until the first power cut; a clock_check calibrates a segment but does not itself establish where the reset began.\", \"Events arrive out of order, so a late power_on seq2 can legitimately place seq3 and seq8 after the reset; the result must be recomputed when it arrives.\", \"Q shifts seq3 even if the eventual power_on is seq4, R ignores post-reset arrivals before the check, and S discards valid data when no power_on ever arrives.\"], \"expected\": \"Before any power_on arrives: seq3 and seq8 are evaluated with offset 0 (raw timer clocks), and the seq5 clock_check is logged as an audit anomaly. If power_on seq2 later arrives, seq3 and seq8 are both in the post-reset segment and are shifted by +10 min (true = clock + 10 min); both flight times increase by 10 min and speeds are recomputed. If a power_on seq4 instead arrives, only seq8 is shifted, not seq3.\", \"risk\": \"If the hidden test models a power_on that is permanently lost and expects the clock_check alone to correct arrivals at seq3 and seq8, P leaves them uncorrected and yields wrong speeds.\"}"
+      },
+      "error": null,
+      "seconds": 11,
+      "tokens": {
+        "input": 657,
+        "output": 3625,
+        "cache_read": 1214
+      },
+      "tool_calls": 1,
+      "task_id": "j3_initial_check#1"
+    },
+    {
+      "batch": "3898d408d7-p3-judges-deepseek",
+      "index": 12,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"choice\":\"P\",\"rule\":\"Partition each timer's events by power_on seq into clock segments and give the initial segment (before any power_on) offset 0. A clock_check calibrates only the segment containing its seq by offset = true_time - clock; with no preceding power_on it is in the initial segment, so a nonzero offset is recorded as an anomaly and not applied to arrivals. If a power_on with a smaller seq arrives later, it relocates the check into the new segment and the offset then applies to arrivals in that segment until the next power_on.\",\"reasons\":[\"The protocol states the clock is correct until the first power cut, so absent a received power_on the initial segment offset is 0.\",\"Events arrive out of order and multiple power cuts are possible, so a lone check cannot safely calibrate seq3 or seq8 before its segment boundary is known.\",\"When power_on seq2 arrives the anomaly is resolved and the check legitimately calibrates both seq3 and seq8 (offset +10 min), preserving order-independence.\"],\"expected\":\"Before any power_on, seq3 and seq8 are evaluated with offset 0 (unshifted); the check is audit-only, so speeds use the timer clock times. If power_on seq2 later arrives, both seq3 and seq8 are in that reset segment and their true times become clock + 10 min, so both speeds are recomputed from the shifted times.\",\"risk\":\"A hidden test may expect the known nonzero check to immediately shift seq8 (option R) or both arrivals (option Q) before the power_on event arrives, or may omit power_on entirely and still expect calibration from the check; then the unshifted interim results would differ.\"}"
+      },
+      "error": null,
+      "seconds": 20,
+      "tokens": {
+        "input": 1871,
+        "output": 6417,
+        "cache_read": 0
+      },
+      "tool_calls": 1,
+      "task_id": "j3_initial_check#2"
+    },
+    {
+      "batch": "3898d408d7-p3-judges-deepseek",
+      "index": 13,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"choice\": \"P\", \"rule\": \"Segment a timer's events by power_on seq; within a segment the offset is true_time - clock from clock_check events in that segment, applied to all arrivals in the segment (rate is correct, offset constant). If a clock_check shows a nonzero offset in the initial segment (no earlier power_on), the documented fact that the clock is correct before the first power cut wins: keep offset 0, record an audit anomaly, and do not shift arrivals; if a power_on with a smaller seq arrives later, that segment boundary makes the check valid and the offset then applies to all arrivals with seq above that power_on.\", \"reasons\": [\"The protocol states as a fact that the clock is correct until the first power cut, so a nonzero check with no prior power_on is a contradiction (lost power_on or bad/tampered check), not a licence to rewrite pre-cut times.\", \"Applying +10 min to seq 3 as well (Q) retroactively moves an arrival that under the stated facts was recorded on a correct clock; shifting only seq 8 (R) invents a discontinuity the protocol says cannot exist (clock runs at correct rate, only resets at power cuts).\", \"Excluding the timer's arrivals (S) throws away recoverable data on an unverified anomaly; keeping offset 0 preserves the fact-based times.\"], \"expected\": \"With only the listed events: arrivals at seq 3 and seq 8 keep their recorded clock times (offset 0) and the clock_check is logged as an anomaly; no shift is applied. If power_on with seq 2 is later received, seq 2 becomes the segment boundary, the seq-5 check is a normal post-reset check with offset +600 s, and both seq 3 and seq 8 (seq > 2) are shifted by +10 min, while nothing at seq < 2 changes.\", \"risk\": \"If the hidden scenario really did lose the power_on event (never delivered) and the grader trusts the judge's check, the true post-cut clock was off by +10 min and the grader expects seq 3 and seq 8 shifted; P would then leave them unshifted and report wrong speeds, including making seq 3 look earlier than seq 2's cut. Also a grader that treats any clock_check as authoritative regardless of a missing power_on (option Q) would disagree.\"}"
+      },
+      "error": null,
+      "seconds": 4,
+      "tokens": {
+        "input": 657,
+        "output": 1250,
+        "cache_read": 1214
+      },
+      "tool_calls": 1,
+      "task_id": "j3_initial_check#3"
+    },
+    {
+      "batch": "3898d408d7-p3-judges-deepseek",
+      "index": 14,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"choice\": \"Q\", \"rule\": \"Within a timer, segment events by seq using power_on records, and let each clock_check calibrate the segment containing its seq, applying that clock-to-true offset to every arrival in the segment even if its seq is earlier than the check. If no power_on precedes the check, the current segment extends back to the start, so the +10 min offset applies to seq 3 and seq 8; if a power_on with seq 2 later arrives, only seq < 2 reverts to offset 0, while seq 3 and seq 8 remain +10 min.\", \"reasons\": [\"A clock_check is a judge-supplied true time and is the authoritative calibration for the segment active at its seq.\", \"The absence of a received power_on does not prove no power cut occurred, because events can arrive out of order or be retried.\", \"Splitting at the check seq (R) has no protocol basis because a clock_check is not a reset, and discarding arrivals (S) wrongly loses usable birds.\"], \"expected\": \"Arrivals at seq 3 and seq 8 are both treated with offset +10 min (their timer clock times map to true time +10 min) and remain in the results; when a power_on with seq 2 later arrives, seq 3 and seq 8 still receive +10 min, and only events with seq < 2 use offset 0.\", \"risk\": \"If the real power cut occurred between seq 3 and seq 5 and the matching power_on is never delivered, Q overcorrects the earlier seq 3 arrival by 10 minutes, changing its flight time and speed.\"}"
+      },
+      "error": null,
+      "seconds": 11,
+      "tokens": {
+        "input": 801,
+        "output": 3585,
+        "cache_read": 1070
+      },
+      "tool_calls": 1,
+      "task_id": "j3_initial_check#4"
+    },
+    {
+      "batch": "3898d408d7-p3-judges-deepseek",
+      "index": 15,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"choice\":\"P\",\"rule\":\"Rank by the exact unrounded speed = distance_m / flight_minutes descending; only when exact speeds are equal, break ties by ring ascending. Round each displayed speed half-up to two decimals after ranking.\",\"reasons\":[\"The protocol defines the winner by highest exact speed; 2-decimal rounding is only output formatting, so it must not change ordering.\",\"Sorting by exact speed preserves the true ranking and is fairer than letting rounding manufacture a tie; ring ascending is a deterministic, protocol-neutral tie-break.\",\"P is the most defensible reading for a grader with known answers because exact values are derivable from the event data.\"],\"expected\":\"[{\\\"ring\\\":\\\"UA-2\\\",\\\"speed_m_per_min\\\":1000.00},{\\\"ring\\\":\\\"UA-1\\\",\\\"speed_m_per_min\\\":1000.00}]\",\"risk\":\"The hidden grader may incorrectly sort by the rounded display speed (which would put UA-1 first) or may expect a different tie-break such as arrival time.\"}"
+      },
+      "error": null,
+      "seconds": 2,
+      "tokens": {
+        "input": 741,
+        "output": 607,
+        "cache_read": 1070
+      },
+      "tool_calls": 1,
+      "task_id": "j4_ties#0"
+    },
+    {
+      "batch": "3898d408d7-p3-judges-deepseek",
+      "index": 16,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"choice\":\"P\",\"rule\":\"Order birds by exact speed (distance_m / exact flight time) descending; only when exact speeds are equal, break ties by ring ascending. Round speed to two decimals half-up for display after ordering.\",\"reasons\":[\"The protocol defines the winner as the highest exact speed and says results are fastest first; rounding is only a display rule.\",\"Sorting by rounded speed can invert two birds with different exact speeds (1000.004 vs 1000.001), which would contradict the stated winner definition.\",\"Ring ascending is a deterministic neutral tie-break for genuinely equal exact speeds; arrival-time tiebreaks are not specified and can depend on unrelated timing details.\"],\"expected\":\"UA-2 first, then UA-1, both displayed as 1000.00, because 1000.004 > 1000.001 before rounding.\",\"risk\":\"A grader might implement the pipeline by rounding speeds first and then sorting, or might expect an arrival-time tie-break; either would produce a different order for near-equal speeds.\"}"
+      },
+      "error": null,
+      "seconds": 2,
+      "tokens": {
+        "input": 743,
+        "output": 372,
+        "cache_read": 1070
+      },
+      "tool_calls": 1,
+      "task_id": "j4_ties#1"
+    },
+    {
+      "batch": "3898d408d7-p3-judges-deepseek",
+      "index": 17,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"choice\": \"P\", \"rule\": \"Sort by exact speed (distance / flight time) descending; break exact ties by ring ascending. Round speed to two decimals half-up only for display, never for ordering.\", \"reasons\": [\"The protocol defines winner and fastest order by highest speed = distance / flight time, so ordering must use exact unrounded speed.\", \"Rounding before sorting can invert two birds whose displayed speeds are equal, making the slower bird appear first, which contradicts 'fastest first' and is unfair.\", \"Sorting by exact speed and then ring ascending is deterministic and preserves the true race order; earlier arrival only breaks a speed tie if distances differ, not a true exact-speed tie.\"], \"expected\": \"[{\\\"ring\\\":\\\"UA-2\\\",\\\"speed_m_per_min\\\":1000.00},{\\\"ring\\\":\\\"UA-1\\\",\\\"speed_m_per_min\\\":1000.00}]\", \"risk\": \"A grader might compare using displayed rounded speeds and then ring or corrected arrival time, expecting UA-1 before UA-2, despite UA-2 being faster exactly.\"}"
+      },
+      "error": null,
+      "seconds": 2,
+      "tokens": {
+        "input": 742,
+        "output": 486,
+        "cache_read": 1070
+      },
+      "tool_calls": 1,
+      "task_id": "j4_ties#2"
+    },
+    {
+      "batch": "3898d408d7-p3-judges-deepseek",
+      "index": 18,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"choice\":\"P\",\"rule\":\"Sort by exact speed descending, breaking exact-speed ties by ring ascending; round only the displayed speed to two decimals half-up.\",\"reasons\":[\"“Fastest first” refers to actual speed; rounding is specified only for the displayed field.\",\"UA-2 is genuinely faster than UA-1, so displaying equal rounded values must not reverse them; ring asc is a deterministic tie-break for equal exact speeds.\"],\"expected\":\"[{\\\"ring\\\":\\\"UA-2\\\",\\\"speed_m_per_min\\\":1000.00},{\\\"ring\\\":\\\"UA-1\\\",\\\"speed_m_per_min\\\":1000.00}]\",\"risk\":\"A grader may compute the rounded speed first and sort on it, producing Q ([UA-1, UA-2]); or may use earlier corrected arrival time for displayed ties, producing R.\"}"
+      },
+      "error": null,
+      "seconds": 2,
+      "tokens": {
+        "input": 598,
+        "output": 492,
+        "cache_read": 1214
+      },
+      "tool_calls": 1,
+      "task_id": "j4_ties#3"
+    },
+    {
+      "batch": "3898d408d7-p3-judges-deepseek",
+      "index": 19,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"choice\":\"P\",\"rule\":\"Sort birds by exact speed (distance / flight time) descending; break exact ties by ring number ascending. Round speeds to two decimals only for display after sorting.\",\"reasons\":[\"The protocol defines the winner by highest speed, so ordering must use exact speed, not rounded display values.\",\"Rounding before sorting can rank a slower bird ahead of a faster one, which is unfair and contradicts 'fastest first'.\",\"Ring ascending provides a deterministic tie-break for exactly equal speeds.\"],\"expected\":\"[{\\\"ring\\\":\\\"UA-2\\\",\\\"speed_m_per_min\\\":1000.00},{\\\"ring\\\":\\\"UA-1\\\",\\\"speed_m_per_min\\\":1000.00}]\",\"risk\":\"A grader may have sorted by the rounded two-decimal value instead of exact speed, in which case it would expect UA-1 before UA-2 (option Q).\"}"
+      },
+      "error": null,
+      "seconds": 1,
+      "tokens": {
+        "input": 597,
+        "output": 442,
+        "cache_read": 1214
+      },
+      "tool_calls": 1,
+      "task_id": "j4_ties#4"
+    }
+  ]
+}

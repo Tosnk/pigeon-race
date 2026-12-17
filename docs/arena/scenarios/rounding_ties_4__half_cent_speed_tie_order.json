@@ -1,0 +1,95 @@
+{
+ "name": "half_cent_speed_tie_order",
+ "source": "arena p4 rounding_ties#4 (deepseek), expected recomputed by oracle.py",
+ "category": "rounding_ties",
+ "trap": "Naive half-even or binary-float rounding gives 1000.00 instead of 1000.01 for exact 1000.005, and sorting equal rounded speeds by ring instead of exact speed puts UA-26-0002 ahead of UA-26-0004; it may also fail to order the exact-speed tie UA-26-0001 before UA-26-0005.",
+ "race_id": "R1",
+ "events": [
+  {
+   "type": "race",
+   "race_id": "R1",
+   "release_at": "2026-06-01T08:00:00Z",
+   "entries": [
+    {
+     "ring": "UA-26-0001",
+     "loft_id": "L1"
+    },
+    {
+     "ring": "UA-26-0005",
+     "loft_id": "L1"
+    },
+    {
+     "ring": "UA-26-0004",
+     "loft_id": "L2"
+    },
+    {
+     "ring": "UA-26-0002",
+     "loft_id": "L3"
+    }
+   ],
+   "distances_m": {
+    "L1": 200001,
+    "L2": 250001,
+    "L3": 500001
+   }
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L3",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "UA-26-0002",
+   "clock": "2026-06-01T16:20:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 2,
+   "race_id": "R1",
+   "ring": "UA-26-0005",
+   "clock": "2026-06-01T11:20:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L3",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "UA-26-0002",
+   "clock": "2026-06-01T16:20:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "UA-26-0004",
+   "clock": "2026-06-01T12:10:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "UA-26-0001",
+   "clock": "2026-06-01T11:20:00Z"
+  }
+ ],
+ "expected": [
+  {
+   "ring": "UA-26-0001",
+   "speed_m_per_min": 1000.01
+  },
+  {
+   "ring": "UA-26-0005",
+   "speed_m_per_min": 1000.01
+  },
+  {
+   "ring": "UA-26-0004",
+   "speed_m_per_min": 1000.0
+  },
+  {
+   "ring": "UA-26-0002",
+   "speed_m_per_min": 1000.0
+  }
+ ]
+}

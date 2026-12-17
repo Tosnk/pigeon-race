@@ -1,0 +1,179 @@
+{
+ "name": "release_edges_neighbour_loft",
+ "source": "arena p4 release_edges#4 (deepseek), expected recomputed by oracle.py",
+ "category": "release_edges",
+ "trap": "A naive implementation takes the first recorded entry without excluding times <= release_at (so pre-release or exactly-at-release stamps produce bogus flight times), and lets a neighbour-loft visit count as UA-3's arrival, giving it a huge speed from the L2 stop instead of its own L3 entry; it may also miss the UA-1/UA-3 tie-break or wrongly include UA-4.",
+ "race_id": "R1",
+ "events": [
+  {
+   "type": "race",
+   "race_id": "R1",
+   "release_at": "2026-06-01T06:00:00Z",
+   "entries": [
+    {
+     "ring": "UA-1",
+     "loft_id": "L1"
+    },
+    {
+     "ring": "UA-2",
+     "loft_id": "L2"
+    },
+    {
+     "ring": "UA-3",
+     "loft_id": "L3"
+    },
+    {
+     "ring": "UA-4",
+     "loft_id": "L2"
+    }
+   ],
+   "distances_m": {
+    "L1": 12000,
+    "L2": 18000,
+    "L3": 24000
+   }
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 5,
+   "race_id": "R1",
+   "ring": "UA-2",
+   "clock": "2026-06-01T06:12:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "UA-1",
+   "clock": "2026-06-01T05:59:30Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L3",
+   "seq": 4,
+   "race_id": "R1",
+   "ring": "UA-3",
+   "clock": "2026-06-01T06:22:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "UA-4",
+   "clock": "2026-06-01T05:58:30Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 3,
+   "race_id": "R1",
+   "ring": "UA-1",
+   "clock": "2026-06-01T06:10:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L3",
+   "seq": 2,
+   "race_id": "R1",
+   "ring": "UA-3",
+   "clock": "2026-06-01T06:00:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 4,
+   "race_id": "R1",
+   "ring": "UA-3",
+   "clock": "2026-06-01T06:05:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 2,
+   "race_id": "R1",
+   "ring": "UA-1",
+   "clock": "2026-06-01T06:00:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L3",
+   "seq": 3,
+   "race_id": "R1",
+   "ring": "UA-3",
+   "clock": "2026-06-01T06:20:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 6,
+   "race_id": "R1",
+   "ring": "UA-2",
+   "clock": "2026-06-01T06:14:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 5,
+   "race_id": "R1",
+   "ring": "UA-1",
+   "clock": "2026-06-01T06:12:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L3",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "UA-3",
+   "clock": "2026-06-01T05:58:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 2,
+   "race_id": "R1",
+   "ring": "UA-2",
+   "clock": "2026-06-01T05:59:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 4,
+   "race_id": "R1",
+   "ring": "UA-9",
+   "clock": "2026-06-01T06:11:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 3,
+   "race_id": "R1",
+   "ring": "UA-2",
+   "clock": "2026-06-01T06:00:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L3",
+   "seq": 5,
+   "race_id": "R1",
+   "ring": "UA-7",
+   "clock": "2026-06-01T06:30:00Z"
+  }
+ ],
+ "expected": [
+  {
+   "ring": "UA-2",
+   "speed_m_per_min": 1500.0
+  },
+  {
+   "ring": "UA-1",
+   "speed_m_per_min": 1200.0
+  },
+  {
+   "ring": "UA-3",
+   "speed_m_per_min": 1200.0
+  }
+ ]
+}

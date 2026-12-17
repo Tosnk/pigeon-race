@@ -1,0 +1,123 @@
+{
+ "name": "release_edge_neighbour_visit",
+ "source": "arena p4 release_edges#0 (deepseek), expected recomputed by oracle.py",
+ "category": "release_edges",
+ "trap": "A naive implementation may accept the arrival exactly at release_at (or a conflicting retry that shifts it just after release), use the repeat entry, include the non-entered bird, or use UA-26-0002's visit to neighbour loft L1 as its first arrival. The rules skip all times <= release_at, keep the first received copy of (timer_id, seq), use only the bird's own loft timer, and take the first post-release entry.",
+ "race_id": "R-2026-06-01",
+ "events": [
+  {
+   "type": "race",
+   "race_id": "R-2026-06-01",
+   "release_at": "2026-06-01T07:00:00Z",
+   "entries": [
+    {
+     "ring": "UA-26-0001",
+     "loft_id": "L1"
+    },
+    {
+     "ring": "UA-26-0002",
+     "loft_id": "L2"
+    },
+    {
+     "ring": "UA-26-0003",
+     "loft_id": "L3"
+    }
+   ],
+   "distances_m": {
+    "L1": 12000,
+    "L2": 18000,
+    "L3": 24000
+   }
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 1,
+   "race_id": "R-2026-06-01",
+   "ring": "UA-26-0002",
+   "clock": "2026-06-01T07:05:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 5,
+   "race_id": "R-2026-06-01",
+   "ring": "UA-26-0001",
+   "clock": "2026-06-01T07:02:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 1,
+   "race_id": "R-2026-06-01",
+   "ring": "UA-26-0001",
+   "clock": "2026-06-01T06:59:50Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L3",
+   "seq": 1,
+   "race_id": "R-2026-06-01",
+   "ring": "UA-26-0003",
+   "clock": "2026-06-01T06:59:30Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 2,
+   "race_id": "R-2026-06-01",
+   "ring": "UA-26-0001",
+   "clock": "2026-06-01T07:00:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 3,
+   "race_id": "R-2026-06-01",
+   "ring": "UA-26-0002",
+   "clock": "2026-06-01T07:01:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L3",
+   "seq": 2,
+   "race_id": "R-2026-06-01",
+   "ring": "UA-26-0003",
+   "clock": "2026-06-01T07:00:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 4,
+   "race_id": "R-2026-06-01",
+   "ring": "UA-26-9999",
+   "clock": "2026-06-01T07:01:30Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 6,
+   "race_id": "R-2026-06-01",
+   "ring": "UA-26-0001",
+   "clock": "2026-06-01T07:02:30Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 2,
+   "race_id": "R-2026-06-01",
+   "ring": "UA-26-0001",
+   "clock": "2026-06-01T07:00:30Z"
+  }
+ ],
+ "expected": [
+  {
+   "ring": "UA-26-0001",
+   "speed_m_per_min": 6000.0
+  },
+  {
+   "ring": "UA-26-0002",
+   "speed_m_per_min": 3600.0
+  }
+ ]
+}

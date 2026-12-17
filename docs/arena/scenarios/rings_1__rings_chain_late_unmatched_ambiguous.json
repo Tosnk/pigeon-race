@@ -1,0 +1,105 @@
+{
+ "name": "rings_chain_late_unmatched_ambiguous",
+ "source": "arena p4 rings#1 (deepseek), expected recomputed by oracle.py",
+ "category": "rings",
+ "trap": "Naive code matches arrivals only by exact entered ring or one replacement hop, ignores replacements that arrive after arrivals, or picks one of two entered rings in a merged component; here C must resolve through A->B->C, E must remain unmatched because D->E was never sent, and F/G arrivals must be dropped as ambiguous.",
+ "race_id": "R1",
+ "events": [
+  {
+   "type": "race",
+   "race_id": "R1",
+   "release_at": "2026-06-01T07:00:00Z",
+   "entries": [
+    {
+     "ring": "UA-26-0001",
+     "loft_id": "L1"
+    },
+    {
+     "ring": "UA-26-0004",
+     "loft_id": "L2"
+    },
+    {
+     "ring": "UA-26-0006",
+     "loft_id": "L2"
+    },
+    {
+     "ring": "UA-26-0007",
+     "loft_id": "L2"
+    },
+    {
+     "ring": "UA-26-0008",
+     "loft_id": "L1"
+    }
+   ],
+   "distances_m": {
+    "L1": 60000,
+    "L2": 48000
+   }
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "UA-26-0003",
+   "clock": "2026-06-01T07:20:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "UA-26-0005",
+   "clock": "2026-06-01T07:10:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 2,
+   "race_id": "R1",
+   "ring": "UA-26-0008",
+   "clock": "2026-06-01T07:25:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 2,
+   "race_id": "R1",
+   "ring": "UA-26-0006",
+   "clock": "2026-06-01T07:15:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 3,
+   "race_id": "R1",
+   "ring": "UA-26-0007",
+   "clock": "2026-06-01T07:18:00Z"
+  },
+  {
+   "type": "ring_replaced",
+   "old_ring": "UA-26-0001",
+   "new_ring": "UA-26-0002"
+  },
+  {
+   "type": "ring_replaced",
+   "old_ring": "UA-26-0002",
+   "new_ring": "UA-26-0003"
+  },
+  {
+   "type": "ring_replaced",
+   "old_ring": "UA-26-0006",
+   "new_ring": "UA-26-0007"
+  }
+ ],
+ "expected": [
+  {
+   "ring": "UA-26-0001",
+   "speed_m_per_min": 3000.0
+  },
+  {
+   "ring": "UA-26-0008",
+   "speed_m_per_min": 2400.0
+  }
+ ]
+}

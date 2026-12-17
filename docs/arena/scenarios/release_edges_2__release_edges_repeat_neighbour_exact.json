@@ -1,0 +1,111 @@
+{
+ "name": "release_edges_repeat_neighbour_exact",
+ "source": "arena p4 release_edges#2 (deepseek), expected recomputed by oracle.py",
+ "category": "release_edges",
+ "trap": "A naive implementation may use arrival delivery order, accept an arrival exactly at release_at, credit a bird at a neighbour's loft, or include a non-entered bird; it would then use R1's 08:12 repeat (wrong because seq2 at 08:10 is first after release), accept R2's exact-release 08:00 entry, or use R3's 08:05 neighbour-loft entry.",
+ "race_id": "RACE-1",
+ "events": [
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 3,
+   "race_id": "RACE-1",
+   "ring": "R1",
+   "clock": "2026-06-01T08:12:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 1,
+   "race_id": "RACE-1",
+   "ring": "R1",
+   "clock": "2026-06-01T07:59:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 1,
+   "race_id": "RACE-1",
+   "ring": "R2",
+   "clock": "2026-06-01T08:00:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 2,
+   "race_id": "RACE-1",
+   "ring": "R3",
+   "clock": "2026-06-01T08:05:00Z"
+  },
+  {
+   "type": "race",
+   "race_id": "RACE-1",
+   "release_at": "2026-06-01T08:00:00Z",
+   "entries": [
+    {
+     "ring": "R1",
+     "loft_id": "L1"
+    },
+    {
+     "ring": "R2",
+     "loft_id": "L2"
+    },
+    {
+     "ring": "R3",
+     "loft_id": "L3"
+    }
+   ],
+   "distances_m": {
+    "L1": 12000,
+    "L2": 15000,
+    "L3": 18000
+   }
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 2,
+   "race_id": "RACE-1",
+   "ring": "R1",
+   "clock": "2026-06-01T08:10:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L3",
+   "seq": 1,
+   "race_id": "RACE-1",
+   "ring": "R3",
+   "clock": "2026-06-01T08:20:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 3,
+   "race_id": "RACE-1",
+   "ring": "R2",
+   "clock": "2026-06-01T08:15:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 4,
+   "race_id": "RACE-1",
+   "ring": "R9",
+   "clock": "2026-06-01T08:25:00Z"
+  }
+ ],
+ "expected": [
+  {
+   "ring": "R1",
+   "speed_m_per_min": 1200.0
+  },
+  {
+   "ring": "R2",
+   "speed_m_per_min": 1000.0
+  },
+  {
+   "ring": "R3",
+   "speed_m_per_min": 900.0
+  }
+ ]
+}

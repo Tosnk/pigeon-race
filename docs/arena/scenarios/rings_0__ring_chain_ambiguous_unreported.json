@@ -1,0 +1,105 @@
+{
+ "name": "ring_chain_ambiguous_unreported",
+ "source": "arena p4 rings#0 (deepseek), expected recomputed by oracle.py",
+ "category": "rings",
+ "trap": "A naive implementation may match rings only by direct/latest replacement, ignore replacements that arrive after arrivals, or resolve a component containing two entry rings by picking one entry. Here C reaches A only through the late A->B->C chain, E never matches D without a replacement, and the X/Y component makes X's arrival ambiguous for both entries.",
+ "race_id": "R1",
+ "events": [
+  {
+   "type": "race",
+   "race_id": "R1",
+   "release_at": "2026-06-01T07:00:00Z",
+   "entries": [
+    {
+     "ring": "A",
+     "loft_id": "L1"
+    },
+    {
+     "ring": "D",
+     "loft_id": "L1"
+    },
+    {
+     "ring": "X",
+     "loft_id": "L2"
+    },
+    {
+     "ring": "Y",
+     "loft_id": "L2"
+    },
+    {
+     "ring": "N",
+     "loft_id": "L2"
+    }
+   ],
+   "distances_m": {
+    "L1": 1200,
+    "L2": 2400
+   }
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "E",
+   "clock": "2026-06-01T07:05:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 2,
+   "race_id": "R1",
+   "ring": "C",
+   "clock": "2026-06-01T07:20:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "X",
+   "clock": "2026-06-01T07:20:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 2,
+   "race_id": "R1",
+   "ring": "N",
+   "clock": "2026-06-01T07:30:00Z"
+  },
+  {
+   "type": "ring_replaced",
+   "old_ring": "A",
+   "new_ring": "B"
+  },
+  {
+   "type": "ring_replaced",
+   "old_ring": "B",
+   "new_ring": "C"
+  },
+  {
+   "type": "ring_replaced",
+   "old_ring": "X",
+   "new_ring": "Y"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 3,
+   "race_id": "R1",
+   "ring": "B",
+   "clock": "2026-06-01T07:25:00Z"
+  }
+ ],
+ "expected": [
+  {
+   "ring": "N",
+   "speed_m_per_min": 80.0
+  },
+  {
+   "ring": "A",
+   "speed_m_per_min": 60.0
+  }
+ ]
+}

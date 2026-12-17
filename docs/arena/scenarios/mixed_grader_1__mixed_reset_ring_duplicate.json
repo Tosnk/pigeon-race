@@ -1,0 +1,125 @@
+{
+ "name": "mixed_reset_ring_duplicate",
+ "source": "arena p4 mixed_grader#1 (deepseek), expected recomputed by oracle.py",
+ "category": "mixed_grader",
+ "trap": "A naive service processes events in arrival order, lets the later conflicting duplicate overwrite the first copy, cannot resolve reset-segment arrivals from the late clock_check, and drops the new-ring arrival because the ring_replaced event arrives afterward.",
+ "race_id": "RACE-1",
+ "events": [
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 3,
+   "race_id": "RACE-1",
+   "ring": "UA-26-0001",
+   "clock": "2026-06-01T00:20:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 1,
+   "race_id": "RACE-1",
+   "ring": "UA-26-0002",
+   "clock": "2026-06-01T07:30:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L3",
+   "seq": 1,
+   "race_id": "RACE-1",
+   "ring": "UA-26-0099",
+   "clock": "2026-06-01T07:25:00Z"
+  },
+  {
+   "type": "race",
+   "race_id": "RACE-1",
+   "release_at": "2026-06-01T07:00:00Z",
+   "entries": [
+    {
+     "ring": "UA-26-0001",
+     "loft_id": "L1"
+    },
+    {
+     "ring": "UA-26-0002",
+     "loft_id": "L2"
+    },
+    {
+     "ring": "UA-26-0003",
+     "loft_id": "L3"
+    },
+    {
+     "ring": "UA-26-0004",
+     "loft_id": "L1"
+    }
+   ],
+   "distances_m": {
+    "L1": 60000,
+    "L2": 72000,
+    "L3": 50000
+   }
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 1,
+   "race_id": "RACE-1",
+   "ring": "UA-26-0001",
+   "clock": "2026-06-01T06:58:00Z"
+  },
+  {
+   "type": "power_on",
+   "timer_id": "L1",
+   "seq": 2,
+   "clock": "2026-06-01T00:00:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 1,
+   "race_id": "RACE-1",
+   "ring": "UA-26-0002",
+   "clock": "2026-06-01T07:10:00Z"
+  },
+  {
+   "type": "ring_replaced",
+   "old_ring": "UA-26-0003",
+   "new_ring": "UA-26-0099"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 1,
+   "race_id": "RACE-1",
+   "ring": "UA-26-0002",
+   "clock": "2026-06-01T07:10:00Z"
+  }
+ ],
+ "expected": [
+  {
+   "ring": "UA-26-0002",
+   "speed_m_per_min": 2400.0
+  },
+  {
+   "ring": "UA-26-0003",
+   "speed_m_per_min": 2000.0
+  }
+ ],
+ "worker_expected": [
+  {
+   "ring": "UA-26-0001",
+   "speed_m_per_min": 3000.0
+  },
+  {
+   "ring": "UA-26-0002",
+   "speed_m_per_min": 2400.0
+  },
+  {
+   "ring": "UA-26-0004",
+   "speed_m_per_min": 2400.0
+  },
+  {
+   "ring": "UA-26-0003",
+   "speed_m_per_min": 2000.0
+  }
+ ],
+ "review_note": "Worker's working cites a clock_check and an arrival seq4 that are not in its event list. Given the events as listed, L1's reset segment is unchecked, so UA-26-0001 is excluded and UA-26-0004 never arrives."
+}

@@ -1,0 +1,110 @@
+{
+ "name": "release_edges_neighbor_and_repeat",
+ "source": "arena p4 release_edges#3 (deepseek), expected recomputed by oracle.py",
+ "category": "release_edges",
+ "trap": "A naive implementation uses the earliest arrival at any loft, treats arrivals at or before release as valid, processes arrivals in receive order, and includes unentered rings; correct behavior requires own-loft seq order, skipping <= release_at, and entry-only birds.",
+ "race_id": "R1",
+ "events": [
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 4,
+   "race_id": "R1",
+   "ring": "UA-26-0003",
+   "clock": "2026-06-01T08:18:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "UA-26-0002",
+   "clock": "2026-06-01T08:00:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "UA-26-0001",
+   "clock": "2026-06-01T07:59:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 2,
+   "race_id": "R1",
+   "ring": "UA-26-0001",
+   "clock": "2026-06-01T08:10:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 2,
+   "race_id": "R1",
+   "ring": "UA-26-9999",
+   "clock": "2026-06-01T08:05:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 3,
+   "race_id": "R1",
+   "ring": "UA-26-0002",
+   "clock": "2026-06-01T08:30:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 3,
+   "race_id": "R1",
+   "ring": "UA-26-0003",
+   "clock": "2026-06-01T08:15:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 5,
+   "race_id": "R1",
+   "ring": "UA-26-0001",
+   "clock": "2026-06-01T08:20:00Z"
+  },
+  {
+   "type": "race",
+   "race_id": "R1",
+   "release_at": "2026-06-01T08:00:00Z",
+   "entries": [
+    {
+     "ring": "UA-26-0001",
+     "loft_id": "L1"
+    },
+    {
+     "ring": "UA-26-0002",
+     "loft_id": "L2"
+    },
+    {
+     "ring": "UA-26-0003",
+     "loft_id": "L1"
+    }
+   ],
+   "distances_m": {
+    "L1": 12000,
+    "L2": 9000
+   }
+  }
+ ],
+ "expected": [
+  {
+   "ring": "UA-26-0003",
+   "speed_m_per_min": 800.0
+  },
+  {
+   "ring": "UA-26-0001",
+   "speed_m_per_min": 600.0
+  },
+  {
+   "ring": "UA-26-0002",
+   "speed_m_per_min": 300.0
+  }
+ ]
+}

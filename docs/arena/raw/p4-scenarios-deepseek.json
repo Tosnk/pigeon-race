@@ -1,0 +1,700 @@
+{
+  "batch": "ca439da54f-p4-scenarios-deepseek",
+  "label": "p4-scenarios-deepseek",
+  "model": "deepseek-v4.1-flash",
+  "parallelism": 18,
+  "max_usd": 1.0,
+  "wall_seconds": 93.9,
+  "tokens": {
+    "input": 37059,
+    "output": 294895,
+    "cache_read": 57544
+  },
+  "spawn_reply": {
+    "batch": "ca439da54f-p4-scenarios-deepseek"
+  },
+  "answered": 40,
+  "total": 40,
+  "rows": [
+    {
+      "batch": "ca439da54f-p4-scenarios-deepseek",
+      "index": 0,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"name\":\"duplicates_first_copy_wins\",\"category\":\"duplicates\",\"trap\":\"A naive service lets a later conflicting copy overwrite the first (changing release, distances, clock and ring), or matches the first arrival before the late ring_replaced arrives, instead of keeping the first copy and resolving ring links at query time.\",\"events\":[{\"type\":\"race\",\"race_id\":\"R1\",\"release_at\":\"2026-06-01T07:00:00Z\",\"entries\":[{\"ring\":\"UA-26-0001\",\"loft_id\":\"L1\"},{\"ring\":\"UA-26-0002\",\"loft_id\":\"L2\"},{\"ring\":\"UA-26-0003\",\"loft_id\":\"L1\"}],\"distances_m\":{\"L1\":1000,\"L2\":2400}},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"UA-26-0009\",\"clock\":\"2026-06-01T07:10:00Z\"},{\"type\":\"ring_replaced\",\"old_ring\":\"UA-26-0001\",\"new_ring\":\"UA-26-0009\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"UA-26-0002\",\"clock\":\"2026-06-01T07:20:00Z\"},{\"type\":\"race\",\"race_id\":\"R1\",\"release_at\":\"2026-06-01T06:00:00Z\",\"entries\":[{\"ring\":\"UA-26-0001\",\"loft_id\":\"L1\"},{\"ring\":\"UA-26-0002\",\"loft_id\":\"L2\"},{\"ring\":\"UA-26-0003\",\"loft_id\":\"L1\"}],\"distances_m\":{\"L1\":1500,\"L2\":3000}},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"UA-26-0003\",\"clock\":\"2026-06-01T07:40:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":2,\"race_id\":\"R1\",\"ring\":\"UA-26-0003\",\"clock\":\"2026-06-01T07:15:00Z\"},{\"type\":\"ring_replaced\",\"old_ring\":\"UA-26-0001\",\"new_ring\":\"UA-26-0009\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"UA-26-0002\",\"clock\":\"2026-06-01T07:20:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":2,\"race_id\":\"R1\",\"ring\":\"UA-26-0003\",\"clock\":\"2026-06-01T07:15:00Z\"}],\"expected\":[{\"ring\":\"UA-26-0002\",\"speed_m_per_min\":120.0},{\"ring\":\"UA-26-0001\",\"speed_m_per_min\":100.0},{\"ring\":\"UA-26-0003\",\"speed_m_per_min\":66.67}],\"working\":\"First race copy: release 07:00, L1=1000 m, L2=2400 m. Later race copy and later L1 seq1 copy (ring UA-26-0003 at 07:40) are ignored, as are identical duplicates of L2 seq1 and L1 seq2. Ring link 0001->0009 (first copy at event 3, duplicate at event 8) makes UA-26-0009 match entered UA-26-0001, even though the replacement arrived after that arrival. L2 seq1: UA-26-0002 at 07:20 gives 1200 s; speed = 2400*60/1200 = 120.00. L1 seq1: UA-26-0009 (0001) at 07:10 gives 600 s; speed = 1000*60/600 = 100.00. L1 seq2: UA-26-0003 at 07:15 gives 900 s; speed = 1000*60/900 = 66.666... -> 66.67.\"}"
+      },
+      "error": null,
+      "seconds": 11,
+      "tokens": {
+        "input": 2358,
+        "output": 4320,
+        "cache_read": 0
+      },
+      "tool_calls": 1,
+      "task_id": "duplicates#0"
+    },
+    {
+      "batch": "ca439da54f-p4-scenarios-deepseek",
+      "index": 1,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"name\":\"duplicates_conflicting_first_wins\",\"category\":\"duplicates\",\"trap\":\"A last-write-wins dedupe lets later conflicting copies change the race distances, timer clocks, or ring match; a streaming match also drops UA-31 because its ring links arrive later.\",\"events\":[{\"type\":\"race\",\"race_id\":\"R1\",\"release_at\":\"2026-06-01T08:00:00Z\",\"entries\":[{\"ring\":\"UA-1\",\"loft_id\":\"L1\"},{\"ring\":\"UA-2\",\"loft_id\":\"L2\"},{\"ring\":\"UA-3\",\"loft_id\":\"L1\"}],\"distances_m\":{\"L1\":60000,\"L2\":90000}},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":2,\"race_id\":\"R1\",\"ring\":\"UA-31\",\"clock\":\"2026-06-01T08:12:00Z\"},{\"type\":\"ring_replaced\",\"old_ring\":\"UA-3\",\"new_ring\":\"UA-30\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"UA-1\",\"clock\":\"2026-06-01T08:10:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"UA-2\",\"clock\":\"2026-06-01T08:06:00Z\"},{\"type\":\"race\",\"race_id\":\"R1\",\"release_at\":\"2026-06-01T08:00:00Z\",\"entries\":[{\"ring\":\"UA-1\",\"loft_id\":\"L1\"},{\"ring\":\"UA-2\",\"loft_id\":\"L2\"},{\"ring\":\"UA-3\",\"loft_id\":\"L1\"}],\"distances_m\":{\"L1\":90000,\"L2\":60000}},{\"type\":\"ring_replaced\",\"old_ring\":\"UA-30\",\"new_ring\":\"UA-31\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"UA-1\",\"clock\":\"2026-06-01T08:20:00Z\"},{\"type\":\"ring_replaced\",\"old_ring\":\"UA-3\",\"new_ring\":\"UA-30\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"UA-2\",\"clock\":\"2026-06-01T08:05:00Z\"},{\"type\":\"ring_replaced\",\"old_ring\":\"UA-30\",\"new_ring\":\"UA-31\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":2,\"race_id\":\"R1\",\"ring\":\"UA-1\",\"clock\":\"2026-06-01T08:15:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"UA-1\",\"clock\":\"2026-06-01T08:10:00Z\"}],\"expected\":[{\"ring\":\"UA-2\",\"speed_m_per_min\":15000.0},{\"ring\":\"UA-1\",\"speed_m_per_min\":6000.0},{\"ring\":\"UA-3\",\"speed_m_per_min\":5000.0}],\"working\":\"First copies win: race R1 keeps L1=60000/L2=90000; L1 seq1 is 08:10 UA-1; L1 seq2 is 08:12 UA-31; L2 seq1 is 08:06 UA-2. Ring links UA-3--UA-30--UA-31 match arrival UA-31 to entered bird UA-3. Flight seconds are UA-1 600, UA-2 360, UA-3 720; speeds are 60000*60/600=6000.00, 90000*60/360=15000.00, 60000*60/720=5000.00, sorted descending.\"}"
+      },
+      "error": null,
+      "seconds": 18,
+      "tokens": {
+        "input": 474,
+        "output": 6998,
+        "cache_read": 1884
+      },
+      "tool_calls": 1,
+      "task_id": "duplicates#1"
+    },
+    {
+      "batch": "ca439da54f-p4-scenarios-deepseek",
+      "index": 2,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"name\":\"duplicate_first_copy_wins\",\"category\":\"duplicates\",\"trap\":\"A naive implementation lets retries overwrite the first copy: the conflicting race retry moves release_at to 08:06:00 (skipping bird OLD-A and inflating B's speed), and the conflicting arrival retries move clocks earlier (inflating speeds). It may also fail to deduplicate repeated ring_replaced/arrival events.\",\"events\":[{\"type\":\"race\",\"race_id\":\"R1\",\"release_at\":\"2026-06-01T08:00:00Z\",\"entries\":[{\"ring\":\"OLD-A\",\"loft_id\":\"L1\"},{\"ring\":\"B\",\"loft_id\":\"L2\"}],\"distances_m\":{\"L1\":1000,\"L2\":2000}},{\"type\":\"ring_replaced\",\"old_ring\":\"OLD-A\",\"new_ring\":\"NEW-A\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"NEW-A\",\"clock\":\"2026-06-01T08:05:00Z\"},{\"type\":\"race\",\"race_id\":\"R1\",\"release_at\":\"2026-06-01T08:06:00Z\",\"entries\":[{\"ring\":\"OLD-A\",\"loft_id\":\"L1\"},{\"ring\":\"B\",\"loft_id\":\"L2\"}],\"distances_m\":{\"L1\":1000,\"L2\":2000}},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"NEW-A\",\"clock\":\"2026-06-01T08:02:00Z\"},{\"type\":\"ring_replaced\",\"old_ring\":\"OLD-A\",\"new_ring\":\"NEW-A\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"B\",\"clock\":\"2026-06-01T08:12:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"B\",\"clock\":\"2026-06-01T08:07:00Z\"},{\"type\":\"ring_replaced\",\"old_ring\":\"OLD-A\",\"new_ring\":\"NEW-A\"}],\"expected\":[{\"ring\":\"OLD-A\",\"speed_m_per_min\":200.0},{\"ring\":\"B\",\"speed_m_per_min\":166.67}],\"working\":\"First race copy wins: release 08:00:00. First copies of (L1,1) and (L2,1) win; conflicting retries are ignored. ring_replaced links OLD-A to NEW-A so L1's arrival matches OLD-A. OLD-A: 1000 m in 5 min = 200.0 m/min. B: 2000 m in 12 min = 166.666... -> 166.67 m/min. Sort: OLD-A then B.\"}"
+      },
+      "error": null,
+      "seconds": 14,
+      "tokens": {
+        "input": 1287,
+        "output": 5115,
+        "cache_read": 1070
+      },
+      "tool_calls": 1,
+      "task_id": "duplicates#2"
+    },
+    {
+      "batch": "ca439da54f-p4-scenarios-deepseek",
+      "index": 3,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"name\":\"duplicate_first_copy_wins\",\"category\":\"duplicates\",\"trap\":\"A naive implementation that stores every retry or lets a later copy overwrite would accept the conflicting duplicate L1 seq1 arrival for UA-26-0003 at 08:05 (giving 2400 m/min) and/or the later altered race copy that doubles the distances. R2 requires keeping only the first copy per timer_id+seq and race_id, so both conflicting copies are ignored.\",\"events\":[{\"type\":\"race\",\"race_id\":\"R1\",\"release_at\":\"2026-06-01T08:00:00Z\",\"entries\":[{\"ring\":\"UA-26-0001\",\"loft_id\":\"L1\"},{\"ring\":\"UA-26-0002\",\"loft_id\":\"L2\"},{\"ring\":\"UA-26-0003\",\"loft_id\":\"L1\"}],\"distances_m\":{\"L1\":12000,\"L2\":15000}},{\"type\":\"ring_replaced\",\"old_ring\":\"UA-26-0001\",\"new_ring\":\"UA-26-9001\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"UA-26-9001\",\"clock\":\"2026-06-01T08:10:00Z\"},{\"type\":\"race\",\"race_id\":\"R1\",\"release_at\":\"2026-06-01T08:00:00Z\",\"entries\":[{\"ring\":\"UA-26-0001\",\"loft_id\":\"L1\"},{\"ring\":\"UA-26-0002\",\"loft_id\":\"L2\"},{\"ring\":\"UA-26-0003\",\"loft_id\":\"L1\"}],\"distances_m\":{\"L1\":12000,\"L2\":15000}},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"UA-26-0002\",\"clock\":\"2026-06-01T08:16:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":2,\"race_id\":\"R1\",\"ring\":\"UA-26-0003\",\"clock\":\"2026-06-01T08:12:00Z\"},{\"type\":\"ring_replaced\",\"old_ring\":\"UA-26-0001\",\"new_ring\":\"UA-26-9001\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"UA-26-9001\",\"clock\":\"2026-06-01T08:10:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"UA-26-0002\",\"clock\":\"2026-06-01T08:16:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":2,\"race_id\":\"R1\",\"ring\":\"UA-26-0003\",\"clock\":\"2026-06-01T08:12:00Z\"},{\"type\":\"ring_replaced\",\"old_ring\":\"UA-26-0001\",\"new_ring\":\"UA-26-9001\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"UA-26-0003\",\"clock\":\"2026-06-01T08:05:00Z\"},{\"type\":\"race\",\"race_id\":\"R1\",\"release_at\":\"2026-06-01T08:00:00Z\",\"entries\":[{\"ring\":\"UA-26-0001\",\"loft_id\":\"L1\"},{\"ring\":\"UA-26-0002\",\"loft_id\":\"L2\"},{\"ring\":\"UA-26-0003\",\"loft_id\":\"L1\"}],\"distances_m\":{\"L1\":24000,\"L2\":30000}},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"UA-26-0002\",\"clock\":\"2026-06-01T08:20:00Z\"}],\"expected\":[{\"ring\":\"UA-26-0001\",\"speed_m_per_min\":1200.0},{\"ring\":\"UA-26-0003\",\"speed_m_per_min\":1000.0},{\"ring\":\"UA-26-0002\",\"speed_m_per_min\":937.5}],\"working\":\"First race copy fixes distances L1=12000, L2=15000; later copies ignored. Ring link 0001-9001 makes the L1 seq1 arrival belong to entered bird UA-26-0001. First copies: L1 seq1 08:10:00 => 600s, speed 12000*60/600=1200.00; L1 seq2 08:12:00 => 720s, speed 12000*60/720=1000.00; L2 seq1 08:16:00 => 960s, speed 15000*60/960=937.50. Sort descending gives 1200.00, 1000.00, 937.50.\"}"
+      },
+      "error": null,
+      "seconds": 24,
+      "tokens": {
+        "input": 2357,
+        "output": 8746,
+        "cache_read": 0
+      },
+      "tool_calls": 1,
+      "task_id": "duplicates#3"
+    },
+    {
+      "batch": "ca439da54f-p4-scenarios-deepseek",
+      "index": 4,
+      "status": "answered",
+      "answer": {
+        "answer": "{\n  \"name\": \"duplicate_first_wins_interleaved\",\n  \"category\": \"duplicates\",\n  \"trap\": \"Naive code lets the last retry overwrite the first copy (so it uses the altered race distances and the 09:00/09:45 copies of L1 seq 2), or fails to canonicalize duplicated timer events and ring_replaced links; it will produce wrong or missing results instead of first-received-wins.\",\n  \"events\": [\n    {\"type\": \"race\", \"race_id\": \"R1\", \"release_at\": \"2026-06-01T08:00:00Z\", \"entries\": [{\"ring\": \"UA-26-0001\", \"loft_id\": \"L1\"}, {\"ring\": \"UA-26-0002\", \"loft_id\": \"L1\"}, {\"ring\": \"UA-26-0003\", \"loft_id\": \"L2\"}], \"distances_m\": {\"L1\": 120000, \"L2\": 90000}},\n    {\"type\": \"ring_replaced\", \"old_ring\": \"UA-26-0002\", \"new_ring\": \"UA-26-0102\"},\n    {\"type\": \"arrival\", \"timer_id\": \"L2\", \"seq\": 1, \"race_id\": \"R1\", \"ring\": \"UA-26-0003\", \"clock\": \"2026-06-01T07:50:00Z\"},\n    {\"type\": \"arrival\", \"timer_id\": \"L1\", \"seq\": 2, \"race_id\": \"R1\", \"ring\": \"UA-26-0102\", \"clock\": \"2026-06-01T09:30:00Z\"},\n    {\"type\": \"arrival\", \"timer_id\": \"L1\", \"seq\": 1, \"race_id\": \"R1\", \"ring\": \"UA-26-0001\", \"clock\": \"2026-06-01T07:55:00Z\"},\n    {\"type\": \"ring_replaced\", \"old_ring\": \"UA-26-0002\", \"new_ring\": \"UA-26-0102\"},\n    {\"type\": \"arrival\", \"timer_id\": \"L2\", \"seq\": 2, \"race_id\": \"R1\", \"ring\": \"UA-26-0003\", \"clock\": \"2026-06-01T09:20:00Z\"},\n    {\"type\": \"race\", \"race_id\": \"R1\", \"release_at\": \"2026-06-01T08:00:00Z\", \"entries\": [{\"ring\": \"UA-26-0001\", \"loft_id\": \"L1\"}, {\"ring\": \"UA-26-0002\", \"loft_id\": \"L1\"}, {\"ring\": \"UA-26-0003\", \"loft_id\": \"L2\"}], \"distances_m\": {\"L1\": 999999, \"L2\": 1}},\n    {\"type\": \"arrival\", \"timer_id\": \"L1\", \"seq\": 2, \"race_id\": \"R1\", \"ring\": \"UA-26-0102\", \"clock\": \"2026-06-01T09:00:00Z\"},\n    {\"type\": \"arrival\", \"timer_id\": \"L2\", \"seq\": 2, \"race_id\": \"R1\", \"ring\": \"UA-26-0003\", \"clock\": \"2026-06-01T09:20:00Z\"},\n    {\"type\": \"arrival\", \"timer_id\": \"L1\", \"seq\": 3, \"race_id\": \"R1\", \"ring\": \"UA-26-0001\", \"clock\": \"2026-06-01T10:00:00Z\"},\n    {\"type\": \"arrival\", \"timer_id\": \"L1\", \"seq\": 4, \"race_id\": \"R1\", \"ring\": \"UA-26-0102\", \"clock\": \"2026-06-01T10:05:00Z\"},\n    {\"type\": \"arrival\", \"timer_id\": \"L1\", \"seq\": 2, \"race_id\": \"R1\", \"ring\": \"UA-26-0102\", \"clock\": \"2026-06-01T09:45:00Z\"},\n    {\"type\": \"ring_replaced\", \"old_ring\": \"UA-26-0002\", \"new_ring\": \"UA-26-0102\"},\n    {\"type\": \"arrival\", \"timer_id\": \"L2\", \"seq\": 3, \"race_id\": \"R1\", \"ring\": \"UA-26-0003\", \"clock\": \"2026-06-01T09:40:00Z\"}\n  ],\n  \"expected\": [\n    {\"ring\": \"UA-26-0002\", \"speed_m_per_min\": 1333.33},\n    {\"ring\": \"UA-26-0003\", \"speed_m_per_min\": 1125.0},\n    {\"ring\": \"UA-26-0001\", \"speed_m_per_min\": 1000.0}\n  ],\n  \"working\": \"First-received copies are event 1 (race distances L1=120000, L2=90000), event 2 (UA-26-0002 <-> UA-26-0102), and event 4 (L1 seq 2 at 09:30Z); later copies are ignored. UA-26-0002: entry ring UA-26-0002, L1 arrival seq 2 at 09:30Z with ring UA-26-0102 linked to entry; flight 5400 s = 90 min; 120000*60/5400 = 1333.3333... -> 1333.33. UA-26-0003: L2, pre-release seq 1 at 07:50Z skipped, first post-release seq 2 at 09:20Z; flight 4800 s = 80 min; 90000*60/4800 = 1125.00. UA-26-0001: L1, pre-release seq 1 at 07:55Z skipped, first post-release seq 3 at 10:00Z; flight 7200 s = 120 min; 120000*60/7200 = 1000.00. Exact speeds sort descending as UA-26-0002, UA-26-0003, UA-26-0001.\"\n}"
+      },
+      "error": null,
+      "seconds": 24,
+      "tokens": {
+        "input": 1289,
+        "output": 9302,
+        "cache_read": 1070
+      },
+      "tool_calls": 1,
+      "task_id": "duplicates#4"
+    },
+    {
+      "batch": "ca439da54f-p4-scenarios-deepseek",
+      "index": 5,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"name\":\"late_race_check_before_power_on\",\"category\":\"out_of_order\",\"trap\":\"A naive implementation processes events in arrival order or attaches a clock_check only to a power_on already seen, so L1 seq11 becomes UNKNOWN or unshifted, and it misses the late race and ring_replaced events. It must also ignore the later duplicate clock_check with the same (timer_id, seq) instead of overwriting the first copy.\",\"events\":[{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":11,\"race_id\":\"race-1\",\"ring\":\"UA-26-0001\",\"clock\":\"2026-06-01T00:06:00Z\"},{\"type\":\"clock_check\",\"timer_id\":\"L1\",\"seq\":12,\"clock\":\"2026-06-01T00:10:00Z\",\"true_time\":\"2026-06-01T08:20:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":7,\"race_id\":\"race-1\",\"ring\":\"UA-26-0102\",\"clock\":\"2026-06-01T08:10:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L3\",\"seq\":4,\"race_id\":\"race-1\",\"ring\":\"UA-26-0003\",\"clock\":\"2026-06-01T08:20:00Z\"},{\"type\":\"power_on\",\"timer_id\":\"L1\",\"seq\":10,\"clock\":\"2026-06-01T00:00:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":1,\"race_id\":\"race-1\",\"ring\":\"UA-26-0001\",\"clock\":\"2026-06-01T07:55:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":6,\"race_id\":\"race-1\",\"ring\":\"UA-26-0102\",\"clock\":\"2026-06-01T07:59:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":8,\"race_id\":\"race-1\",\"ring\":\"UA-26-0102\",\"clock\":\"2026-06-01T08:15:00Z\"},{\"type\":\"ring_replaced\",\"old_ring\":\"UA-26-0002\",\"new_ring\":\"UA-26-0102\"},{\"type\":\"race\",\"club\":\"Pigeon Club\",\"race_id\":\"race-1\",\"release_at\":\"2026-06-01T08:00:00Z\",\"entries\":[{\"ring\":\"UA-26-0001\",\"loft_id\":\"L1\"},{\"ring\":\"UA-26-0002\",\"loft_id\":\"L2\"},{\"ring\":\"UA-26-0003\",\"loft_id\":\"L3\"}],\"distances_m\":{\"L1\":12000,\"L2\":15000,\"L3\":18000}},{\"type\":\"clock_check\",\"timer_id\":\"L1\",\"seq\":12,\"clock\":\"2026-06-01T00:10:00Z\",\"true_time\":\"2026-06-01T08:30:00Z\"}],\"expected\":[{\"ring\":\"UA-26-0002\",\"speed_m_per_min\":1500.00},{\"ring\":\"UA-26-0003\",\"speed_m_per_min\":900.00},{\"ring\":\"UA-26-0001\",\"speed_m_per_min\":750.00}],\"working\":\"L1: power_on seq10 starts a reset segment; the first-received clock_check seq12 gives offset true 08:20 minus clock 00:10 = +8h10m, so arrival seq11 at clock 00:06 is true 08:16 (seq1 07:55 is before release and skipped). Flight = 16 min = 960 s; 12000*60/960 = 750.00. L2: ring_replaced links entry ring UA-26-0002 to arrival ring UA-26-0102; seq6 07:59 is skipped, seq7 08:10 gives flight 600 s; 15000*60/600 = 1500.00 (seq8 repeat ignored). L3: seq4 08:20 gives flight 1200 s; 18000*60/1200 = 900.00. Sort descending: 1500.00, 900.00, 750.00.\"}"
+      },
+      "error": null,
+      "seconds": 23,
+      "tokens": {
+        "input": 2354,
+        "output": 9005,
+        "cache_read": 0
+      },
+      "tool_calls": 1,
+      "task_id": "out_of_order#0"
+    },
+    {
+      "batch": "ca439da54f-p4-scenarios-deepseek",
+      "index": 6,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"name\":\"out_of_order_clock_before_power_on\",\"category\":\"out_of_order\",\"trap\":\"A naive arrival-order/incremental implementation drops arrivals that arrive before the race event, mishandles a clock_check that arrives before its power_on (or applies the reset offset to segment 0), misses the late ring_replaced, and may overwrite the first copy of (L1,seq3).\",\"events\":[{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":3,\"race_id\":\"R-2026-06-01\",\"ring\":\"UA-26-0001\",\"clock\":\"2026-06-01T00:15:00Z\"},{\"type\":\"clock_check\",\"timer_id\":\"L1\",\"seq\":4,\"clock\":\"2026-06-01T00:30:00Z\",\"true_time\":\"2026-06-01T08:30:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":1,\"race_id\":\"R-2026-06-01\",\"ring\":\"UA-26-0004\",\"clock\":\"2026-06-01T08:10:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":2,\"race_id\":\"R-2026-06-01\",\"ring\":\"UA-26-0002\",\"clock\":\"2026-06-01T08:20:00Z\"},{\"type\":\"power_on\",\"timer_id\":\"L1\",\"seq\":2,\"clock\":\"2026-06-01T00:00:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":1,\"race_id\":\"R-2026-06-01\",\"ring\":\"UA-26-0001\",\"clock\":\"2026-06-01T07:59:00Z\"},{\"type\":\"race\",\"race_id\":\"R-2026-06-01\",\"release_at\":\"2026-06-01T08:00:00Z\",\"entries\":[{\"ring\":\"UA-26-0001\",\"loft_id\":\"L1\"},{\"ring\":\"UA-26-0002\",\"loft_id\":\"L2\"},{\"ring\":\"UA-26-0003\",\"loft_id\":\"L2\"}],\"distances_m\":{\"L1\":6000,\"L2\":12000}},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":5,\"race_id\":\"R-2026-06-01\",\"ring\":\"UA-26-0001\",\"clock\":\"2026-06-01T00:40:00Z\"},{\"type\":\"ring_replaced\",\"old_ring\":\"UA-26-0003\",\"new_ring\":\"UA-26-0004\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":3,\"race_id\":\"R-2026-06-01\",\"ring\":\"UA-26-0001\",\"clock\":\"2026-06-01T00:05:00Z\"}],\"expected\":[{\"ring\":\"UA-26-0003\",\"speed_m_per_min\":1200.0},{\"ring\":\"UA-26-0002\",\"speed_m_per_min\":600.0},{\"ring\":\"UA-26-0001\",\"speed_m_per_min\":400.0}],\"working\":\"L1: seq2 power_on starts reset segment; seq4 clock_check gives offset 08:30:00 - 00:30:00 = 8h, so seq3 clock 00:15:00 maps to 08:15:00; seq1 07:59:00 is pre-release and skipped; seq5 08:40:00 is a repeat. The later duplicate (L1,seq3) is ignored (first copy wins). L2 has no reset: UA-26-0004 (linked to entered UA-26-0003 via ring_replaced) at 08:10 gives 10 min for 12000m = 1200.00; UA-26-0002 at 08:20 gives 20 min for 12000m = 600.00; UA-26-0001 at 08:15 gives 15 min for 6000m = 400.00.\"}"
+      },
+      "error": null,
+      "seconds": 19,
+      "tokens": {
+        "input": 1285,
+        "output": 7446,
+        "cache_read": 1070
+      },
+      "tool_calls": 1,
+      "task_id": "out_of_order#1"
+    },
+    {
+      "batch": "ca439da54f-p4-scenarios-deepseek",
+      "index": 7,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"name\":\"shuffled_reset_and_segment0\",\"category\":\"out_of_order\",\"trap\":\"A naive service processes events in arrival order, drops arrivals that precede the race, ignores a clock_check that precedes its power_on, and fails to apply a reset offset to arrivals with lower seq than the clock_check or to use the segment-0 special case. It also may use the first received post-release arrival instead of the first in seq order.\",\"events\":[{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":2,\"race_id\":\"R1\",\"ring\":\"UA-26-0001\",\"clock\":\"2026-06-01T08:01:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"UA-26-0001\",\"clock\":\"2026-06-01T08:00:40Z\"},{\"type\":\"clock_check\",\"timer_id\":\"L2\",\"seq\":3,\"clock\":\"2026-06-01T00:04:00Z\",\"true_time\":\"2026-06-01T08:02:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":4,\"race_id\":\"R1\",\"ring\":\"UA-26-0002\",\"clock\":\"2026-06-01T00:04:30Z\"},{\"type\":\"arrival\",\"timer_id\":\"L3\",\"seq\":8,\"race_id\":\"R1\",\"ring\":\"UA-26-0003\",\"clock\":\"2026-06-01T00:12:30Z\"},{\"type\":\"race\",\"race_id\":\"R1\",\"release_at\":\"2026-06-01T08:00:00Z\",\"entries\":[{\"ring\":\"UA-26-0001\",\"loft_id\":\"L1\"},{\"ring\":\"UA-26-0002\",\"loft_id\":\"L2\"},{\"ring\":\"UA-26-0003\",\"loft_id\":\"L3\"}],\"distances_m\":{\"L1\":1000,\"L2\":1200,\"L3\":2000}},{\"type\":\"power_on\",\"timer_id\":\"L2\",\"seq\":1,\"clock\":\"2026-06-01T00:00:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":2,\"race_id\":\"R1\",\"ring\":\"UA-26-0002\",\"clock\":\"2026-06-01T00:03:00Z\"},{\"type\":\"clock_check\",\"timer_id\":\"L3\",\"seq\":5,\"clock\":\"2026-06-01T00:10:00Z\",\"true_time\":\"2026-06-01T07:59:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L3\",\"seq\":4,\"race_id\":\"R1\",\"ring\":\"UA-26-0003\",\"clock\":\"2026-06-01T00:09:30Z\"},{\"type\":\"arrival\",\"timer_id\":\"L3\",\"seq\":6,\"race_id\":\"R1\",\"ring\":\"UA-26-0003\",\"clock\":\"2026-06-01T00:10:30Z\"}],\"expected\":[{\"ring\":\"UA-26-0001\",\"speed_m_per_min\":1500.0},{\"ring\":\"UA-26-0003\",\"speed_m_per_min\":1333.33},{\"ring\":\"UA-26-0002\",\"speed_m_per_min\":1200.0}],\"working\":\"L1: seq1 08:00:40 is the first arrival after release 08:00:00; flight 40 s; 1000*60/40 = 1500.00. L2: seq1 power_on starts a reset segment; seq3 clock_check gives offset 08:02:00 - 00:04:00 = 7:58:00, applied to the whole segment including seq2 even though floor(seq2) < seq3; seq2 true time 00:03:00 + 7:58:00 = 08:01:00; flight 60 s; 1200*60/60 = 1200.00. L3: no power_on exists, but seq5 clock_check in segment 0 gives nonzero offset 07:59:00 - 00:10:00 = 7:49:00; seq4 is below the check and is UNKNOWN; seq6 is a later-seq known event at 00:10:30 + 7:49:00 = 07:59:30 <= release, proving seq4 was pre-release, so skip both; seq8 is 00:12:30 + 7:49:00 = 08:01:30; flight 90 s; 2000*60/90 = 1333.333... -> 1333.33. Exact speeds sort 1500 > 1333.333... > 1200.\"}"
+      },
+      "error": null,
+      "seconds": 29,
+      "tokens": {
+        "input": 2354,
+        "output": 11146,
+        "cache_read": 0
+      },
+      "tool_calls": 1,
+      "task_id": "out_of_order#2"
+    },
+    {
+      "batch": "ca439da54f-p4-scenarios-deepseek",
+      "index": 8,
+      "status": "answered",
+      "answer": {
+        "answer": "{\n  \"name\": \"shuffled_reset_and_late_race\",\n  \"category\": \"out_of_order\",\n  \"trap\": \"A naive implementation processes events in arrival order: it drops arrivals that arrive before the race event, and when clock_check arrives before power_on it treats the check as segment 0 or leaves seq-4 arrival UNKNOWN, instead of ordering by seq and building segments first.\",\n  \"events\": [\n    {\"type\": \"arrival\", \"timer_id\": \"L2\", \"seq\": 1, \"race_id\": \"R1\", \"ring\": \"UA-3\", \"clock\": \"2026-06-01T08:12:00Z\"},\n    {\"type\": \"arrival\", \"timer_id\": \"L1\", \"seq\": 4, \"race_id\": \"R1\", \"ring\": \"UA-2\", \"clock\": \"2026-06-01T00:04:00Z\"},\n    {\"type\": \"clock_check\", \"timer_id\": \"L1\", \"seq\": 3, \"clock\": \"2026-06-01T00:02:00Z\", \"true_time\": \"2026-06-01T08:08:00Z\"},\n    {\"type\": \"arrival\", \"timer_id\": \"L1\", \"seq\": 1, \"race_id\": \"R1\", \"ring\": \"UA-1\", \"clock\": \"2026-06-01T08:05:00Z\"},\n    {\"type\": \"power_on\", \"timer_id\": \"L1\", \"seq\": 2, \"clock\": \"2026-06-01T00:00:00Z\"},\n    {\"type\": \"race\", \"race_id\": \"R1\", \"release_at\": \"2026-06-01T08:00:00Z\", \"entries\": [{\"ring\": \"UA-1\", \"loft_id\": \"L1\"}, {\"ring\": \"UA-2\", \"loft_id\": \"L1\"}, {\"ring\": \"UA-3\", \"loft_id\": \"L2\"}], \"distances_m\": {\"L1\": 60000, \"L2\": 120000}}\n  ],\n  \"expected\": [\n    {\"ring\": \"UA-1\", \"speed_m_per_min\": 12000.00},\n    {\"ring\": \"UA-3\", \"speed_m_per_min\": 10000.00},\n    {\"ring\": \"UA-2\", \"speed_m_per_min\": 6000.00}\n  ],\n  \"working\": \"L1 seq 1 is in segment 0 (offset 0): UA-1 true time = 08:05:00, flight 5 min = 300 s, speed = 60000*60/300 = 12000.00. L1 seq 2 power_on starts segment 1; L1 seq 3 clock_check gives offset = 08:08:00 - 00:02:00 = 8h06m; L1 seq 4 clock 00:04:00 + 8h06m = 08:10:00, flight 10 min = 600 s, speed = 60000*60/600 = 6000.00. L2 seq 1 (segment 0, offset 0) gives UA-3 true time 08:12:00, flight 12 min = 720 s, speed = 120000*60/720 = 10000.00. Sort descending by exact speed: UA-1, UA-3, UA-2.\"\n}"
+      },
+      "error": null,
+      "seconds": 12,
+      "tokens": {
+        "input": 1284,
+        "output": 4901,
+        "cache_read": 1070
+      },
+      "tool_calls": 1,
+      "task_id": "out_of_order#3"
+    },
+    {
+      "batch": "ca439da54f-p4-scenarios-deepseek",
+      "index": 9,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"name\": \"out_of_order_reset_and_early_arrival\", \"category\": \"out_of_order\", \"trap\": \"A clock_check arrives before its power_on and all arrivals arrive before the race event; a naive service drops pre-race events or cannot apply the reset offset, so it loses or miscalculates UA-1.\", \"events\": [{\"type\": \"arrival\", \"timer_id\": \"L1\", \"seq\": 3, \"race_id\": \"R1\", \"ring\": \"UA-1\", \"clock\": \"2026-06-01T07:01:30Z\"}, {\"type\": \"clock_check\", \"timer_id\": \"L1\", \"seq\": 4, \"clock\": \"2026-06-01T07:02:00Z\", \"true_time\": \"2026-06-01T07:12:00Z\"}, {\"type\": \"power_on\", \"timer_id\": \"L1\", \"seq\": 2, \"clock\": \"2026-06-01T07:01:00Z\"}, {\"type\": \"arrival\", \"timer_id\": \"L1\", \"seq\": 1, \"race_id\": \"R1\", \"ring\": \"UA-1\", \"clock\": \"2026-06-01T06:59:50Z\"}, {\"type\": \"arrival\", \"timer_id\": \"L2\", \"seq\": 1, \"race_id\": \"R1\", \"ring\": \"UA-2\", \"clock\": \"2026-06-01T07:15:00Z\"}, {\"type\": \"race\", \"race_id\": \"R1\", \"release_at\": \"2026-06-01T07:00:00Z\", \"entries\": [{\"ring\": \"UA-1\", \"loft_id\": \"L1\"}, {\"ring\": \"UA-2\", \"loft_id\": \"L2\"}], \"distances_m\": {\"L1\": 1000, \"L2\": 1200}}], \"expected\": [{\"ring\": \"UA-1\", \"speed_m_per_min\": 86.96}, {\"ring\": \"UA-2\", \"speed_m_per_min\": 80.0}], \"working\": \"L1 ordered by seq: seq1 is in segment 0 (offset 0), true time 06:59:50 <= 07:00:00 release, so skipped. seq2 power_on starts the reset segment; seq3 clock 07:01:30 is in that segment, and seq4 clock_check gives offset 07:12:00 - 07:02:00 = +10 min, so seq3 true time is 07:11:30. Flight time = 11m30s = 690s; speed = 1000*60/690 = 86.9565... -> 86.96. L2 seq1 has offset 0, true time 07:15:00, flight time 900s; speed = 1200*60/900 = 80.00. Sorted descending: UA-1, UA-2.\"}"
+      },
+      "error": null,
+      "seconds": 10,
+      "tokens": {
+        "input": 2355,
+        "output": 3935,
+        "cache_read": 0
+      },
+      "tool_calls": 1,
+      "task_id": "out_of_order#4"
+    },
+    {
+      "batch": "ca439da54f-p4-scenarios-deepseek",
+      "index": 10,
+      "status": "answered",
+      "answer": {
+        "answer": "{\n  \"name\": \"silent_l1_backlog_after_clock_reset\",\n  \"category\": \"silence_burst\",\n  \"trap\": \"A naive service freezes L2's completed result before L1's late burst, or processes the burst online: clock_check arrives before power_on and both L1 arrivals have lower seq than the check, so it treats them as UNKNOWN instead of reordering all L1 events by seq and applying the clock_check offset to the whole reset segment.\",\n  \"events\": [\n    {\n      \"type\": \"race\",\n      \"race_id\": \"R1\",\n      \"release_at\": \"2026-06-01T07:00:00Z\",\n      \"entries\": [\n        {\"ring\": \"UA-26-0001\", \"loft_id\": \"L1\"},\n        {\"ring\": \"UA-26-0002\", \"loft_id\": \"L1\"},\n        {\"ring\": \"UA-26-0003\", \"loft_id\": \"L2\"}\n      ],\n      \"distances_m\": {\"L1\": 1500, \"L2\": 1200}\n    },\n    {\n      \"type\": \"arrival\",\n      \"timer_id\": \"L2\",\n      \"seq\": 1,\n      \"race_id\": \"R1\",\n      \"ring\": \"UA-26-0003\",\n      \"clock\": \"2026-06-01T07:10:00Z\"\n    },\n    {\n      \"type\": \"clock_check\",\n      \"timer_id\": \"L1\",\n      \"seq\": 6,\n      \"clock\": \"2026-06-01T00:20:00Z\",\n      \"true_time\": \"2026-06-01T07:30:00Z\"\n    },\n    {\n      \"type\": \"arrival\",\n      \"timer_id\": \"L1\",\n      \"seq\": 3,\n      \"race_id\": \"R1\",\n      \"ring\": \"UA-26-0001\",\n      \"clock\": \"2026-06-01T00:11:00Z\"\n    },\n    {\n      \"type\": \"arrival\",\n      \"timer_id\": \"L1\",\n      \"seq\": 4,\n      \"race_id\": \"R1\",\n      \"ring\": \"UA-26-0001\",\n      \"clock\": \"2026-06-01T00:12:00Z\"\n    },\n    {\n      \"type\": \"arrival\",\n      \"timer_id\": \"L1\",\n      \"seq\": 5,\n      \"race_id\": \"R1\",\n      \"ring\": \"UA-26-0002\",\n      \"clock\": \"2026-06-01T00:15:00Z\"\n    },\n    {\n      \"type\": \"power_on\",\n      \"timer_id\": \"L1\",\n      \"seq\": 2,\n      \"clock\": \"2026-06-01T00:05:00Z\"\n    },\n    {\n      \"type\": \"arrival\",\n      \"timer_id\": \"L1\",\n      \"seq\": 1,\n      \"race_id\": \"R1\",\n      \"ring\": \"UA-26-0001\",\n      \"clock\": \"2026-06-01T06:55:00Z\"\n    }\n  ],\n  \"expected\": [\n    {\"ring\": \"UA-26-0003\", \"speed_m_per_min\": 120.00},\n    {\"ring\": \"UA-26-0001\", \"speed_m_per_min\": 71.43},\n    {\"ring\": \"UA-26-0002\", \"speed_m_per_min\": 60.00}\n  ],\n  \"working\": \"L2: UA-26-0003 arrives 07:10:00, flight 600 s, speed 1200*60/600 = 120.00. L1 seq1 is before power_on and has true 06:55:00 <= release, skipped. power_on seq2 starts reset segment; clock_check seq6 gives offset 07:30:00 - 00:20:00 = 07:10:00, applied to the whole segment including earlier-seq arrivals. UA-26-0001 seq3 has true 07:21:00, flight 1260 s, speed 1500*60/1260 = 71.4285... -> 71.43; seq4 is a later repeat. UA-26-0002 seq5 has true 07:25:00, flight 1500 s, speed 1500*60/1500 = 60.00. Sorted by exact speed descending: 120.00, 71.43, 60.00.\"\n}"
+      },
+      "error": null,
+      "seconds": 27,
+      "tokens": {
+        "input": 1298,
+        "output": 9692,
+        "cache_read": 1070
+      },
+      "tool_calls": 1,
+      "task_id": "silence_burst#0"
+    },
+    {
+      "batch": "ca439da54f-p4-scenarios-deepseek",
+      "index": 11,
+      "status": "answered",
+      "answer": {
+        "answer": "{\n  \"name\": \"silent_loft_burst_clock_reset\",\n  \"category\": \"silence_burst\",\n  \"trap\": \"A naive implementation that finalizes results on receipt or trusts L2's post-power-cut clock either drops the L2 bird as unknown, uses its pre-release or repeat entry, or fails to apply the later clock_check offset to earlier-seq arrivals in the same reset segment.\",\n  \"events\": [\n    {\n      \"type\": \"race\",\n      \"race_id\": \"R1\",\n      \"release_at\": \"2026-06-01T07:00:00Z\",\n      \"entries\": [\n        {\"ring\": \"UA-26-0001\", \"loft_id\": \"L1\"},\n        {\"ring\": \"UA-26-0002\", \"loft_id\": \"L2\"},\n        {\"ring\": \"UA-26-0003\", \"loft_id\": \"L3\"}\n      ],\n      \"distances_m\": {\"L1\": 120000, \"L2\": 180000, \"L3\": 240000}\n    },\n    {\n      \"type\": \"arrival\",\n      \"timer_id\": \"L1\",\n      \"seq\": 1,\n      \"race_id\": \"R1\",\n      \"ring\": \"UA-26-0001\",\n      \"clock\": \"2026-06-01T10:00:00Z\"\n    },\n    {\n      \"type\": \"arrival\",\n      \"timer_id\": \"L3\",\n      \"seq\": 1,\n      \"race_id\": \"R1\",\n      \"ring\": \"UA-26-0003\",\n      \"clock\": \"2026-06-01T11:00:00Z\"\n    },\n    {\n      \"type\": \"arrival\",\n      \"timer_id\": \"L2\",\n      \"seq\": 3,\n      \"race_id\": \"R1\",\n      \"ring\": \"UA-26-0002\",\n      \"clock\": \"2026-06-01T00:10:00Z\"\n    },\n    {\n      \"type\": \"arrival\",\n      \"timer_id\": \"L2\",\n      \"seq\": 4,\n      \"race_id\": \"R1\",\n      \"ring\": \"UA-26-0002\",\n      \"clock\": \"2026-06-01T00:15:00Z\"\n    },\n    {\n      \"type\": \"power_on\",\n      \"timer_id\": \"L2\",\n      \"seq\": 2,\n      \"clock\": \"2026-06-01T00:00:00Z\"\n    },\n    {\n      \"type\": \"arrival\",\n      \"timer_id\": \"L2\",\n      \"seq\": 1,\n      \"race_id\": \"R1\",\n      \"ring\": \"UA-26-0002\",\n      \"clock\": \"2026-06-01T06:50:00Z\"\n    },\n    {\n      \"type\": \"clock_check\",\n      \"timer_id\": \"L2\",\n      \"seq\": 5,\n      \"clock\": \"2026-06-01T00:20:00Z\",\n      \"true_time\": \"2026-06-01T12:10:00Z\"\n    },\n    {\n      \"type\": \"arrival\",\n      \"timer_id\": \"L2\",\n      \"seq\": 6,\n      \"race_id\": \"R1\",\n      \"ring\": \"UA-26-0002\",\n      \"clock\": \"2026-06-01T00:25:00Z\"\n    }\n  ],\n  \"expected\": [\n    {\"ring\": \"UA-26-0003\", \"speed_m_per_min\": 1000.0},\n    {\"ring\": \"UA-26-0001\", \"speed_m_per_min\": 666.67},\n    {\"ring\": \"UA-26-0002\", \"speed_m_per_min\": 600.0}\n  ],\n  \"working\": \"L1: 120000*60/10800 = 666.666... -> 666.67. L3: 240000*60/14400 = 1000.00. L2 seq order: seq1 in segment 0 has true 06:50 <= release 07:00, skipped; seq2 power_on starts segment 1; seq5 clock_check gives offset 12:10-00:20 = 11:50:00, so seq3 true = 00:10+11:50 = 12:00 (5h = 18000s), giving 180000*60/18000 = 600.00; seq4 and seq6 repeats are later entries, ignored.\"\n}"
+      },
+      "error": null,
+      "seconds": 18,
+      "tokens": {
+        "input": 485,
+        "output": 6709,
+        "cache_read": 1884
+      },
+      "tool_calls": 1,
+      "task_id": "silence_burst#1"
+    },
+    {
+      "batch": "ca439da54f-p4-scenarios-deepseek",
+      "index": 12,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"name\":\"silent_loft_reset_clock_burst\",\"category\":\"silence_burst\",\"trap\":\"A naive implementation processes the late burst in arrival order or uses the raw reset clock, so it treats the post-power-on arrivals at 00:20/00:30 as pre-release or lets pre-release/repeat entries win. The correct result orders by seq, uses the later clock_check offset for the whole reset segment, and skips pre-release entries.\",\"events\":[{\"type\":\"race\",\"race_id\":\"R1\",\"release_at\":\"2026-06-01T10:00:00Z\",\"entries\":[{\"ring\":\"UA-26-0001\",\"loft_id\":\"L1\"},{\"ring\":\"UA-26-0002\",\"loft_id\":\"L2\"},{\"ring\":\"UA-26-0003\",\"loft_id\":\"L2\"},{\"ring\":\"UA-26-0004\",\"loft_id\":\"L3\"}],\"distances_m\":{\"L1\":24000,\"L2\":15000,\"L3\":18000}},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"UA-26-0001\",\"clock\":\"2026-06-01T10:20:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L3\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"UA-26-0004\",\"clock\":\"2026-06-01T10:30:00Z\"},{\"type\":\"clock_check\",\"timer_id\":\"L2\",\"seq\":7,\"clock\":\"2026-06-01T02:00:00Z\",\"true_time\":\"2026-06-01T12:10:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":6,\"race_id\":\"R1\",\"ring\":\"UA-26-0002\",\"clock\":\"2026-06-01T00:45:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":5,\"race_id\":\"R1\",\"ring\":\"UA-26-0003\",\"clock\":\"2026-06-01T00:30:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":2,\"race_id\":\"R1\",\"ring\":\"UA-26-0003\",\"clock\":\"2026-06-01T09:50:00Z\"},{\"type\":\"power_on\",\"timer_id\":\"L2\",\"seq\":3,\"clock\":\"2026-06-01T00:00:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":4,\"race_id\":\"R1\",\"ring\":\"UA-26-0002\",\"clock\":\"2026-06-01T00:20:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"UA-26-0002\",\"clock\":\"2026-06-01T09:40:00Z\"}],\"expected\":[{\"ring\":\"UA-26-0001\",\"speed_m_per_min\":1200.0},{\"ring\":\"UA-26-0004\",\"speed_m_per_min\":600.0},{\"ring\":\"UA-26-0002\",\"speed_m_per_min\":500.0},{\"ring\":\"UA-26-0003\",\"speed_m_per_min\":375.0}],\"working\":\"L2 seq1/seq2 are in segment0 with offset 0 and are at 09:40/09:50 <= release, so skipped. seq3 power_on starts segment1; seq7 clock_check gives offset = 12:10 - 02:00 = 10:10, so seq4 true time = 00:20 + 10:10 = 10:30 and seq5 true time = 00:30 + 10:10 = 10:40; seq6 is a repeat. UA-26-0001: 24000*60/1200s = 1200.00. UA-26-0002: 15000*60/1800s = 500.00. UA-26-0003: 15000*60/2400s = 375.00. UA-26-0004: 18000*60/1800s = 600.00.\"}"
+      },
+      "error": null,
+      "seconds": 15,
+      "tokens": {
+        "input": 1299,
+        "output": 5243,
+        "cache_read": 1070
+      },
+      "tool_calls": 1,
+      "task_id": "silence_burst#2"
+    },
+    {
+      "batch": "ca439da54f-p4-scenarios-deepseek",
+      "index": 13,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"name\":\"silent_loft_reset_burst\",\"category\":\"silence_burst\",\"trap\":\"A naive implementation processes the burst in arrival order or treats the reset timer clock as UTC; it may take the early-arriving repeat entry as the first arrival, skip reset-clock arrivals as pre-release, or miss the offset supplied later by clock_check.\",\"events\":[{\"type\":\"race\",\"race_id\":\"R1\",\"release_at\":\"2026-06-01T08:00:00Z\",\"entries\":[{\"ring\":\"UA-26-0001\",\"loft_id\":\"L1\"},{\"ring\":\"UA-26-0002\",\"loft_id\":\"L2\"},{\"ring\":\"UA-26-0003\",\"loft_id\":\"L2\"}],\"distances_m\":{\"L1\":90000,\"L2\":120000}},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"UA-26-0001\",\"clock\":\"2026-06-01T09:00:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"UA-26-0002\",\"clock\":\"2026-06-01T07:50:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":2,\"race_id\":\"R1\",\"ring\":\"UA-26-0003\",\"clock\":\"2026-06-01T07:55:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":5,\"race_id\":\"R1\",\"ring\":\"UA-26-0002\",\"clock\":\"2026-06-01T00:50:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":7,\"race_id\":\"R1\",\"ring\":\"UA-26-0003\",\"clock\":\"2026-06-01T01:00:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":4,\"race_id\":\"R1\",\"ring\":\"UA-26-0002\",\"clock\":\"2026-06-01T00:45:00Z\"},{\"type\":\"power_on\",\"timer_id\":\"L2\",\"seq\":3,\"clock\":\"2026-06-01T00:00:00Z\"},{\"type\":\"clock_check\",\"timer_id\":\"L2\",\"seq\":6,\"clock\":\"2026-06-01T00:55:00Z\",\"true_time\":\"2026-06-01T09:25:00Z\"}],\"expected\":[{\"ring\":\"UA-26-0002\",\"speed_m_per_min\":1600.0},{\"ring\":\"UA-26-0001\",\"speed_m_per_min\":1500.0},{\"ring\":\"UA-26-0003\",\"speed_m_per_min\":1333.33}],\"working\":\"A: L1 distance 90000 m, arrival 09:00:00, flight 60 min = 3600 s, 90000*60/3600 = 1500.00. B: L2 distance 120000 m; seq1 07:50 is before release and skipped; power_on seq3 starts the reset segment, clock_check seq6 gives offset 09:25:00 - 00:55:00 = 08:30:00; first valid arrival seq4 clock 00:45:00 = 09:15:00, flight 75 min = 4500 s, 120000*60/4500 = 1600.00; seq5 is a later repeat and ignored. C: L2; seq2 07:55 skipped; seq7 clock 01:00:00 + 08:30:00 = 09:30:00, flight 90 min = 5400 s, 120000*60/5400 = 1333.33. Sort by exact speed descending gives B, A, C.\"}"
+      },
+      "error": null,
+      "seconds": 28,
+      "tokens": {
+        "input": 485,
+        "output": 9805,
+        "cache_read": 1884
+      },
+      "tool_calls": 1,
+      "task_id": "silence_burst#3"
+    },
+    {
+      "batch": "ca439da54f-p4-scenarios-deepseek",
+      "index": 14,
+      "status": "answered",
+      "answer": {
+        "answer": "{\n  \"name\": \"silent_timer_reset_burst\",\n  \"category\": \"silence_burst\",\n  \"trap\": \"A naive handler uses L3's raw clock and drops the 00:12 arrival as pre-release, or applies the clock_check offset to the whole timer history and treats the 07:55 pre-release entry as post-release; a streaming handler also marks the 00:12 arrival unknown before the later clock_check arrives and never re-evaluates it.\",\n  \"events\": [\n    {\n      \"type\": \"race\",\n      \"race_id\": \"R1\",\n      \"release_at\": \"2026-06-01T08:00:00Z\",\n      \"entries\": [\n        {\"ring\": \"UA-26-0001\", \"loft_id\": \"L1\"},\n        {\"ring\": \"UA-26-0002\", \"loft_id\": \"L2\"},\n        {\"ring\": \"UA-26-0003\", \"loft_id\": \"L3\"}\n      ],\n      \"distances_m\": {\"L1\": 100000, \"L2\": 80000, \"L3\": 120000}\n    },\n    {\n      \"type\": \"arrival\",\n      \"timer_id\": \"L1\",\n      \"seq\": 1,\n      \"race_id\": \"R1\",\n      \"ring\": \"UA-26-0001\",\n      \"clock\": \"2026-06-01T09:30:00Z\"\n    },\n    {\n      \"type\": \"arrival\",\n      \"timer_id\": \"L2\",\n      \"seq\": 1,\n      \"race_id\": \"R1\",\n      \"ring\": \"UA-26-0002\",\n      \"clock\": \"2026-06-01T09:45:00Z\"\n    },\n    {\n      \"type\": \"arrival\",\n      \"timer_id\": \"L3\",\n      \"seq\": 1,\n      \"race_id\": \"R1\",\n      \"ring\": \"UA-26-0003\",\n      \"clock\": \"2026-06-01T07:55:00Z\"\n    },\n    {\n      \"type\": \"power_on\",\n      \"timer_id\": \"L3\",\n      \"seq\": 2,\n      \"clock\": \"2026-06-01T00:05:00Z\"\n    },\n    {\n      \"type\": \"arrival\",\n      \"timer_id\": \"L3\",\n      \"seq\": 3,\n      \"race_id\": \"R1\",\n      \"ring\": \"UA-26-0003\",\n      \"clock\": \"2026-06-01T00:12:00Z\"\n    },\n    {\n      \"type\": \"arrival\",\n      \"timer_id\": \"L3\",\n      \"seq\": 4,\n      \"race_id\": \"R1\",\n      \"ring\": \"UA-26-0003\",\n      \"clock\": \"2026-06-01T00:14:00Z\"\n    },\n    {\n      \"type\": \"clock_check\",\n      \"timer_id\": \"L3\",\n      \"seq\": 5,\n      \"clock\": \"2026-06-01T00:20:00Z\",\n      \"true_time\": \"2026-06-01T10:10:00Z\"\n    }\n  ],\n  \"expected\": [\n    {\"ring\": \"UA-26-0001\", \"speed_m_per_min\": 1111.11},\n    {\"ring\": \"UA-26-0003\", \"speed_m_per_min\": 983.61},\n    {\"ring\": \"UA-26-0002\", \"speed_m_per_min\": 761.9}\n  ],\n  \"working\": \"L1: 100000*60/5400 = 1111.111... -> 1111.11. L2: 80000*60/6300 = 761.904... -> 761.90. L3: seq1 is segment 0 at 07:55, before release, so skipped. seq2 starts the reset segment; seq5 clock_check gives offset = 10:10 - 00:20 = +9:50, so seq3 true time = 00:12 + 9:50 = 10:02, flight = 2h02m = 7320s, speed = 120000*60/7320 = 983.606... -> 983.61; seq4 repeat at 10:04 is ignored. Sorting gives UA-26-0001, UA-26-0003, UA-26-0002.\"\n}"
+      },
+      "error": null,
+      "seconds": 26,
+      "tokens": {
+        "input": 1298,
+        "output": 9256,
+        "cache_read": 1070
+      },
+      "tool_calls": 1,
+      "task_id": "silence_burst#4"
+    },
+    {
+      "batch": "ca439da54f-p4-scenarios-deepseek",
+      "index": 15,
+      "status": "answered",
+      "answer": {
+        "answer": "{\n  \"name\": \"clock_reset_two_powerons_unchecked_segment_split_check\",\n  \"category\": \"clock_reset\",\n  \"trap\": \"A naive implementation that applies one latest clock_check offset to the entire timer includes B2 from the unchecked segment between the two power_ons, and a naive one that applies the check only to later arrivals drops B3 whose only arrival is before the check in the same segment.\",\n  \"events\": [\n    {\n      \"type\": \"race\",\n      \"race_id\": \"race-1\",\n      \"release_at\": \"2026-06-01T08:00:00Z\",\n      \"entries\": [\n        {\"ring\": \"UA-26-0001\", \"loft_id\": \"L1\"},\n        {\"ring\": \"UA-26-0002\", \"loft_id\": \"L2\"},\n        {\"ring\": \"UA-26-0003\", \"loft_id\": \"L2\"},\n        {\"ring\": \"UA-26-0004\", \"loft_id\": \"L2\"}\n      ],\n      \"distances_m\": {\"L1\": 24000, \"L2\": 15000}\n    },\n    {\n      \"type\": \"clock_check\",\n      \"timer_id\": \"L2\",\n      \"seq\": 5,\n      \"clock\": \"2026-06-01T00:10:00Z\",\n      \"true_time\": \"2026-06-01T08:20:00Z\"\n    },\n    {\n      \"type\": \"power_on\",\n      \"timer_id\": \"L2\",\n      \"seq\": 1,\n      \"clock\": \"2026-06-01T00:00:00Z\"\n    },\n    {\n      \"type\": \"arrival\",\n      \"timer_id\": \"L1\",\n      \"seq\": 1,\n      \"race_id\": \"race-1\",\n      \"ring\": \"UA-26-0001\",\n      \"clock\": \"2026-06-01T08:20:00Z\"\n    },\n    {\n      \"type\": \"arrival\",\n      \"timer_id\": \"L2\",\n      \"seq\": 4,\n      \"race_id\": \"race-1\",\n      \"ring\": \"UA-26-0003\",\n      \"clock\": \"2026-06-01T00:05:00Z\"\n    },\n    {\n      \"type\": \"arrival\",\n      \"timer_id\": \"L2\",\n      \"seq\": 2,\n      \"race_id\": \"race-1\",\n      \"ring\": \"UA-26-0002\",\n      \"clock\": \"2026-06-01T00:01:00Z\"\n    },\n    {\n      \"type\": \"arrival\",\n      \"timer_id\": \"L2\",\n      \"seq\": 6,\n      \"race_id\": \"race-1\",\n      \"ring\": \"UA-26-0004\",\n      \"clock\": \"2026-06-01T00:06:00Z\"\n    },\n    {\n      \"type\": \"power_on\",\n      \"timer_id\": \"L2\",\n      \"seq\": 3,\n      \"clock\": \"2026-06-01T00:00:00Z\"\n    }\n  ],\n  \"expected\": [\n    {\"ring\": \"UA-26-0001\", \"speed_m_per_min\": 1200.0},\n    {\"ring\": \"UA-26-0003\", \"speed_m_per_min\": 1000.0},\n    {\"ring\": \"UA-26-0004\", \"speed_m_per_min\": 937.5}\n  ],\n  \"working\": \"L1 seq1 is segment 0 with offset 0: 08:20 -> flight 1200 s, speed 24000*60/1200 = 1200.00. L2 seq1 starts segment 1; seq2 B2 at 00:01 is in segment 1 with no clock_check, so its true time is UNKNOWN and B2 is omitted (the seq5 check is in segment 2 after power_on seq3). L2 seq3 starts segment 2; seq5 clock_check gives offset 08:20 - 00:10 = +8h10m, applied to both seq4 (before the check) and seq6 (after). B3 seq4: true 08:15, flight 900 s, speed 15000*60/900 = 1000.00. B4 seq6: true 08:16, flight 960 s, speed 15000*60/960 = 937.50. Sort descending: 1200.00, 1000.00, 937.50.\"\n}"
+      },
+      "error": null,
+      "seconds": 22,
+      "tokens": {
+        "input": 1302,
+        "output": 8267,
+        "cache_read": 1070
+      },
+      "tool_calls": 1,
+      "task_id": "clock_reset#0"
+    },
+    {
+      "batch": "ca439da54f-p4-scenarios-deepseek",
+      "index": 16,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"name\":\"clock_reset_two_powerons_unchecked_and_precheck_arrival\",\"category\":\"clock_reset\",\"trap\":\"A naive service applies a clock_check offset only to arrivals after the check (or skips pre-check arrivals), and may carry a reset segment's offset back into an earlier unchecked segment or skip an unknown first arrival to use a later known one.\",\"events\":[{\"type\":\"race\",\"race_id\":\"R1\",\"release_at\":\"2026-06-01T08:00:00Z\",\"entries\":[{\"ring\":\"UA-26-0001\",\"loft_id\":\"L1\"},{\"ring\":\"UA-26-0002\",\"loft_id\":\"L2\"},{\"ring\":\"UA-26-0003\",\"loft_id\":\"L3\"},{\"ring\":\"UA-26-0004\",\"loft_id\":\"L3\"}],\"distances_m\":{\"L1\":6000,\"L2\":9000,\"L3\":10000}},{\"type\":\"arrival\",\"timer_id\":\"L3\",\"seq\":2,\"race_id\":\"R1\",\"ring\":\"UA-26-0003\",\"clock\":\"2026-06-01T00:10:00Z\"},{\"type\":\"clock_check\",\"timer_id\":\"L2\",\"seq\":4,\"clock\":\"2026-06-01T00:30:00Z\",\"true_time\":\"2026-06-01T09:00:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"UA-26-0001\",\"clock\":\"2026-06-01T08:20:00Z\"},{\"type\":\"power_on\",\"timer_id\":\"L3\",\"seq\":1,\"clock\":\"2026-06-01T00:00:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":2,\"race_id\":\"R1\",\"ring\":\"UA-26-0002\",\"clock\":\"2026-06-01T00:20:00Z\"},{\"type\":\"clock_check\",\"timer_id\":\"L3\",\"seq\":3,\"clock\":\"2026-06-01T00:30:00Z\",\"true_time\":\"2026-06-01T10:30:00Z\"},{\"type\":\"power_on\",\"timer_id\":\"L2\",\"seq\":3,\"clock\":\"2026-06-01T00:00:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L3\",\"seq\":4,\"race_id\":\"R1\",\"ring\":\"UA-26-0004\",\"clock\":\"2026-06-01T01:00:00Z\"},{\"type\":\"power_on\",\"timer_id\":\"L2\",\"seq\":1,\"clock\":\"2026-06-01T00:00:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":5,\"race_id\":\"R1\",\"ring\":\"UA-26-0002\",\"clock\":\"2026-06-01T00:40:00Z\"}],\"expected\":[{\"ring\":\"UA-26-0001\",\"speed_m_per_min\":300.0},{\"ring\":\"UA-26-0003\",\"speed_m_per_min\":76.92},{\"ring\":\"UA-26-0004\",\"speed_m_per_min\":55.56}],\"working\":\"L1: arrival 08:20 -> flight 20 min = 1200 s; speed = 6000*60/1200 = 300.00. L3: power_on seq1 starts segment1; clock_check seq3 in that same segment gives offset = 10:30-00:30 = +10h, applying to both arrivals in the segment. UA-26-0003 arrives seq2 clock 00:10 -> true 10:10, flight 2h10 = 7800 s; speed = 10000*60/7800 = 76.923... -> 76.92. UA-26-0004 arrives seq4 clock 01:00 -> true 11:00, flight 3h = 10800 s; speed = 10000*60/10800 = 55.555... -> 55.56. L2: power_on seq1 starts segment1, then power_on seq3 starts segment2; only segment2 has clock_check seq4 (offset 09:00-00:30 = +8h30m). UA-26-0002's first arrival is seq2 in unchecked segment1, so its true time is UNKNOWN; later seq5 has true 09:10 > release 08:00, so R6 leaves UA-26-0002 out entirely. Exact speeds sort 300 > 76.923... > 55.555...\"}"
+      },
+      "error": null,
+      "seconds": 18,
+      "tokens": {
+        "input": 486,
+        "output": 7019,
+        "cache_read": 1884
+      },
+      "tool_calls": 1,
+      "task_id": "clock_reset#1"
+    },
+    {
+      "batch": "ca439da54f-p4-scenarios-deepseek",
+      "index": 17,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"name\":\"clock_reset_unchecked_segment\",\"category\":\"clock_reset\",\"trap\":\"A naive implementation either applies the later clock_check offset to the earlier unchecked segment (crediting UA-26-0002) or applies a check only to arrivals after its seq (using the repeat entry for UA-26-0001 and getting 250.00 instead of 500.00).\",\"events\":[{\"type\":\"race\",\"race_id\":\"R1\",\"release_at\":\"2026-06-01T07:00:00Z\",\"entries\":[{\"ring\":\"UA-26-0001\",\"loft_id\":\"L1\"},{\"ring\":\"UA-26-0002\",\"loft_id\":\"L2\"},{\"ring\":\"UA-26-0003\",\"loft_id\":\"L3\"}],\"distances_m\":{\"L1\":10000,\"L2\":12000,\"L3\":9000}},{\"type\":\"clock_check\",\"timer_id\":\"L1\",\"seq\":3,\"clock\":\"2026-06-01T00:30:00Z\",\"true_time\":\"2026-06-01T07:30:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":4,\"race_id\":\"R1\",\"ring\":\"UA-26-0002\",\"clock\":\"2026-06-01T00:10:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L3\",\"seq\":2,\"race_id\":\"R1\",\"ring\":\"UA-26-0003\",\"clock\":\"2026-06-01T07:12:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":2,\"race_id\":\"R1\",\"ring\":\"UA-26-0001\",\"clock\":\"2026-06-01T00:20:00Z\"},{\"type\":\"power_on\",\"timer_id\":\"L2\",\"seq\":1,\"clock\":\"2026-06-01T00:00:00Z\"},{\"type\":\"power_on\",\"timer_id\":\"L1\",\"seq\":1,\"clock\":\"2026-06-01T00:00:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L3\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"UA-26-0003\",\"clock\":\"2026-06-01T06:50:00Z\"},{\"type\":\"clock_check\",\"timer_id\":\"L2\",\"seq\":5,\"clock\":\"2026-06-01T00:15:00Z\",\"true_time\":\"2026-06-01T07:15:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":2,\"race_id\":\"R1\",\"ring\":\"UA-26-0002\",\"clock\":\"2026-06-01T00:05:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":4,\"race_id\":\"R1\",\"ring\":\"UA-26-0001\",\"clock\":\"2026-06-01T00:40:00Z\"},{\"type\":\"power_on\",\"timer_id\":\"L2\",\"seq\":3,\"clock\":\"2026-06-01T00:00:00Z\"}],\"expected\":[{\"ring\":\"UA-26-0003\",\"speed_m_per_min\":750.0},{\"ring\":\"UA-26-0001\",\"speed_m_per_min\":500.0}],\"working\":\"L1: seq1 power_on starts segment 1; clock_check seq3 gives offset 07:30-00:30=7h, so seq2 (00:20) is true 07:20, flight 20min=1200s; speed=10000*60/1200=500.00. L1 seq4 is true 07:40 and is a repeat entry, ignored. L2: seq1 power_on starts segment 1, and seq2 (00:05) is in that unchecked segment so UNKNOWN; seq3 power_on starts segment 2, seq5 check gives offset 07:15-00:15=7h, seq4 true 07:10. B2's first arrival (seq2) is UNKNOWN and the later known arrival is after release, so by R6 UA-26-0002 is omitted. L3: seq1 06:50 <= release skipped; seq2 07:12, flight 12min=720s; speed=9000*60/720=750.00. Sorted: 750.00 then 500.00.\"}"
+      },
+      "error": null,
+      "seconds": 19,
+      "tokens": {
+        "input": 2371,
+        "output": 7154,
+        "cache_read": 0
+      },
+      "tool_calls": 1,
+      "task_id": "clock_reset#2"
+    },
+    {
+      "batch": "ca439da54f-p4-scenarios-deepseek",
+      "index": 18,
+      "status": "answered",
+      "answer": {
+        "answer": "{\n  \"name\": \"clock_reset_two_powerons_and_check_window\",\n  \"category\": \"clock_reset\",\n  \"trap\": \"A naive implementation applies a clock_check only to later seq arrivals (missing L1 seq2), applies the second segment's offset to an earlier unchecked segment (wrongly timing L2 seq11), or uses a later arrival despite an unresolved UNKNOWN first arrival (wrongly including L2). It may also fail to skip L3 seq22 when a later known pre-release event proves it was before release.\",\n  \"events\": [\n    {\"type\": \"arrival\", \"timer_id\": \"L1\", \"seq\": 4, \"race_id\": \"R1\", \"ring\": \"UA-26-0001\", \"clock\": \"2026-06-01T00:20:00Z\"},\n    {\"type\": \"arrival\", \"timer_id\": \"L2\", \"seq\": 11, \"race_id\": \"R1\", \"ring\": \"UA-26-0002\", \"clock\": \"2026-06-01T00:05:00Z\"},\n    {\"type\": \"arrival\", \"timer_id\": \"L3\", \"seq\": 20, \"race_id\": \"R1\", \"ring\": \"UA-26-0003\", \"clock\": \"2026-06-01T07:40:00Z\"},\n    {\"type\": \"race\", \"race_id\": \"R1\", \"release_at\": \"2026-06-01T08:00:00Z\", \"entries\": [{\"ring\": \"UA-26-0001\", \"loft_id\": \"L1\"}, {\"ring\": \"UA-26-0002\", \"loft_id\": \"L2\"}, {\"ring\": \"UA-26-0003\", \"loft_id\": \"L3\"}], \"distances_m\": {\"L1\": 1200, \"L2\": 1800, \"L3\": 2400}},\n    {\"type\": \"power_on\", \"timer_id\": \"L1\", \"seq\": 1, \"clock\": \"2026-06-01T00:00:00Z\"},\n    {\"type\": \"power_on\", \"timer_id\": \"L3\", \"seq\": 21, \"clock\": \"2026-06-01T00:00:00Z\"},\n    {\"type\": \"power_on\", \"timer_id\": \"L2\", \"seq\": 10, \"clock\": \"2026-06-01T00:00:00Z\"},\n    {\"type\": \"clock_check\", \"timer_id\": \"L1\", \"seq\": 3, \"clock\": \"2026-06-01T00:15:00Z\", \"true_time\": \"2026-06-01T08:12:00Z\"},\n    {\"type\": \"power_on\", \"timer_id\": \"L2\", \"seq\": 12, \"clock\": \"2026-06-01T00:01:00Z\"},\n    {\"type\": \"arrival\", \"timer_id\": \"L1\", \"seq\": 2, \"race_id\": \"R1\", \"ring\": \"UA-26-0001\", \"clock\": \"2026-06-01T00:12:00Z\"},\n    {\"type\": \"arrival\", \"timer_id\": \"L3\", \"seq\": 22, \"race_id\": \"R1\", \"ring\": \"UA-26-0003\", \"clock\": \"2026-06-01T00:10:00Z\"},\n    {\"type\": \"clock_check\", \"timer_id\": \"L2\", \"seq\": 13, \"clock\": \"2026-06-01T02:00:00Z\", \"true_time\": \"2026-06-01T08:30:00Z\"},\n    {\"type\": \"power_on\", \"timer_id\": \"L3\", \"seq\": 23, \"clock\": \"2026-06-01T00:01:00Z\"},\n    {\"type\": \"arrival\", \"timer_id\": \"L2\", \"seq\": 14, \"race_id\": \"R1\", \"ring\": \"UA-26-0002\", \"clock\": \"2026-06-01T02:05:00Z\"},\n    {\"type\": \"clock_check\", \"timer_id\": \"L3\", \"seq\": 24, \"clock\": \"2026-06-01T01:00:00Z\", \"true_time\": \"2026-06-01T07:55:00Z\"},\n    {\"type\": \"arrival\", \"timer_id\": \"L3\", \"seq\": 25, \"race_id\": \"R1\", \"ring\": \"UA-26-0003\", \"clock\": \"2026-06-01T01:03:00Z\"},\n    {\"type\": \"arrival\", \"timer_id\": \"L3\", \"seq\": 26, \"race_id\": \"R1\", \"ring\": \"UA-26-0003\", \"clock\": \"2026-06-01T01:10:00Z\"}\n  ],\n  \"expected\": [\n    {\"ring\": \"UA-26-0003\", \"speed_m_per_min\": 480.0},\n    {\"ring\": \"UA-26-0001\", \"speed_m_per_min\": 133.33}\n  ],\n  \"working\": \"L1: offset = 08:12 - 00:15 = 7:57; seq2 true = 00:12 + 7:57 = 08:09 (seq4 is later at 08:17), flight = 9 min = 540 s, speed = 1200*60/540 = 133.333... -> 133.33. L2: seq11 is in the unchecked segment after the first power_on -> UNKNOWN; seq14 is in the checked second segment at true 08:35 > release, and no later known event is <= release, so UA-26-0002 is left out. L3: seg0 seq20 = 07:40 <= release is skipped; seg1 seq22 is UNKNOWN; offset = 07:55 - 01:00 = 6:55, seq25 true = 07:58 <= release (proves seq22 before release and is itself skipped); seq26 true = 08:05, flight = 5 min = 300 s, speed = 2400*60/300 = 480.00.\"\n}"
+      },
+      "error": null,
+      "seconds": 39,
+      "tokens": {
+        "input": 488,
+        "output": 15822,
+        "cache_read": 1884
+      },
+      "tool_calls": 1,
+      "task_id": "clock_reset#3"
+    },
+    {
+      "batch": "ca439da54f-p4-scenarios-deepseek",
+      "index": 19,
+      "status": "answered",
+      "answer": {
+        "answer": "{\n  \"name\": \"clock_segment_reset_trap\",\n  \"category\": \"clock_reset\",\n  \"trap\": \"A naive implementation applies one clock_check offset to the entire timer or only to arrivals after the check, ignores segment boundaries from consecutive power_ons, or discards the first unknown-time arrival and later includes the bird. Here the first arrival of UA-26-0002 is in an unchecked segment and must suppress the bird even though a later checked arrival exists.\",\n  \"events\": [\n    {\"type\": \"power_on\", \"timer_id\": \"L2\", \"seq\": 1, \"clock\": \"2026-06-01T00:01:00Z\"},\n    {\"type\": \"power_on\", \"timer_id\": \"L1\", \"seq\": 1, \"clock\": \"2026-06-01T00:00:10Z\"},\n    {\"type\": \"arrival\", \"timer_id\": \"L1\", \"seq\": 2, \"race_id\": \"R1\", \"ring\": \"UA-26-0002\", \"clock\": \"2026-06-01T00:02:00Z\"},\n    {\"type\": \"power_on\", \"timer_id\": \"L1\", \"seq\": 3, \"clock\": \"2026-06-01T00:00:05Z\"},\n    {\"type\": \"clock_check\", \"timer_id\": \"L2\", \"seq\": 2, \"clock\": \"2026-06-01T00:03:00Z\", \"true_time\": \"2026-06-01T07:03:00Z\"},\n    {\"type\": \"race\", \"race_id\": \"R1\", \"release_at\": \"2026-06-01T07:00:00Z\", \"entries\": [\n      {\"ring\": \"UA-26-0001\", \"loft_id\": \"L1\"},\n      {\"ring\": \"UA-26-0002\", \"loft_id\": \"L1\"},\n      {\"ring\": \"UA-26-0003\", \"loft_id\": \"L2\"},\n      {\"ring\": \"UA-26-0004\", \"loft_id\": \"L1\"}\n    ], \"distances_m\": {\"L1\": 12000, \"L2\": 6000}},\n    {\"type\": \"arrival\", \"timer_id\": \"L1\", \"seq\": 6, \"race_id\": \"R1\", \"ring\": \"UA-26-0004\", \"clock\": \"2026-06-01T00:06:30Z\"},\n    {\"type\": \"arrival\", \"timer_id\": \"L1\", \"seq\": 4, \"race_id\": \"R1\", \"ring\": \"UA-26-0001\", \"clock\": \"2026-06-01T00:04:00Z\"},\n    {\"type\": \"arrival\", \"timer_id\": \"L2\", \"seq\": 3, \"race_id\": \"R1\", \"ring\": \"UA-26-0003\", \"clock\": \"2026-06-01T00:03:30Z\"},\n    {\"type\": \"clock_check\", \"timer_id\": \"L1\", \"seq\": 5, \"clock\": \"2026-06-01T00:05:00Z\", \"true_time\": \"2026-06-01T07:05:00Z\"},\n    {\"type\": \"arrival\", \"timer_id\": \"L1\", \"seq\": 7, \"race_id\": \"R1\", \"ring\": \"UA-26-0002\", \"clock\": \"2026-06-01T00:07:00Z\"}\n  ],\n  \"expected\": [\n    {\"ring\": \"UA-26-0001\", \"speed_m_per_min\": 3000.0},\n    {\"ring\": \"UA-26-0004\", \"speed_m_per_min\": 1846.15},\n    {\"ring\": \"UA-26-0003\", \"speed_m_per_min\": 1714.29}\n  ],\n  \"working\": \"UA-26-0001: L1 seq 4 is in segment 2 (after power_on seq 3); clock_check seq 5 gives offset 07:05:00 - 00:05:00 = 7h, so true time 07:04:00, flight 240s, speed 12000*60/240 = 3000.00. UA-26-0004: L1 seq 6 is in the same checked segment, true time 00:06:30 + 7h = 07:06:30, flight 390s, 12000*60/390 = 1846.1538 -> 1846.15. UA-26-0003: L2 clock_check seq 2 gives offset 07:03:00 - 00:03:00 = 7h; seq 3 true time 07:03:30, flight 210s, 6000*60/210 = 1714.2857 -> 1714.29. UA-26-0002: L1 seq 2 is in segment 1 (between power_on seq 1 and power_on seq 3), which has no clock_check, so its true time is UNKNOWN; seq 7 is later but known true time 07:07:00 > release, so the unknown first arrival still suppresses the bird and it is omitted.\"\n}"
+      },
+      "error": null,
+      "seconds": 17,
+      "tokens": {
+        "input": 487,
+        "output": 6985,
+        "cache_read": 1884
+      },
+      "tool_calls": 1,
+      "task_id": "clock_reset#4"
+    },
+    {
+      "batch": "ca439da54f-p4-scenarios-deepseek",
+      "index": 20,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"name\":\"ring_chain_ambiguous_unreported\",\"category\":\"rings\",\"trap\":\"A naive implementation may match rings only by direct/latest replacement, ignore replacements that arrive after arrivals, or resolve a component containing two entry rings by picking one entry. Here C reaches A only through the late A->B->C chain, E never matches D without a replacement, and the X/Y component makes X's arrival ambiguous for both entries.\",\"events\":[{\"type\":\"race\",\"race_id\":\"R1\",\"release_at\":\"2026-06-01T07:00:00Z\",\"entries\":[{\"ring\":\"A\",\"loft_id\":\"L1\"},{\"ring\":\"D\",\"loft_id\":\"L1\"},{\"ring\":\"X\",\"loft_id\":\"L2\"},{\"ring\":\"Y\",\"loft_id\":\"L2\"},{\"ring\":\"N\",\"loft_id\":\"L2\"}],\"distances_m\":{\"L1\":1200,\"L2\":2400}},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"E\",\"clock\":\"2026-06-01T07:05:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":2,\"race_id\":\"R1\",\"ring\":\"C\",\"clock\":\"2026-06-01T07:20:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"X\",\"clock\":\"2026-06-01T07:20:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":2,\"race_id\":\"R1\",\"ring\":\"N\",\"clock\":\"2026-06-01T07:30:00Z\"},{\"type\":\"ring_replaced\",\"old_ring\":\"A\",\"new_ring\":\"B\"},{\"type\":\"ring_replaced\",\"old_ring\":\"B\",\"new_ring\":\"C\"},{\"type\":\"ring_replaced\",\"old_ring\":\"X\",\"new_ring\":\"Y\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":3,\"race_id\":\"R1\",\"ring\":\"B\",\"clock\":\"2026-06-01T07:25:00Z\"}],\"expected\":[{\"ring\":\"N\",\"speed_m_per_min\":80.0},{\"ring\":\"A\",\"speed_m_per_min\":60.0}],\"working\":\"Release 07:00:00. N (entry ring N, loft L2): arrival L2 seq2 at 07:30:00 = 1800 s = 30 min, distance 2400 m, speed = 2400*60/1800 = 80.00. A (entry ring A, loft L1): late replacements A->B and B->C put C in A's component, so arrival L1 seq2 ring C at 07:20:00 = 1200 s = 20 min, distance 1200 m, speed = 1200*60/1200 = 60.00; later L1 seq3 ring B is a repeat and does not replace the first arrival. D has arrival ring E but no D->E replacement, so E matches no entry and D is omitted. X and Y are both entry rings in one component after X->Y; arrival X is ambiguous and ignored, so both X and Y are omitted.\"}"
+      },
+      "error": null,
+      "seconds": 18,
+      "tokens": {
+        "input": 479,
+        "output": 6794,
+        "cache_read": 1884
+      },
+      "tool_calls": 1,
+      "task_id": "rings#0"
+    },
+    {
+      "batch": "ca439da54f-p4-scenarios-deepseek",
+      "index": 21,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"name\":\"rings_chain_late_unmatched_ambiguous\",\"category\":\"rings\",\"trap\":\"Naive code matches arrivals only by exact entered ring or one replacement hop, ignores replacements that arrive after arrivals, or picks one of two entered rings in a merged component; here C must resolve through A->B->C, E must remain unmatched because D->E was never sent, and F/G arrivals must be dropped as ambiguous.\",\"events\":[{\"type\":\"race\",\"race_id\":\"R1\",\"release_at\":\"2026-06-01T07:00:00Z\",\"entries\":[{\"ring\":\"UA-26-0001\",\"loft_id\":\"L1\"},{\"ring\":\"UA-26-0004\",\"loft_id\":\"L2\"},{\"ring\":\"UA-26-0006\",\"loft_id\":\"L2\"},{\"ring\":\"UA-26-0007\",\"loft_id\":\"L2\"},{\"ring\":\"UA-26-0008\",\"loft_id\":\"L1\"}],\"distances_m\":{\"L1\":60000,\"L2\":48000}},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"UA-26-0003\",\"clock\":\"2026-06-01T07:20:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"UA-26-0005\",\"clock\":\"2026-06-01T07:10:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":2,\"race_id\":\"R1\",\"ring\":\"UA-26-0008\",\"clock\":\"2026-06-01T07:25:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":2,\"race_id\":\"R1\",\"ring\":\"UA-26-0006\",\"clock\":\"2026-06-01T07:15:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":3,\"race_id\":\"R1\",\"ring\":\"UA-26-0007\",\"clock\":\"2026-06-01T07:18:00Z\"},{\"type\":\"ring_replaced\",\"old_ring\":\"UA-26-0001\",\"new_ring\":\"UA-26-0002\"},{\"type\":\"ring_replaced\",\"old_ring\":\"UA-26-0002\",\"new_ring\":\"UA-26-0003\"},{\"type\":\"ring_replaced\",\"old_ring\":\"UA-26-0006\",\"new_ring\":\"UA-26-0007\"}],\"expected\":[{\"ring\":\"UA-26-0001\",\"speed_m_per_min\":3000.0},{\"ring\":\"UA-26-0008\",\"speed_m_per_min\":2400.0}],\"working\":\"UA-26-0003 is linked to entry UA-26-0001 through the late chain UA-26-0001->UA-26-0002->UA-26-0003; its L1 arrival at 07:20 is 1200 s after release, so 60000*60/1200 = 3000.00 m/min. UA-26-0008 is a normal L1 arrival at 07:25, 1500 s, so 60000*60/1500 = 2400.00 m/min. UA-26-0005 has no ring_replaced link to UA-26-0004, so it matches no entry. UA-26-0006->UA-26-0007 merges two entered rings, so both arrivals UA-26-0006 and UA-26-0007 are ambiguous and ignored; L2 therefore contributes no birds.\"}"
+      },
+      "error": null,
+      "seconds": 10,
+      "tokens": {
+        "input": 478,
+        "output": 3761,
+        "cache_read": 1884
+      },
+      "tool_calls": 1,
+      "task_id": "rings#1"
+    },
+    {
+      "batch": "ca439da54f-p4-scenarios-deepseek",
+      "index": 22,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"name\":\"ring_chain_late_ambiguous\",\"category\":\"rings\",\"trap\":\"A naive service matches arrivals by exact ring when they arrive, so it misses the late A->B->C chain and C arrival, and it may assign the ambiguous Y arrival to entered Y or X. It must also ignore arrival E because the D->E replacement was never sent.\",\"events\":[{\"type\":\"race\",\"race_id\":\"R1\",\"release_at\":\"2026-06-01T08:00:00Z\",\"entries\":[{\"ring\":\"A\",\"loft_id\":\"L1\"},{\"ring\":\"X\",\"loft_id\":\"L2\"},{\"ring\":\"Y\",\"loft_id\":\"L2\"},{\"ring\":\"D\",\"loft_id\":\"L1\"}],\"distances_m\":{\"L1\":1500,\"L2\":1800}},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"C\",\"clock\":\"2026-06-01T08:11:40Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"Y\",\"clock\":\"2026-06-01T08:10:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":2,\"race_id\":\"R1\",\"ring\":\"E\",\"clock\":\"2026-06-01T08:12:00Z\"},{\"type\":\"ring_replaced\",\"old_ring\":\"A\",\"new_ring\":\"B\"},{\"type\":\"ring_replaced\",\"old_ring\":\"B\",\"new_ring\":\"C\"},{\"type\":\"ring_replaced\",\"old_ring\":\"X\",\"new_ring\":\"Y\"}],\"expected\":[{\"ring\":\"A\",\"speed_m_per_min\":128.57}],\"working\":\"Late ring links are applied at query time: component {A,B,C} contains only entered ring A, so L1 seq1 arrival C belongs to A. Its true time is 08:11:40, flight time 700s, distance 1500m: 1500*60/700 = 128.5714..., rounded half-up to 128.57. Component {X,Y} contains two entered rings, so the L2 arrival Y is ambiguous and ignored; X and Y are omitted. Arrival E has no link to entered D, so D is omitted. Only A qualifies.\"}"
+      },
+      "error": null,
+      "seconds": 14,
+      "tokens": {
+        "input": 477,
+        "output": 4869,
+        "cache_read": 1884
+      },
+      "tool_calls": 1,
+      "task_id": "rings#2"
+    },
+    {
+      "batch": "ca439da54f-p4-scenarios-deepseek",
+      "index": 23,
+      "status": "answered",
+      "answer": {
+        "answer": "{\n  \"name\": \"late_ring_chain_and_ambiguous_component\",\n  \"category\": \"rings\",\n  \"trap\": \"A naive implementation matches arrivals only by exact ring currently in entries, or resolves rings eagerly at arrival time; it misses the late 0001->0002->0003 chain, wrongly attributes the L3 0007 arrival to entry 0007 instead of treating the 0007/0008 component as ambiguous, and may use the pre-release 0001 arrival. The never-sent 0004->0005 replacement must also leave entry 0004 omitted.\",\n  \"events\": [\n    {\n      \"type\": \"race\",\n      \"race_id\": \"race-2026-06-01\",\n      \"release_at\": \"2026-06-01T08:00:00Z\",\n      \"entries\": [\n        {\"ring\": \"UA-26-0001\", \"loft_id\": \"L1\"},\n        {\"ring\": \"UA-26-0004\", \"loft_id\": \"L2\"},\n        {\"ring\": \"UA-26-0006\", \"loft_id\": \"L2\"},\n        {\"ring\": \"UA-26-0007\", \"loft_id\": \"L3\"},\n        {\"ring\": \"UA-26-0008\", \"loft_id\": \"L3\"}\n      ],\n      \"distances_m\": {\"L1\": 66667, \"L2\": 30000, \"L3\": 50000}\n    },\n    {\n      \"type\": \"arrival\",\n      \"timer_id\": \"L1\",\n      \"seq\": 1,\n      \"race_id\": \"race-2026-06-01\",\n      \"ring\": \"UA-26-0001\",\n      \"clock\": \"2026-06-01T07:55:00Z\"\n    },\n    {\n      \"type\": \"arrival\",\n      \"timer_id\": \"L2\",\n      \"seq\": 1,\n      \"race_id\": \"race-2026-06-01\",\n      \"ring\": \"UA-26-0005\",\n      \"clock\": \"2026-06-01T08:10:00Z\"\n    },\n    {\n      \"type\": \"arrival\",\n      \"timer_id\": \"L3\",\n      \"seq\": 1,\n      \"race_id\": \"race-2026-06-01\",\n      \"ring\": \"UA-26-0007\",\n      \"clock\": \"2026-06-01T08:20:00Z\"\n    },\n    {\n      \"type\": \"arrival\",\n      \"timer_id\": \"L1\",\n      \"seq\": 2,\n      \"race_id\": \"race-2026-06-01\",\n      \"ring\": \"UA-26-0003\",\n      \"clock\": \"2026-06-01T09:06:40Z\"\n    },\n    {\n      \"type\": \"arrival\",\n      \"timer_id\": \"L2\",\n      \"seq\": 2,\n      \"race_id\": \"race-2026-06-01\",\n      \"ring\": \"UA-26-0006\",\n      \"clock\": \"2026-06-01T08:25:00Z\"\n    },\n    {\n      \"type\": \"ring_replaced\",\n      \"old_ring\": \"UA-26-0001\",\n      \"new_ring\": \"UA-26-0002\"\n    },\n    {\n      \"type\": \"ring_replaced\",\n      \"old_ring\": \"UA-26-0002\",\n      \"new_ring\": \"UA-26-0003\"\n    },\n    {\n      \"type\": \"ring_replaced\",\n      \"old_ring\": \"UA-26-0007\",\n      \"new_ring\": \"UA-26-0008\"\n    }\n  ],\n  \"expected\": [\n    {\"ring\": \"UA-26-0006\", \"speed_m_per_min\": 1200.0},\n    {\"ring\": \"UA-26-0001\", \"speed_m_per_min\": 1000.01}\n  ],\n  \"working\": \"Entry UA-26-0001 is at L1, 66667 m. L1 seq 1 at 07:55:00Z is before release and skipped. L1 seq 2 ring UA-26-0003 at 09:06:40Z is 4000 s after release; the late links 0001<->0002<->0003 make it belong to entry 0001. Speed = 66667*60/4000 = 1000.005, rounded half-up to 1000.01. Entry UA-26-0006 is at L2, 30000 m; L2 seq 2 at 08:25:00Z gives 1500 s, speed = 30000*60/1500 = 1200.00. Entry UA-26-0004 has no link to arrival ring UA-26-0005, so it is omitted. Entries UA-26-0007 and UA-26-0008 are linked, so the component holds two entered rings; the L3 arrival with UA-26-0007 is ambiguous and ignored, omitting both. Sort: 1200.00 above 1000.005.\"\n}"
+      },
+      "error": null,
+      "seconds": 32,
+      "tokens": {
+        "input": 479,
+        "output": 11894,
+        "cache_read": 1884
+      },
+      "tool_calls": 1,
+      "task_id": "rings#3"
+    },
+    {
+      "batch": "ca439da54f-p4-scenarios-deepseek",
+      "index": 24,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"name\":\"rings_chain_late_unsent_ambiguous\",\"category\":\"rings\",\"trap\":\"A naive implementation matches arrival rings only against the entry ring or only against replacements that arrived before the arrival, and therefore misses C->A and A->B->C; it also treats an arrival ring linked to two entries as belonging to one of them instead of ignoring it as ambiguous.\",\"events\":[{\"type\":\"race\",\"race_id\":\"R1\",\"release_at\":\"2026-06-01T07:00:00Z\",\"entries\":[{\"ring\":\"A\",\"loft_id\":\"L1\"},{\"ring\":\"D\",\"loft_id\":\"L2\"},{\"ring\":\"F\",\"loft_id\":\"L2\"},{\"ring\":\"G\",\"loft_id\":\"L3\"},{\"ring\":\"H\",\"loft_id\":\"L3\"}],\"distances_m\":{\"L1\":1000,\"L2\":2000,\"L3\":2400}},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"C\",\"clock\":\"2026-06-01T07:10:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"E\",\"clock\":\"2026-06-01T07:15:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L3\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"G\",\"clock\":\"2026-06-01T07:20:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L3\",\"seq\":2,\"race_id\":\"R1\",\"ring\":\"H\",\"clock\":\"2026-06-01T07:30:00Z\"},{\"type\":\"ring_replaced\",\"old_ring\":\"A\",\"new_ring\":\"B\"},{\"type\":\"ring_replaced\",\"old_ring\":\"B\",\"new_ring\":\"C\"},{\"type\":\"ring_replaced\",\"old_ring\":\"F\",\"new_ring\":\"G\"}],\"expected\":[{\"ring\":\"A\",\"speed_m_per_min\":100.0},{\"ring\":\"H\",\"speed_m_per_min\":80.0}],\"working\":\"A: linked A-B-C, so arrival C at L1 belongs to entry A; 1000 m over 600 s = 100.00 m/min. H: arrival H at L3 belongs to entry H; 2400 m over 1800 s = 80.00 m/min. E is ignored because D->E was never sent. Arrival G is ambiguous because replacement F->G puts both entered rings F and G in one component, so it is ignored. Order: 100.00 then 80.00.\"}"
+      },
+      "error": null,
+      "seconds": 13,
+      "tokens": {
+        "input": 477,
+        "output": 4841,
+        "cache_read": 1884
+      },
+      "tool_calls": 1,
+      "task_id": "rings#4"
+    },
+    {
+      "batch": "ca439da54f-p4-scenarios-deepseek",
+      "index": 25,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"name\":\"release_edge_neighbour_visit\",\"category\":\"release_edges\",\"trap\":\"A naive implementation may accept the arrival exactly at release_at (or a conflicting retry that shifts it just after release), use the repeat entry, include the non-entered bird, or use UA-26-0002's visit to neighbour loft L1 as its first arrival. The rules skip all times <= release_at, keep the first received copy of (timer_id, seq), use only the bird's own loft timer, and take the first post-release entry.\",\"events\":[{\"type\":\"race\",\"race_id\":\"R-2026-06-01\",\"release_at\":\"2026-06-01T07:00:00Z\",\"entries\":[{\"ring\":\"UA-26-0001\",\"loft_id\":\"L1\"},{\"ring\":\"UA-26-0002\",\"loft_id\":\"L2\"},{\"ring\":\"UA-26-0003\",\"loft_id\":\"L3\"}],\"distances_m\":{\"L1\":12000,\"L2\":18000,\"L3\":24000}},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":1,\"race_id\":\"R-2026-06-01\",\"ring\":\"UA-26-0002\",\"clock\":\"2026-06-01T07:05:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":5,\"race_id\":\"R-2026-06-01\",\"ring\":\"UA-26-0001\",\"clock\":\"2026-06-01T07:02:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":1,\"race_id\":\"R-2026-06-01\",\"ring\":\"UA-26-0001\",\"clock\":\"2026-06-01T06:59:50Z\"},{\"type\":\"arrival\",\"timer_id\":\"L3\",\"seq\":1,\"race_id\":\"R-2026-06-01\",\"ring\":\"UA-26-0003\",\"clock\":\"2026-06-01T06:59:30Z\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":2,\"race_id\":\"R-2026-06-01\",\"ring\":\"UA-26-0001\",\"clock\":\"2026-06-01T07:00:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":3,\"race_id\":\"R-2026-06-01\",\"ring\":\"UA-26-0002\",\"clock\":\"2026-06-01T07:01:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L3\",\"seq\":2,\"race_id\":\"R-2026-06-01\",\"ring\":\"UA-26-0003\",\"clock\":\"2026-06-01T07:00:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":4,\"race_id\":\"R-2026-06-01\",\"ring\":\"UA-26-9999\",\"clock\":\"2026-06-01T07:01:30Z\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":6,\"race_id\":\"R-2026-06-01\",\"ring\":\"UA-26-0001\",\"clock\":\"2026-06-01T07:02:30Z\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":2,\"race_id\":\"R-2026-06-01\",\"ring\":\"UA-26-0001\",\"clock\":\"2026-06-01T07:00:30Z\"}],\"expected\":[{\"ring\":\"UA-26-0001\",\"speed_m_per_min\":6000.00},{\"ring\":\"UA-26-0002\",\"speed_m_per_min\":3600.00}],\"working\":\"UA-26-0001 at L1: seq1 06:59:50 <= release skipped; seq2 first copy 07:00:00 exactly at release skipped (later conflicting retry ignored by R2); seq5 07:02:00 is first > release, flight 120 s, 12000*60/120 = 6000.00; seq6 repeat ignored. UA-26-0002 entered at L2: its L1 seq3 visit is a neighbour loft and ignored; own loft L2 seq1 07:05:00 gives flight 300 s, 18000*60/300 = 3600.00. UA-26-0003 at L3 has only 06:59:30 and 07:00:00, both <= release, so it is omitted. Non-entered UA-26-9999 is ignored. Sorted by exact speed descending.\"}"
+      },
+      "error": null,
+      "seconds": 20,
+      "tokens": {
+        "input": 481,
+        "output": 7555,
+        "cache_read": 1884
+      },
+      "tool_calls": 1,
+      "task_id": "release_edges#0"
+    },
+    {
+      "batch": "ca439da54f-p4-scenarios-deepseek",
+      "index": 26,
+      "status": "answered",
+      "answer": {
+        "answer": "{\n  \"name\": \"release_edge_first_after_and_neighbour_visit\",\n  \"category\": \"release_edges\",\n  \"trap\": \"A naive implementation counts entries at exactly release_at or a repeat/neighbour-loft entry as the first valid arrival, and it may include birds not in entries. The correct rule skips every arrival <= release_at, uses the first own-loft arrival after release in seq order, and ignores arrivals at another loft.\",\n  \"events\": [\n    {\"type\": \"arrival\", \"timer_id\": \"L1\", \"seq\": 6, \"race_id\": \"R-2026-06-01\", \"ring\": \"UA-26-0001\", \"clock\": \"2026-06-01T08:05:30Z\"},\n    {\"type\": \"arrival\", \"timer_id\": \"L1\", \"seq\": 2, \"race_id\": \"R-2026-06-01\", \"ring\": \"UA-26-0001\", \"clock\": \"2026-06-01T08:00:00Z\"},\n    {\"type\": \"arrival\", \"timer_id\": \"L3\", \"seq\": 2, \"race_id\": \"R-2026-06-01\", \"ring\": \"UA-26-0003\", \"clock\": \"2026-06-01T08:06:00Z\"},\n    {\"type\": \"arrival\", \"timer_id\": \"L1\", \"seq\": 3, \"race_id\": \"R-2026-06-01\", \"ring\": \"UA-26-0002\", \"clock\": \"2026-06-01T08:00:30Z\"},\n    {\n      \"type\": \"race\",\n      \"race_id\": \"R-2026-06-01\",\n      \"release_at\": \"2026-06-01T08:00:00Z\",\n      \"entries\": [\n        {\"ring\": \"UA-26-0001\", \"loft_id\": \"L1\"},\n        {\"ring\": \"UA-26-0002\", \"loft_id\": \"L2\"},\n        {\"ring\": \"UA-26-0003\", \"loft_id\": \"L3\"}\n      ],\n      \"distances_m\": {\"L1\": 3000, \"L2\": 6000, \"L3\": 9000}\n    },\n    {\"type\": \"arrival\", \"timer_id\": \"L1\", \"seq\": 5, \"race_id\": \"R-2026-06-01\", \"ring\": \"UA-26-0001\", \"clock\": \"2026-06-01T08:05:00Z\"},\n    {\"type\": \"arrival\", \"timer_id\": \"L2\", \"seq\": 1, \"race_id\": \"R-2026-06-01\", \"ring\": \"UA-26-0002\", \"clock\": \"2026-06-01T08:08:00Z\"},\n    {\"type\": \"arrival\", \"timer_id\": \"L3\", \"seq\": 1, \"race_id\": \"R-2026-06-01\", \"ring\": \"UA-26-0003\", \"clock\": \"2026-06-01T08:00:00Z\"},\n    {\"type\": \"arrival\", \"timer_id\": \"L1\", \"seq\": 4, \"race_id\": \"R-2026-06-01\", \"ring\": \"UA-26-9999\", \"clock\": \"2026-06-01T08:02:00Z\"},\n    {\"type\": \"arrival\", \"timer_id\": \"L1\", \"seq\": 1, \"race_id\": \"R-2026-06-01\", \"ring\": \"UA-26-0001\", \"clock\": \"2026-06-01T07:59:59Z\"}\n  ],\n  \"expected\": [\n    {\"ring\": \"UA-26-0003\", \"speed_m_per_min\": 1500.00},\n    {\"ring\": \"UA-26-0002\", \"speed_m_per_min\": 750.00},\n    {\"ring\": \"UA-26-0001\", \"speed_m_per_min\": 600.00}\n  ],\n  \"working\": \"UA-26-0001 at L1 in seq order: seq1 07:59:59 <= release skip; seq2 08:00:00 <= release skip; seq5 08:05:00 > release gives 300 s flight, seq6 repeat ignored. Speed = 3000*60/300 = 600.00. UA-26-0002 entered at L2: L1 seq3 08:00:30 is a visit to another loft and ignored; own L2 seq1 at 08:08:00 gives 480 s. Speed = 6000*60/480 = 750.00. UA-26-0003 at L3: seq1 08:00:00 <= release skip; seq2 08:06:00 gives 360 s. Speed = 9000*60/360 = 1500.00. UA-26-9999 is not in entries and ignored. Exact speeds sort descending as 1500.00, 750.00, 600.00.\"\n}"
+      },
+      "error": null,
+      "seconds": 23,
+      "tokens": {
+        "input": 482,
+        "output": 9297,
+        "cache_read": 1884
+      },
+      "tool_calls": 1,
+      "task_id": "release_edges#1"
+    },
+    {
+      "batch": "ca439da54f-p4-scenarios-deepseek",
+      "index": 27,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"name\":\"release_edges_repeat_neighbour_exact\",\"category\":\"release_edges\",\"trap\":\"A naive implementation may use arrival delivery order, accept an arrival exactly at release_at, credit a bird at a neighbour's loft, or include a non-entered bird; it would then use R1's 08:12 repeat (wrong because seq2 at 08:10 is first after release), accept R2's exact-release 08:00 entry, or use R3's 08:05 neighbour-loft entry.\",\"events\":[{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":3,\"race_id\":\"RACE-1\",\"ring\":\"R1\",\"clock\":\"2026-06-01T08:12:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":1,\"race_id\":\"RACE-1\",\"ring\":\"R1\",\"clock\":\"2026-06-01T07:59:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":1,\"race_id\":\"RACE-1\",\"ring\":\"R2\",\"clock\":\"2026-06-01T08:00:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":2,\"race_id\":\"RACE-1\",\"ring\":\"R3\",\"clock\":\"2026-06-01T08:05:00Z\"},{\"type\":\"race\",\"race_id\":\"RACE-1\",\"release_at\":\"2026-06-01T08:00:00Z\",\"entries\":[{\"ring\":\"R1\",\"loft_id\":\"L1\"},{\"ring\":\"R2\",\"loft_id\":\"L2\"},{\"ring\":\"R3\",\"loft_id\":\"L3\"}],\"distances_m\":{\"L1\":12000,\"L2\":15000,\"L3\":18000}},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":2,\"race_id\":\"RACE-1\",\"ring\":\"R1\",\"clock\":\"2026-06-01T08:10:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L3\",\"seq\":1,\"race_id\":\"RACE-1\",\"ring\":\"R3\",\"clock\":\"2026-06-01T08:20:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":3,\"race_id\":\"RACE-1\",\"ring\":\"R2\",\"clock\":\"2026-06-01T08:15:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":4,\"race_id\":\"RACE-1\",\"ring\":\"R9\",\"clock\":\"2026-06-01T08:25:00Z\"}],\"expected\":[{\"ring\":\"R1\",\"speed_m_per_min\":1200.0},{\"ring\":\"R2\",\"speed_m_per_min\":1000.0},{\"ring\":\"R3\",\"speed_m_per_min\":900.0}],\"working\":\"R1: own loft L1, seq1 07:59 <= release skipped; seq2 08:10 first > release; 600 s; 12000*60/600 = 1200.00 m/min; seq3 08:12 repeat ignored. R2: own loft L2, seq1 at 08:00 exactly release skipped; seq3 08:15 first > release; 900 s; 15000*60/900 = 1000.00 m/min. R3: L2 seq2 at 08:05 is a neighbour-loft arrival and ignored; own loft L3 seq1 08:20 gives 1200 s; 18000*60/1200 = 900.00 m/min. R9 is not entered and ignored. Sorted by exact speed descending.\"}"
+      },
+      "error": null,
+      "seconds": 13,
+      "tokens": {
+        "input": 481,
+        "output": 5188,
+        "cache_read": 1884
+      },
+      "tool_calls": 1,
+      "task_id": "release_edges#2"
+    },
+    {
+      "batch": "ca439da54f-p4-scenarios-deepseek",
+      "index": 28,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"name\":\"release_edges_neighbor_and_repeat\",\"category\":\"release_edges\",\"trap\":\"A naive implementation uses the earliest arrival at any loft, treats arrivals at or before release as valid, processes arrivals in receive order, and includes unentered rings; correct behavior requires own-loft seq order, skipping <= release_at, and entry-only birds.\",\"events\":[{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":4,\"race_id\":\"R1\",\"ring\":\"UA-26-0003\",\"clock\":\"2026-06-01T08:18:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"UA-26-0002\",\"clock\":\"2026-06-01T08:00:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"UA-26-0001\",\"clock\":\"2026-06-01T07:59:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":2,\"race_id\":\"R1\",\"ring\":\"UA-26-0001\",\"clock\":\"2026-06-01T08:10:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":2,\"race_id\":\"R1\",\"ring\":\"UA-26-9999\",\"clock\":\"2026-06-01T08:05:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":3,\"race_id\":\"R1\",\"ring\":\"UA-26-0002\",\"clock\":\"2026-06-01T08:30:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":3,\"race_id\":\"R1\",\"ring\":\"UA-26-0003\",\"clock\":\"2026-06-01T08:15:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":5,\"race_id\":\"R1\",\"ring\":\"UA-26-0001\",\"clock\":\"2026-06-01T08:20:00Z\"},{\"type\":\"race\",\"race_id\":\"R1\",\"release_at\":\"2026-06-01T08:00:00Z\",\"entries\":[{\"ring\":\"UA-26-0001\",\"loft_id\":\"L1\"},{\"ring\":\"UA-26-0002\",\"loft_id\":\"L2\"},{\"ring\":\"UA-26-0003\",\"loft_id\":\"L1\"}],\"distances_m\":{\"L1\":12000,\"L2\":9000}}],\"expected\":[{\"ring\":\"UA-26-0003\",\"speed_m_per_min\":800.0},{\"ring\":\"UA-26-0001\",\"speed_m_per_min\":600.0},{\"ring\":\"UA-26-0002\",\"speed_m_per_min\":300.0}],\"working\":\"UA-26-0003 at L1 (12000 m): seq3 08:15 is first after release; seq4 08:18 is a repeat, so 15 min => 12000/15 = 800.00. UA-26-0001 at L1 (12000 m): seq1 07:59 is before release, L2 08:10 is a neighbour-loft visit (ignored), seq5 08:20 gives 20 min => 12000/20 = 600.00. UA-26-0002 at L2 (9000 m): 08:00:00 equals release_at and is skipped; 08:30 gives 30 min => 9000/30 = 300.00. UA-26-9999 is not in entries and is ignored; UA-26-0001's L2 arrival is not at its own loft.\"}"
+      },
+      "error": null,
+      "seconds": 13,
+      "tokens": {
+        "input": 483,
+        "output": 5055,
+        "cache_read": 1884
+      },
+      "tool_calls": 1,
+      "task_id": "release_edges#3"
+    },
+    {
+      "batch": "ca439da54f-p4-scenarios-deepseek",
+      "index": 29,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"name\":\"release_edges_neighbour_loft\",\"category\":\"release_edges\",\"trap\":\"A naive implementation takes the first recorded entry without excluding times <= release_at (so pre-release or exactly-at-release stamps produce bogus flight times), and lets a neighbour-loft visit count as UA-3's arrival, giving it a huge speed from the L2 stop instead of its own L3 entry; it may also miss the UA-1/UA-3 tie-break or wrongly include UA-4.\",\"events\":[{\"type\":\"race\",\"race_id\":\"R1\",\"release_at\":\"2026-06-01T06:00:00Z\",\"entries\":[{\"ring\":\"UA-1\",\"loft_id\":\"L1\"},{\"ring\":\"UA-2\",\"loft_id\":\"L2\"},{\"ring\":\"UA-3\",\"loft_id\":\"L3\"},{\"ring\":\"UA-4\",\"loft_id\":\"L2\"}],\"distances_m\":{\"L1\":12000,\"L2\":18000,\"L3\":24000}},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":5,\"race_id\":\"R1\",\"ring\":\"UA-2\",\"clock\":\"2026-06-01T06:12:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"UA-1\",\"clock\":\"2026-06-01T05:59:30Z\"},{\"type\":\"arrival\",\"timer_id\":\"L3\",\"seq\":4,\"race_id\":\"R1\",\"ring\":\"UA-3\",\"clock\":\"2026-06-01T06:22:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"UA-4\",\"clock\":\"2026-06-01T05:58:30Z\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":3,\"race_id\":\"R1\",\"ring\":\"UA-1\",\"clock\":\"2026-06-01T06:10:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L3\",\"seq\":2,\"race_id\":\"R1\",\"ring\":\"UA-3\",\"clock\":\"2026-06-01T06:00:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":4,\"race_id\":\"R1\",\"ring\":\"UA-3\",\"clock\":\"2026-06-01T06:05:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":2,\"race_id\":\"R1\",\"ring\":\"UA-1\",\"clock\":\"2026-06-01T06:00:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L3\",\"seq\":3,\"race_id\":\"R1\",\"ring\":\"UA-3\",\"clock\":\"2026-06-01T06:20:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":6,\"race_id\":\"R1\",\"ring\":\"UA-2\",\"clock\":\"2026-06-01T06:14:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":5,\"race_id\":\"R1\",\"ring\":\"UA-1\",\"clock\":\"2026-06-01T06:12:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L3\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"UA-3\",\"clock\":\"2026-06-01T05:58:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":2,\"race_id\":\"R1\",\"ring\":\"UA-2\",\"clock\":\"2026-06-01T05:59:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":4,\"race_id\":\"R1\",\"ring\":\"UA-9\",\"clock\":\"2026-06-01T06:11:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":3,\"race_id\":\"R1\",\"ring\":\"UA-2\",\"clock\":\"2026-06-01T06:00:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L3\",\"seq\":5,\"race_id\":\"R1\",\"ring\":\"UA-7\",\"clock\":\"2026-06-01T06:30:00Z\"}],\"expected\":[{\"ring\":\"UA-2\",\"speed_m_per_min\":1500.0},{\"ring\":\"UA-1\",\"speed_m_per_min\":1200.0},{\"ring\":\"UA-3\",\"speed_m_per_min\":1200.0}],\"working\":\"No power cuts, so every clock is true time; release_at=06:00:00. All timers are segment 0 with offset 0. UA-1 (L1, 12000 m): seq1 05:59:30 pre-release skip, seq2 06:00:00 exactly release skip, seq3 06:10:00 first > release -> 600 s; 12000*60/600=1200.00 m/min; seq5 06:12:00 repeat ignored. UA-2 (L2, 18000 m): seq1 06:00:00 exactly release skip, seq5 06:12:00 -> 720 s; 18000*60/720=1500.00 m/min; seq6 repeat ignored. UA-3 (L3, 24000 m): seq1 05:58:00 and seq2 06:00:00 skipped (<= release), seq3 06:20:00 -> 1200 s; 24000*60/1200=1200.00 m/min; its L2 seq4 06:05:00 arrival is at a neighbour loft and ignored; seq4 repeat ignored. UA-4 (L2) has only seq1 05:58:30 before release -> omitted. UA-9 and UA-7 are not entered -> ignored. Sort by exact speed desc (1500.00, 1200.00, 1200.00), tie broken by ring ascending: UA-2, UA-1, UA-3.\"}"
+      },
+      "error": null,
+      "seconds": 11,
+      "tokens": {
+        "input": 483,
+        "output": 5002,
+        "cache_read": 1884
+      },
+      "tool_calls": 1,
+      "task_id": "release_edges#4"
+    },
+    {
+      "batch": "ca439da54f-p4-scenarios-deepseek",
+      "index": 30,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"name\":\"rounding_ties_exact_order\",\"category\":\"rounding_ties\",\"trap\":\"A naive implementation sorts by rounded speed (all 234.13) or uses banker's rounding on the exact half-cent 234.125, and thus misorders C/A/B or displays 234.12 for A/B.\",\"events\":[{\"type\":\"race\",\"race_id\":\"R-ROUND-1\",\"release_at\":\"2026-06-01T08:00:00Z\",\"entries\":[{\"ring\":\"UA-26-0001\",\"loft_id\":\"L1\"},{\"ring\":\"UA-26-0002\",\"loft_id\":\"L2\"},{\"ring\":\"UA-26-0003\",\"loft_id\":\"L3\"}],\"distances_m\":{\"L1\":1873,\"L2\":3746,\"L3\":558}},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":1,\"race_id\":\"R-ROUND-1\",\"ring\":\"UA-26-0002\",\"clock\":\"2026-06-01T08:16:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L3\",\"seq\":1,\"race_id\":\"R-ROUND-1\",\"ring\":\"UA-26-0003\",\"clock\":\"2026-06-01T08:02:23Z\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":1,\"race_id\":\"R-ROUND-1\",\"ring\":\"UA-26-0001\",\"clock\":\"2026-06-01T08:08:00Z\"}],\"expected\":[{\"ring\":\"UA-26-0003\",\"speed_m_per_min\":234.13},{\"ring\":\"UA-26-0001\",\"speed_m_per_min\":234.13},{\"ring\":\"UA-26-0002\",\"speed_m_per_min\":234.13}],\"working\":\"A: 1873*60/480=234.125 exactly, half-up to 234.13. B: 3746*60/960=234.125 exactly, half-up to 234.13. C: 558*60/143=33480/143=234.1258741258..., half-up to 234.13. Exact order is C (234.125874...) > A = B (234.125), with A before B by ring ascending.\"}"
+      },
+      "error": null,
+      "seconds": 24,
+      "tokens": {
+        "input": 486,
+        "output": 8927,
+        "cache_read": 1884
+      },
+      "tool_calls": 1,
+      "task_id": "rounding_ties#0"
+    },
+    {
+      "batch": "ca439da54f-p4-scenarios-deepseek",
+      "index": 31,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"name\":\"rounding_ties_all_same_cent\",\"category\":\"rounding_ties\",\"trap\":\"A naive implementation may round before sorting (then sort all tied rounded speeds by ring), or use banker's rounding that turns 15.625 into 15.62; exact speeds must be ordered first, with 15.625 rounded half-up to 15.63.\",\"events\":[{\"type\":\"race\",\"race_id\":\"R1\",\"release_at\":\"2026-06-01T07:00:00Z\",\"entries\":[{\"ring\":\"UA-26-0001\",\"loft_id\":\"L1\"},{\"ring\":\"UA-26-0002\",\"loft_id\":\"L1\"},{\"ring\":\"UA-26-0003\",\"loft_id\":\"L2\"},{\"ring\":\"UA-26-0004\",\"loft_id\":\"L2\"}],\"distances_m\":{\"L1\":1000,\"L2\":1200}},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"UA-26-0003\",\"clock\":\"2026-06-01T08:16:46Z\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"UA-26-0001\",\"clock\":\"2026-06-01T08:04:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":2,\"race_id\":\"R1\",\"ring\":\"UA-26-0004\",\"clock\":\"2026-06-01T08:16:47Z\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":2,\"race_id\":\"R1\",\"ring\":\"UA-26-0002\",\"clock\":\"2026-06-01T08:04:00Z\"}],\"expected\":[{\"ring\":\"UA-26-0003\",\"speed_m_per_min\":15.63},{\"ring\":\"UA-26-0004\",\"speed_m_per_min\":15.63},{\"ring\":\"UA-26-0001\",\"speed_m_per_min\":15.63},{\"ring\":\"UA-26-0002\",\"speed_m_per_min\":15.63}],\"working\":\"Release 07:00:00. L1 distance 1000 m: UA-26-0001 and UA-26-0002 arrive at 08:04:00, flight 3840 s, exact speed 60000/3840 = 15.625, half-up 15.63; exact tie broken by ring ascending (0001 before 0002). L2 distance 1200 m: UA-26-0003 at 08:16:46 has flight 4606 s, exact speed 72000/4606 = 15.631784..., rounded 15.63; UA-26-0004 at 08:16:47 has flight 4607 s, exact speed 72000/4607 = 15.628391..., rounded 15.63. Exact ordering is 0003 (15.631784) > 0004 (15.628391) > 0001 (15.625) = 0002 (15.625).\"}"
+      },
+      "error": null,
+      "seconds": 11,
+      "tokens": {
+        "input": 486,
+        "output": 3966,
+        "cache_read": 1884
+      },
+      "tool_calls": 1,
+      "task_id": "rounding_ties#1"
+    },
+    {
+      "batch": "ca439da54f-p4-scenarios-deepseek",
+      "index": 32,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"name\":\"rounding_half_cent_and_exact_tie\",\"category\":\"rounding_ties\",\"trap\":\"A naive implementation using binary floating-point/bankers rounding mis-rounds 1500.015, and sorting by the rounded speed then ring puts UA-26-0003 before UA-26-0004 even though UA-26-0004 has the higher exact speed.\",\"events\":[{\"type\":\"race\",\"race_id\":\"R1\",\"release_at\":\"2026-06-01T06:00:00Z\",\"entries\":[{\"ring\":\"UA-26-0001\",\"loft_id\":\"L2\"},{\"ring\":\"UA-26-0002\",\"loft_id\":\"L1\"},{\"ring\":\"UA-26-0003\",\"loft_id\":\"L4\"},{\"ring\":\"UA-26-0004\",\"loft_id\":\"L3\"}],\"distances_m\":{\"L1\":100001,\"L2\":200002,\"L3\":112501,\"L4\":150001}},{\"type\":\"arrival\",\"timer_id\":\"L4\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"UA-26-0003\",\"clock\":\"2026-06-01T07:40:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"UA-26-0001\",\"clock\":\"2026-06-01T08:13:20Z\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"UA-26-0002\",\"clock\":\"2026-06-01T07:06:40Z\"},{\"type\":\"arrival\",\"timer_id\":\"L3\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"UA-26-0004\",\"clock\":\"2026-06-01T07:15:00Z\"}],\"expected\":[{\"ring\":\"UA-26-0001\",\"speed_m_per_min\":1500.02},{\"ring\":\"UA-26-0002\",\"speed_m_per_min\":1500.02},{\"ring\":\"UA-26-0004\",\"speed_m_per_min\":1500.01},{\"ring\":\"UA-26-0003\",\"speed_m_per_min\":1500.01}],\"working\":\"UA-26-0001: 200002*60/8000 = 1500.015 exactly -> half-up 1500.02; UA-26-0002: 100001*60/4000 = 1500.015 exactly -> half-up 1500.02; tie at equal exact speed broken by ring ascending (0001 before 0002). UA-26-0004: 112501*60/4500 = 1500.013333... -> 1500.01; UA-26-0003: 150001*60/6000 = 1500.010 exactly -> 1500.01. UA-26-0004 has higher exact speed than UA-26-0003 despite equal rounded speed, so it sorts first.\"}"
+      },
+      "error": null,
+      "seconds": 19,
+      "tokens": {
+        "input": 486,
+        "output": 6594,
+        "cache_read": 1884
+      },
+      "tool_calls": 1,
+      "task_id": "rounding_ties#2"
+    },
+    {
+      "batch": "ca439da54f-p4-scenarios-deepseek",
+      "index": 33,
+      "status": "answered",
+      "answer": {
+        "answer": "{\n  \"name\": \"rounding_ties_exact_sort\",\n  \"category\": \"rounding_ties\",\n  \"trap\": \"A naive implementation rounds each speed before sorting, uses half-even instead of half-up, or tie-breaks equal rounded speeds by ring. It would mishandle 100.005 half-up rounding and would order the four 100.00-rounded birds by ring rather than by exact speed.\",\n  \"events\": [\n    {\n      \"type\": \"race\",\n      \"race_id\": \"R1\",\n      \"release_at\": \"2026-06-01T06:00:00Z\",\n      \"entries\": [\n        {\"ring\": \"UA-26-0001\", \"loft_id\": \"L4\"},\n        {\"ring\": \"UA-26-0002\", \"loft_id\": \"L3\"},\n        {\"ring\": \"UA-26-0003\", \"loft_id\": \"L2\"},\n        {\"ring\": \"UA-26-0004\", \"loft_id\": \"L1\"},\n        {\"ring\": \"UA-26-0005\", \"loft_id\": \"L4\"}\n      ],\n      \"distances_m\": {\n        \"L1\": 20001,\n        \"L2\": 25001,\n        \"L3\": 5000,\n        \"L4\": 60000\n      }\n    },\n    {\n      \"type\": \"arrival\",\n      \"timer_id\": \"L4\",\n      \"seq\": 2,\n      \"race_id\": \"R1\",\n      \"ring\": \"UA-26-0001\",\n      \"clock\": \"2026-06-01T16:00:01Z\"\n    },\n    {\n      \"type\": \"arrival\",\n      \"timer_id\": \"L2\",\n      \"seq\": 1,\n      \"race_id\": \"R1\",\n      \"ring\": \"UA-26-0003\",\n      \"clock\": \"2026-06-01T10:10:00Z\"\n    },\n    {\n      \"type\": \"arrival\",\n      \"timer_id\": \"L1\",\n      \"seq\": 1,\n      \"race_id\": \"R1\",\n      \"ring\": \"UA-26-0004\",\n      \"clock\": \"2026-06-01T09:20:00Z\"\n    },\n    {\n      \"type\": \"arrival\",\n      \"timer_id\": \"L4\",\n      \"seq\": 1,\n      \"race_id\": \"R1\",\n      \"ring\": \"UA-26-0005\",\n      \"clock\": \"2026-06-01T16:00:00Z\"\n    },\n    {\n      \"type\": \"arrival\",\n      \"timer_id\": \"L3\",\n      \"seq\": 1,\n      \"race_id\": \"R1\",\n      \"ring\": \"UA-26-0002\",\n      \"clock\": \"2026-06-01T06:50:00Z\"\n    }\n  ],\n  \"expected\": [\n    {\"ring\": \"UA-26-0004\", \"speed_m_per_min\": 100.01},\n    {\"ring\": \"UA-26-0003\", \"speed_m_per_min\": 100.0},\n    {\"ring\": \"UA-26-0002\", \"speed_m_per_min\": 100.0},\n    {\"ring\": \"UA-26-0005\", \"speed_m_per_min\": 100.0},\n    {\"ring\": \"UA-26-0001\", \"speed_m_per_min\": 100.0}\n  ],\n  \"working\": \"UA-26-0004: L1 distance 20001 m, flight 12000 s, exact speed 20001*60/12000 = 100.005, rounded half-up to 100.01. UA-26-0003: L2 distance 25001 m, flight 15000 s, exact speed 25001*60/15000 = 100.004, rounded to 100.00. UA-26-0002: L3 distance 5000 m, flight 3000 s, exact speed 5000*60/3000 = 100.000, rounded to 100.00. UA-26-0005: L4 distance 60000 m, flight 36000 s, exact speed 60000*60/36000 = 100.000, rounded to 100.00; exact tie with UA-26-0002, ordered by ring ascending. UA-26-0001: L4 distance 60000 m, flight 36001 s, exact speed 3600000/36001 = 99.997222..., rounded to 100.00; exact slower than the other 100.00 birds so last despite smallest ring.\"\n}"
+      },
+      "error": null,
+      "seconds": 26,
+      "tokens": {
+        "input": 485,
+        "output": 9988,
+        "cache_read": 1884
+      },
+      "tool_calls": 1,
+      "task_id": "rounding_ties#3"
+    },
+    {
+      "batch": "ca439da54f-p4-scenarios-deepseek",
+      "index": 34,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"name\":\"half_cent_speed_tie_order\",\"category\":\"rounding_ties\",\"trap\":\"Naive half-even or binary-float rounding gives 1000.00 instead of 1000.01 for exact 1000.005, and sorting equal rounded speeds by ring instead of exact speed puts UA-26-0002 ahead of UA-26-0004; it may also fail to order the exact-speed tie UA-26-0001 before UA-26-0005.\",\"events\":[{\"type\":\"race\",\"race_id\":\"R1\",\"release_at\":\"2026-06-01T08:00:00Z\",\"entries\":[{\"ring\":\"UA-26-0001\",\"loft_id\":\"L1\"},{\"ring\":\"UA-26-0005\",\"loft_id\":\"L1\"},{\"ring\":\"UA-26-0004\",\"loft_id\":\"L2\"},{\"ring\":\"UA-26-0002\",\"loft_id\":\"L3\"}],\"distances_m\":{\"L1\":200001,\"L2\":250001,\"L3\":500001}},{\"type\":\"arrival\",\"timer_id\":\"L3\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"UA-26-0002\",\"clock\":\"2026-06-01T16:20:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":2,\"race_id\":\"R1\",\"ring\":\"UA-26-0005\",\"clock\":\"2026-06-01T11:20:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L3\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"UA-26-0002\",\"clock\":\"2026-06-01T16:20:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"UA-26-0004\",\"clock\":\"2026-06-01T12:10:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"UA-26-0001\",\"clock\":\"2026-06-01T11:20:00Z\"}],\"expected\":[{\"ring\":\"UA-26-0001\",\"speed_m_per_min\":1000.01},{\"ring\":\"UA-26-0005\",\"speed_m_per_min\":1000.01},{\"ring\":\"UA-26-0004\",\"speed_m_per_min\":1000.0},{\"ring\":\"UA-26-0002\",\"speed_m_per_min\":1000.0}],\"working\":\"Release 08:00:00Z. L1 arrivals at 11:20:00Z give flight_seconds=12000; exact speed=200001*60/12000=1000.005, half-up -> 1000.01 for UA-26-0001 and UA-26-0005 (exact tie, ring ascending). L2 arrival at 12:10:00Z gives 15000 s; 250001*60/15000=1000.004 -> 1000.00. L3 arrival at 16:20:00Z gives 30000 s; 500001*60/30000=1000.002 -> 1000.00. Exact speed order is 1000.005, 1000.005, 1000.004, 1000.002, so UA-26-0004 precedes UA-26-0002 despite its larger ring; the duplicate L3 seq 1 is ignored.\"}"
+      },
+      "error": null,
+      "seconds": 32,
+      "tokens": {
+        "input": 486,
+        "output": 11545,
+        "cache_read": 1884
+      },
+      "tool_calls": 1,
+      "task_id": "rounding_ties#4"
+    },
+    {
+      "batch": "ca439da54f-p4-scenarios-deepseek",
+      "index": 35,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"name\":\"mixed_reset_dupes_ring_prerelease\",\"category\":\"mixed_grader\",\"trap\":\"A naive implementation takes the last duplicate (changing L2's arrival time or L1's qualifying arrival), fails to recompute L2 after the late clock_check, ignores the late ring link to UA-26-9999, or wrongly counts the 07:59 entry as the first arrival.\",\"events\":[{\"type\":\"race\",\"race_id\":\"R-MIX-1\",\"release_at\":\"2026-06-01T08:00:00Z\",\"entries\":[{\"ring\":\"UA-26-0001\",\"loft_id\":\"L1\"},{\"ring\":\"UA-26-0002\",\"loft_id\":\"L2\"},{\"ring\":\"UA-26-0003\",\"loft_id\":\"L3\"},{\"ring\":\"UA-26-0004\",\"loft_id\":\"L1\"}],\"distances_m\":{\"L1\":120000,\"L2\":180000,\"L3\":90000}},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":2,\"race_id\":\"R-MIX-1\",\"ring\":\"UA-26-0001\",\"clock\":\"2026-06-01T09:40:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":3,\"race_id\":\"R-MIX-1\",\"ring\":\"UA-26-9999\",\"clock\":\"2026-06-01T02:30:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L3\",\"seq\":1,\"race_id\":\"R-MIX-1\",\"ring\":\"UA-26-0003\",\"clock\":\"2026-06-01T09:00:00Z\"},{\"type\":\"power_on\",\"timer_id\":\"L2\",\"seq\":1,\"clock\":\"2026-06-01T00:00:00Z\"},{\"type\":\"ring_replaced\",\"old_ring\":\"UA-26-0002\",\"new_ring\":\"UA-26-9999\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":1,\"race_id\":\"R-MIX-1\",\"ring\":\"UA-26-0001\",\"clock\":\"2026-06-01T07:59:00Z\"},{\"type\":\"clock_check\",\"timer_id\":\"L2\",\"seq\":2,\"clock\":\"2026-06-01T00:10:00Z\",\"true_time\":\"2026-06-01T08:00:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":3,\"race_id\":\"R-MIX-1\",\"ring\":\"UA-26-9999\",\"clock\":\"2026-06-01T03:00:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":2,\"race_id\":\"R-MIX-1\",\"ring\":\"UA-26-0001\",\"clock\":\"2026-06-01T11:00:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":3,\"race_id\":\"R-MIX-1\",\"ring\":\"UA-26-7777\",\"clock\":\"2026-06-01T10:00:00Z\"}],\"expected\":[{\"ring\":\"UA-26-0003\",\"speed_m_per_min\":1500.0},{\"ring\":\"UA-26-0002\",\"speed_m_per_min\":1285.71},{\"ring\":\"UA-26-0001\",\"speed_m_per_min\":1200.0}],\"working\":\"UA-26-0003: L3 90000 m, 08:00 to 09:00 is 3600 s, 90000*60/3600 = 1500.00. UA-26-0002: component links UA-26-9999 to entry ring UA-26-0002 at L2; L2 reset offset is 08:00 - 00:10 = 7h50m, so clock 02:30 becomes 10:20, flight 8400 s, 180000*60/8400 = 1285.7142857 -> 1285.71. UA-26-0001: L1 07:59 entry is before release and skipped, 09:40 arrival gives 6000 s, 120000*60/6000 = 1200.00. Duplicates (L2 seq 3, L1 seq 2) are ignored by first-received rule; UA-26-0004 has no arrival; UA-26-7777 is not entered.\"}"
+      },
+      "error": null,
+      "seconds": 25,
+      "tokens": {
+        "input": 487,
+        "output": 8713,
+        "cache_read": 1884
+      },
+      "tool_calls": 1,
+      "task_id": "mixed_grader#0"
+    },
+    {
+      "batch": "ca439da54f-p4-scenarios-deepseek",
+      "index": 36,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"name\":\"mixed_reset_ring_duplicate\",\"category\":\"mixed_grader\",\"trap\":\"A naive service processes events in arrival order, lets the later conflicting duplicate overwrite the first copy, cannot resolve reset-segment arrivals from the late clock_check, and drops the new-ring arrival because the ring_replaced event arrives afterward.\",\"events\":[{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":3,\"race_id\":\"RACE-1\",\"ring\":\"UA-26-0001\",\"clock\":\"2026-06-01T00:20:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":1,\"race_id\":\"RACE-1\",\"ring\":\"UA-26-0002\",\"clock\":\"2026-06-01T07:30:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L3\",\"seq\":1,\"race_id\":\"RACE-1\",\"ring\":\"UA-26-0099\",\"clock\":\"2026-06-01T07:25:00Z\"},{\"type\":\"race\",\"race_id\":\"RACE-1\",\"release_at\":\"2026-06-01T07:00:00Z\",\"entries\":[{\"ring\":\"UA-26-0001\",\"loft_id\":\"L1\"},{\"ring\":\"UA-26-0002\",\"loft_id\":\"L2\"},{\"ring\":\"UA-26-0003\",\"loft_id\":\"L3\"},{\"ring\":\"UA-26-0004\",\"loft_id\":\"L1\"}],\"distances_m\":{\"L1\":60000,\"L2\":72000,\"L3\":50000}},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":1,\"race_id\":\"RACE-1\",\"ring\":\"UA-26-0001\",\"clock\":\"2026-06-01T06:58:00Z\"},{\"type\":\"power_on\",\"timer_id\":\"L1\",\"seq\":2,\"clock\":\"2026-06-01T00:00:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":1,\"race_id\":\"RACE-1\",\"ring\":\"UA-26-0002\",\"clock\":\"2026-06-01T07:10:00Z\"},{\"type\":\"ring_replaced\",\"old_ring\":\"UA-26-0003\",\"new_ring\":\"UA-26-0099\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":1,\"race_id\":\"RACE-1\",\"ring\":\"UA-26-0002\",\"clock\":\"2026-06-01T07:10:00Z\"}],\"expected\":[{\"ring\":\"UA-26-0001\",\"speed_m_per_min\":3000.0},{\"ring\":\"UA-26-0002\",\"speed_m_per_min\":2400.0},{\"ring\":\"UA-26-0004\",\"speed_m_per_min\":2400.0},{\"ring\":\"UA-26-0003\",\"speed_m_per_min\":2000.0}],\"working\":\"L1 resets: seq1 at 06:58 is before release and skipped; clock_check gives offset 07:30-00:30=7h, so A seq3 true 07:20 (20 min, 60000*60/1200=3000.00) and D seq4 true 07:25 (25 min, 60000*60/1500=2400.00). L2 first seq1 copy is 07:30 (30 min, 72000*60/1800=2400.00); later conflicting duplicate ignored. L3 new ring maps via ring_replaced to entry ring UA-26-0003 at 07:25 (25 min, 50000*60/1500=2000.00). Tie B/D at 2400 sorted by ring ascending: UA-26-0002 before UA-26-0004.\"}"
+      },
+      "error": null,
+      "seconds": 25,
+      "tokens": {
+        "input": 487,
+        "output": 9299,
+        "cache_read": 1884
+      },
+      "tool_calls": 1,
+      "task_id": "mixed_grader#1"
+    },
+    {
+      "batch": "ca439da54f-p4-scenarios-deepseek",
+      "index": 37,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"name\":\"mixed_failures_one_race\",\"category\":\"mixed_grader\",\"trap\":\"A naive implementation that accepts the later duplicate updates L2's arrival to 08:31; one that ignores the late clock_check or requires it before the arrival drops UA-003; one that doesn't union ring_replaced misses UA-002; one that doesn't skip pre-release entries includes UA-001.\",\"events\":[{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"UA-002B\",\"clock\":\"2026-06-01T08:30:00Z\"},{\"type\":\"ring_replaced\",\"old_ring\":\"UA-002\",\"new_ring\":\"UA-002B\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"UA-001\",\"clock\":\"2026-06-01T07:50:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"UA-002B\",\"clock\":\"2026-06-01T08:31:00Z\"},{\"type\":\"race\",\"race_id\":\"R1\",\"release_at\":\"2026-06-01T08:00:00Z\",\"entries\":[{\"ring\":\"UA-001\",\"loft_id\":\"L1\"},{\"ring\":\"UA-002\",\"loft_id\":\"L2\"},{\"ring\":\"UA-003\",\"loft_id\":\"L1\"}],\"distances_m\":{\"L1\":60000,\"L2\":60000}},{\"type\":\"power_on\",\"timer_id\":\"L1\",\"seq\":2,\"clock\":\"2026-06-01T00:05:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":3,\"race_id\":\"R1\",\"ring\":\"UA-003\",\"clock\":\"2026-06-01T00:35:00Z\"},{\"type\":\"clock_check\",\"timer_id\":\"L1\",\"seq\":4,\"clock\":\"2026-06-01T00:40:00Z\",\"true_time\":\"2026-06-01T08:40:00Z\"}],\"expected\":[{\"ring\":\"UA-002\",\"speed_m_per_min\":2000.0},{\"ring\":\"UA-003\",\"speed_m_per_min\":1714.29}],\"working\":\"L2: the first received copy of (L2, seq 1) fixes the arrival at 08:30; the later copy is ignored. UA-002B is linked to entered ring UA-002 by ring_replaced, so UA-002 flew 60000 m in 30 min = 60000*60/1800 = 2000.00 m/min. L1: seq1 is UA-001 at true 07:50 <= release 08:00, so it is skipped and UA-001 has no later arrival, leaving it out. L1's reset segment has offset 08:40-00:40 = 8 h from the late-arriving clock_check, so UA-003 at 00:35 has true time 08:35, flown in 35 min = 60000*60/2100 = 1714.285714... -> 1714.29 m/min. Sort descending by exact speed.\"}"
+      },
+      "error": null,
+      "seconds": 14,
+      "tokens": {
+        "input": 487,
+        "output": 4959,
+        "cache_read": 1884
+      },
+      "tool_calls": 1,
+      "task_id": "mixed_grader#2"
+    },
+    {
+      "batch": "ca439da54f-p4-scenarios-deepseek",
+      "index": 38,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"name\":\"mixed_reset_ring_dup_prerelease\",\"category\":\"mixed_grader\",\"trap\":\"A naive implementation may take the later conflicting duplicate as authoritative, use the late clock_check's arrival order instead of seq to segment the reset timer, drop the late ring replacement, or treat the pre-release entry as a valid first arrival.\",\"events\":[{\"type\":\"race\",\"race_id\":\"R-2026-06-01\",\"release_at\":\"2026-06-01T08:00:00Z\",\"entries\":[{\"ring\":\"UA-26-0001\",\"loft_id\":\"L1\"},{\"ring\":\"UA-26-0002\",\"loft_id\":\"L2\"},{\"ring\":\"UA-26-0003\",\"loft_id\":\"L3\"},{\"ring\":\"UA-26-0004\",\"loft_id\":\"L2\"}],\"distances_m\":{\"L1\":12000,\"L2\":15000,\"L3\":10000}},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":2,\"race_id\":\"R-2026-06-01\",\"ring\":\"UA-26-0001\",\"clock\":\"2026-06-01T08:11:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L3\",\"seq\":1,\"race_id\":\"R-2026-06-01\",\"ring\":\"UA-26-0003\",\"clock\":\"2026-06-01T08:12:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":3,\"race_id\":\"R-2026-06-01\",\"ring\":\"UA-26-0104\",\"clock\":\"2026-06-01T00:15:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":1,\"race_id\":\"R-2026-06-01\",\"ring\":\"UA-26-0001\",\"clock\":\"2026-06-01T07:59:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":2,\"race_id\":\"R-2026-06-01\",\"ring\":\"UA-26-0002\",\"clock\":\"2026-06-01T00:10:00Z\"},{\"type\":\"ring_replaced\",\"old_ring\":\"UA-26-0004\",\"new_ring\":\"UA-26-0104\"},{\"type\":\"power_on\",\"timer_id\":\"L2\",\"seq\":1,\"clock\":\"2026-06-01T00:00:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L3\",\"seq\":1,\"race_id\":\"R-2026-06-01\",\"ring\":\"UA-26-0003\",\"clock\":\"2026-06-01T08:20:00Z\"},{\"type\":\"clock_check\",\"timer_id\":\"L2\",\"seq\":4,\"clock\":\"2026-06-01T00:20:00Z\",\"true_time\":\"2026-06-01T08:20:00Z\"}],\"expected\":[{\"ring\":\"UA-26-0002\",\"speed_m_per_min\":1500.00},{\"ring\":\"UA-26-0001\",\"speed_m_per_min\":1090.91},{\"ring\":\"UA-26-0004\",\"speed_m_per_min\":1000.00},{\"ring\":\"UA-26-0003\",\"speed_m_per_min\":833.33}],\"working\":\"L1: seq1 07:59 <= 08:00 skipped; seq2 08:11 gives 660 s; 12000*60/660 = 1090.909... -> 1090.91. L2 reset: clock_check gives offset = 08:20-00:20 = 8 h; seq2 clock 00:10 -> true 08:10, 600 s, 15000*60/600 = 1500.00; seq3 clock 00:15 -> true 08:15, 900 s, 15000*60/900 = 1000.00; ring_replaced maps UA-26-0104 to entry UA-26-0004. L3: first (timer_id,seq) copy seq1 at 08:12 gives 720 s, 10000*60/720 = 833.333... -> 833.33; later duplicate with clock 08:20 is ignored. Sort by exact speed descending.\"}"
+      },
+      "error": null,
+      "seconds": 16,
+      "tokens": {
+        "input": 486,
+        "output": 5665,
+        "cache_read": 1884
+      },
+      "tool_calls": 1,
+      "task_id": "mixed_grader#3"
+    },
+    {
+      "batch": "ca439da54f-p4-scenarios-deepseek",
+      "index": 39,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"name\":\"mixed_shuffle_reset_ring_dup\",\"category\":\"mixed_grader\",\"trap\":\"A naive implementation applies the late duplicate arrival (last-write-wins), reads the reset timer's clock without the late clock_check offset, and misses the ring replacement that arrives after the arrival, so it drops or mis-times birds.\",\"events\":[{\"type\":\"race\",\"race_id\":\"R1\",\"release_at\":\"2026-06-01T08:00:00Z\",\"entries\":[{\"ring\":\"A-1\",\"loft_id\":\"L1\"},{\"ring\":\"A-2\",\"loft_id\":\"L2\"},{\"ring\":\"A-3\",\"loft_id\":\"L3\"}],\"distances_m\":{\"L1\":12000,\"L2\":18000,\"L3\":24000}},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":2,\"race_id\":\"R1\",\"ring\":\"A-2\",\"clock\":\"2026-06-01T00:05:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"A-1\",\"clock\":\"2026-06-01T07:59:50Z\"},{\"type\":\"arrival\",\"timer_id\":\"L3\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"A-3N\",\"clock\":\"2026-06-01T08:12:00Z\"},{\"type\":\"power_on\",\"timer_id\":\"L2\",\"seq\":1,\"clock\":\"2026-06-01T00:00:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":2,\"race_id\":\"R1\",\"ring\":\"A-1\",\"clock\":\"2026-06-01T08:10:00Z\"},{\"type\":\"clock_check\",\"timer_id\":\"L2\",\"seq\":3,\"clock\":\"2026-06-01T00:10:00Z\",\"true_time\":\"2026-06-01T08:25:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":2,\"race_id\":\"R1\",\"ring\":\"A-1\",\"clock\":\"2026-06-01T08:11:00Z\"},{\"type\":\"ring_replaced\",\"old_ring\":\"A-3\",\"new_ring\":\"A-3N\"}],\"expected\":[{\"ring\":\"A-3\",\"speed_m_per_min\":2000.00},{\"ring\":\"A-1\",\"speed_m_per_min\":1200.00},{\"ring\":\"A-2\",\"speed_m_per_min\":900.00}],\"working\":\"A-3: L3 arrival true 08:12:00; flight 720s; 24000*60/720 = 2000.00. A-1: L1 seq1 07:59:50 is before release and skipped; seq2 first copy 08:10:00 gives 600s; duplicate seq2 ignored; 12000*60/600 = 1200.00. A-2: L2 reset segment offset = 08:25:00 - 00:10:00 = 8h15m; seq2 true = 00:05:00 + 8h15m = 08:20:00; flight 1200s; 18000*60/1200 = 900.00. Sort by exact speed descending: A-3, A-1, A-2.\"}"
+      },
+      "error": null,
+      "seconds": 11,
+      "tokens": {
+        "input": 487,
+        "output": 4117,
+        "cache_read": 1884
+      },
+      "tool_calls": 1,
+      "task_id": "mixed_grader#4"
+    }
+  ]
+}

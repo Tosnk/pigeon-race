@@ -1,0 +1,106 @@
+{
+ "name": "late_ring_chain_and_ambiguous_component",
+ "source": "arena p4 rings#3 (deepseek), expected recomputed by oracle.py",
+ "category": "rings",
+ "trap": "A naive implementation matches arrivals only by exact ring currently in entries, or resolves rings eagerly at arrival time; it misses the late 0001->0002->0003 chain, wrongly attributes the L3 0007 arrival to entry 0007 instead of treating the 0007/0008 component as ambiguous, and may use the pre-release 0001 arrival. The never-sent 0004->0005 replacement must also leave entry 0004 omitted.",
+ "race_id": "race-2026-06-01",
+ "events": [
+  {
+   "type": "race",
+   "race_id": "race-2026-06-01",
+   "release_at": "2026-06-01T08:00:00Z",
+   "entries": [
+    {
+     "ring": "UA-26-0001",
+     "loft_id": "L1"
+    },
+    {
+     "ring": "UA-26-0004",
+     "loft_id": "L2"
+    },
+    {
+     "ring": "UA-26-0006",
+     "loft_id": "L2"
+    },
+    {
+     "ring": "UA-26-0007",
+     "loft_id": "L3"
+    },
+    {
+     "ring": "UA-26-0008",
+     "loft_id": "L3"
+    }
+   ],
+   "distances_m": {
+    "L1": 66667,
+    "L2": 30000,
+    "L3": 50000
+   }
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 1,
+   "race_id": "race-2026-06-01",
+   "ring": "UA-26-0001",
+   "clock": "2026-06-01T07:55:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 1,
+   "race_id": "race-2026-06-01",
+   "ring": "UA-26-0005",
+   "clock": "2026-06-01T08:10:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L3",
+   "seq": 1,
+   "race_id": "race-2026-06-01",
+   "ring": "UA-26-0007",
+   "clock": "2026-06-01T08:20:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 2,
+   "race_id": "race-2026-06-01",
+   "ring": "UA-26-0003",
+   "clock": "2026-06-01T09:06:40Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 2,
+   "race_id": "race-2026-06-01",
+   "ring": "UA-26-0006",
+   "clock": "2026-06-01T08:25:00Z"
+  },
+  {
+   "type": "ring_replaced",
+   "old_ring": "UA-26-0001",
+   "new_ring": "UA-26-0002"
+  },
+  {
+   "type": "ring_replaced",
+   "old_ring": "UA-26-0002",
+   "new_ring": "UA-26-0003"
+  },
+  {
+   "type": "ring_replaced",
+   "old_ring": "UA-26-0007",
+   "new_ring": "UA-26-0008"
+  }
+ ],
+ "expected": [
+  {
+   "ring": "UA-26-0006",
+   "speed_m_per_min": 1200.0
+  },
+  {
+   "ring": "UA-26-0001",
+   "speed_m_per_min": 1000.01
+  }
+ ]
+}

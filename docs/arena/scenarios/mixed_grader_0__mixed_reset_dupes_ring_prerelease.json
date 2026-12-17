@@ -1,0 +1,125 @@
+{
+ "name": "mixed_reset_dupes_ring_prerelease",
+ "source": "arena p4 mixed_grader#0 (deepseek), expected recomputed by oracle.py",
+ "category": "mixed_grader",
+ "trap": "A naive implementation takes the last duplicate (changing L2's arrival time or L1's qualifying arrival), fails to recompute L2 after the late clock_check, ignores the late ring link to UA-26-9999, or wrongly counts the 07:59 entry as the first arrival.",
+ "race_id": "R-MIX-1",
+ "events": [
+  {
+   "type": "race",
+   "race_id": "R-MIX-1",
+   "release_at": "2026-06-01T08:00:00Z",
+   "entries": [
+    {
+     "ring": "UA-26-0001",
+     "loft_id": "L1"
+    },
+    {
+     "ring": "UA-26-0002",
+     "loft_id": "L2"
+    },
+    {
+     "ring": "UA-26-0003",
+     "loft_id": "L3"
+    },
+    {
+     "ring": "UA-26-0004",
+     "loft_id": "L1"
+    }
+   ],
+   "distances_m": {
+    "L1": 120000,
+    "L2": 180000,
+    "L3": 90000
+   }
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 2,
+   "race_id": "R-MIX-1",
+   "ring": "UA-26-0001",
+   "clock": "2026-06-01T09:40:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 3,
+   "race_id": "R-MIX-1",
+   "ring": "UA-26-9999",
+   "clock": "2026-06-01T02:30:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L3",
+   "seq": 1,
+   "race_id": "R-MIX-1",
+   "ring": "UA-26-0003",
+   "clock": "2026-06-01T09:00:00Z"
+  },
+  {
+   "type": "power_on",
+   "timer_id": "L2",
+   "seq": 1,
+   "clock": "2026-06-01T00:00:00Z"
+  },
+  {
+   "type": "ring_replaced",
+   "old_ring": "UA-26-0002",
+   "new_ring": "UA-26-9999"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 1,
+   "race_id": "R-MIX-1",
+   "ring": "UA-26-0001",
+   "clock": "2026-06-01T07:59:00Z"
+  },
+  {
+   "type": "clock_check",
+   "timer_id": "L2",
+   "seq": 2,
+   "clock": "2026-06-01T00:10:00Z",
+   "true_time": "2026-06-01T08:00:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 3,
+   "race_id": "R-MIX-1",
+   "ring": "UA-26-9999",
+   "clock": "2026-06-01T03:00:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 2,
+   "race_id": "R-MIX-1",
+   "ring": "UA-26-0001",
+   "clock": "2026-06-01T11:00:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 3,
+   "race_id": "R-MIX-1",
+   "ring": "UA-26-7777",
+   "clock": "2026-06-01T10:00:00Z"
+  }
+ ],
+ "expected": [
+  {
+   "ring": "UA-26-0003",
+   "speed_m_per_min": 1500.0
+  },
+  {
+   "ring": "UA-26-0002",
+   "speed_m_per_min": 1285.71
+  },
+  {
+   "ring": "UA-26-0001",
+   "speed_m_per_min": 1200.0
+  }
+ ]
+}

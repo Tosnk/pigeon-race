@@ -1,0 +1,8 @@
+batch ca439da54f-p4-scenarios-deepseek deepseek-v4.1-flash 40 tasks
+  0s pending=40 running=0 ok=0 failed=0
+  16s pending=22 running=18 ok=0 failed=0
+  31s pending=17 running=12 ok=11 failed=0
+  46s pending=4 running=15 ok=21 failed=0
+  62s pending=0 running=11 ok=29 failed=0
+  77s pending=0 running=1 ok=39 failed=0
+saved /Users/tos/Desktop/Repos/pigeon-race/docs/arena/raw/p4-scenarios-deepseek.json answered 40/40 wall 93.9s tokens {'input': 37059, 'output': 294895, 'cache_read': 57544}

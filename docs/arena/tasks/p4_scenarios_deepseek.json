@@ -1,0 +1,162 @@
+[
+ {
+  "id": "duplicates#0",
+  "text": "Category duplicates: Duplicates and retries: the same timer event, race event and ring_replaced arrive 2-3 times, some interleaved."
+ },
+ {
+  "id": "duplicates#1",
+  "text": "Category duplicates: Duplicates and retries: the same timer event, race event and ring_replaced arrive 2-3 times, some interleaved."
+ },
+ {
+  "id": "duplicates#2",
+  "text": "Category duplicates: Duplicates and retries: the same timer event, race event and ring_replaced arrive 2-3 times, some interleaved."
+ },
+ {
+  "id": "duplicates#3",
+  "text": "Category duplicates: Duplicates and retries: the same timer event, race event and ring_replaced arrive 2-3 times, some interleaved."
+ },
+ {
+  "id": "duplicates#4",
+  "text": "Category duplicates: Duplicates and retries: the same timer event, race event and ring_replaced arrive 2-3 times, some interleaved."
+ },
+ {
+  "id": "out_of_order#0",
+  "text": "Category out_of_order: Out-of-order delivery: events arrive shuffled, including arrivals before their race event and a clock_check before its power_on."
+ },
+ {
+  "id": "out_of_order#1",
+  "text": "Category out_of_order: Out-of-order delivery: events arrive shuffled, including arrivals before their race event and a clock_check before its power_on."
+ },
+ {
+  "id": "out_of_order#2",
+  "text": "Category out_of_order: Out-of-order delivery: events arrive shuffled, including arrivals before their race event and a clock_check before its power_on."
+ },
+ {
+  "id": "out_of_order#3",
+  "text": "Category out_of_order: Out-of-order delivery: events arrive shuffled, including arrivals before their race event and a clock_check before its power_on."
+ },
+ {
+  "id": "out_of_order#4",
+  "text": "Category out_of_order: Out-of-order delivery: events arrive shuffled, including arrivals before their race event and a clock_check before its power_on."
+ },
+ {
+  "id": "silence_burst#0",
+  "text": "Category silence_burst: A timer silent for hours, then a burst of its whole backlog (pre-release entries, repeats, a power_on and a clock_check) after other lofts' results are complete."
+ },
+ {
+  "id": "silence_burst#1",
+  "text": "Category silence_burst: A timer silent for hours, then a burst of its whole backlog (pre-release entries, repeats, a power_on and a clock_check) after other lofts' results are complete."
+ },
+ {
+  "id": "silence_burst#2",
+  "text": "Category silence_burst: A timer silent for hours, then a burst of its whole backlog (pre-release entries, repeats, a power_on and a clock_check) after other lofts' results are complete."
+ },
+ {
+  "id": "silence_burst#3",
+  "text": "Category silence_burst: A timer silent for hours, then a burst of its whole backlog (pre-release entries, repeats, a power_on and a clock_check) after other lofts' results are complete."
+ },
+ {
+  "id": "silence_burst#4",
+  "text": "Category silence_burst: A timer silent for hours, then a burst of its whole backlog (pre-release entries, repeats, a power_on and a clock_check) after other lofts' results are complete."
+ },
+ {
+  "id": "clock_reset#0",
+  "text": "Category clock_reset: Clock resets: power_on then clock_check with a large offset; two power_ons before one check; an arrival in an unchecked segment; arrivals on both sides of a check within one segment."
+ },
+ {
+  "id": "clock_reset#1",
+  "text": "Category clock_reset: Clock resets: power_on then clock_check with a large offset; two power_ons before one check; an arrival in an unchecked segment; arrivals on both sides of a check within one segment."
+ },
+ {
+  "id": "clock_reset#2",
+  "text": "Category clock_reset: Clock resets: power_on then clock_check with a large offset; two power_ons before one check; an arrival in an unchecked segment; arrivals on both sides of a check within one segment."
+ },
+ {
+  "id": "clock_reset#3",
+  "text": "Category clock_reset: Clock resets: power_on then clock_check with a large offset; two power_ons before one check; an arrival in an unchecked segment; arrivals on both sides of a check within one segment."
+ },
+ {
+  "id": "clock_reset#4",
+  "text": "Category clock_reset: Clock resets: power_on then clock_check with a large offset; two power_ons before one check; an arrival in an unchecked segment; arrivals on both sides of a check within one segment."
+ },
+ {
+  "id": "rings#0",
+  "text": "Category rings: Ring replacement: a chain A->B->C, a replacement sent after the arrivals, a replacement never sent, and an arrival ring that could match two entries."
+ },
+ {
+  "id": "rings#1",
+  "text": "Category rings: Ring replacement: a chain A->B->C, a replacement sent after the arrivals, a replacement never sent, and an arrival ring that could match two entries."
+ },
+ {
+  "id": "rings#2",
+  "text": "Category rings: Ring replacement: a chain A->B->C, a replacement sent after the arrivals, a replacement never sent, and an arrival ring that could match two entries."
+ },
+ {
+  "id": "rings#3",
+  "text": "Category rings: Ring replacement: a chain A->B->C, a replacement sent after the arrivals, a replacement never sent, and an arrival ring that could match two entries."
+ },
+ {
+  "id": "rings#4",
+  "text": "Category rings: Ring replacement: a chain A->B->C, a replacement sent after the arrivals, a replacement never sent, and an arrival ring that could match two entries."
+ },
+ {
+  "id": "release_edges#0",
+  "text": "Category release_edges: Release edges: entries before release, exactly at release_at, first entry after release followed by repeat entries, birds not in entries, a bird visiting a neighbour's loft first."
+ },
+ {
+  "id": "release_edges#1",
+  "text": "Category release_edges: Release edges: entries before release, exactly at release_at, first entry after release followed by repeat entries, birds not in entries, a bird visiting a neighbour's loft first."
+ },
+ {
+  "id": "release_edges#2",
+  "text": "Category release_edges: Release edges: entries before release, exactly at release_at, first entry after release followed by repeat entries, birds not in entries, a bird visiting a neighbour's loft first."
+ },
+ {
+  "id": "release_edges#3",
+  "text": "Category release_edges: Release edges: entries before release, exactly at release_at, first entry after release followed by repeat entries, birds not in entries, a bird visiting a neighbour's loft first."
+ },
+ {
+  "id": "release_edges#4",
+  "text": "Category release_edges: Release edges: entries before release, exactly at release_at, first entry after release followed by repeat entries, birds not in entries, a bird visiting a neighbour's loft first."
+ },
+ {
+  "id": "rounding_ties#0",
+  "text": "Category rounding_ties: Rounding and ties: speeds that land exactly on a half cent (e.g. x.xx5), two birds with equal exact speed, two birds with equal rounded but different exact speed."
+ },
+ {
+  "id": "rounding_ties#1",
+  "text": "Category rounding_ties: Rounding and ties: speeds that land exactly on a half cent (e.g. x.xx5), two birds with equal exact speed, two birds with equal rounded but different exact speed."
+ },
+ {
+  "id": "rounding_ties#2",
+  "text": "Category rounding_ties: Rounding and ties: speeds that land exactly on a half cent (e.g. x.xx5), two birds with equal exact speed, two birds with equal rounded but different exact speed."
+ },
+ {
+  "id": "rounding_ties#3",
+  "text": "Category rounding_ties: Rounding and ties: speeds that land exactly on a half cent (e.g. x.xx5), two birds with equal exact speed, two birds with equal rounded but different exact speed."
+ },
+ {
+  "id": "rounding_ties#4",
+  "text": "Category rounding_ties: Rounding and ties: speeds that land exactly on a half cent (e.g. x.xx5), two birds with equal exact speed, two birds with equal rounded but different exact speed."
+ },
+ {
+  "id": "mixed_grader#0",
+  "text": "Category mixed_grader: A realistic mixed failure scenario a grader would send: several of the above failures in one race (duplicates, shuffle, one reset with late check, one ring replacement, one pre-release entry)."
+ },
+ {
+  "id": "mixed_grader#1",
+  "text": "Category mixed_grader: A realistic mixed failure scenario a grader would send: several of the above failures in one race (duplicates, shuffle, one reset with late check, one ring replacement, one pre-release entry)."
+ },
+ {
+  "id": "mixed_grader#2",
+  "text": "Category mixed_grader: A realistic mixed failure scenario a grader would send: several of the above failures in one race (duplicates, shuffle, one reset with late check, one ring replacement, one pre-release entry)."
+ },
+ {
+  "id": "mixed_grader#3",
+  "text": "Category mixed_grader: A realistic mixed failure scenario a grader would send: several of the above failures in one race (duplicates, shuffle, one reset with late check, one ring replacement, one pre-release entry)."
+ },
+ {
+  "id": "mixed_grader#4",
+  "text": "Category mixed_grader: A realistic mixed failure scenario a grader would send: several of the above failures in one race (duplicates, shuffle, one reset with late check, one ring replacement, one pre-release entry)."
+ }
+]

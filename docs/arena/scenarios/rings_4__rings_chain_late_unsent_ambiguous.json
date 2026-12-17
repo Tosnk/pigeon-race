@@ -1,0 +1,98 @@
+{
+ "name": "rings_chain_late_unsent_ambiguous",
+ "source": "arena p4 rings#4 (deepseek), expected recomputed by oracle.py",
+ "category": "rings",
+ "trap": "A naive implementation matches arrival rings only against the entry ring or only against replacements that arrived before the arrival, and therefore misses C->A and A->B->C; it also treats an arrival ring linked to two entries as belonging to one of them instead of ignoring it as ambiguous.",
+ "race_id": "R1",
+ "events": [
+  {
+   "type": "race",
+   "race_id": "R1",
+   "release_at": "2026-06-01T07:00:00Z",
+   "entries": [
+    {
+     "ring": "A",
+     "loft_id": "L1"
+    },
+    {
+     "ring": "D",
+     "loft_id": "L2"
+    },
+    {
+     "ring": "F",
+     "loft_id": "L2"
+    },
+    {
+     "ring": "G",
+     "loft_id": "L3"
+    },
+    {
+     "ring": "H",
+     "loft_id": "L3"
+    }
+   ],
+   "distances_m": {
+    "L1": 1000,
+    "L2": 2000,
+    "L3": 2400
+   }
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "C",
+   "clock": "2026-06-01T07:10:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "E",
+   "clock": "2026-06-01T07:15:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L3",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "G",
+   "clock": "2026-06-01T07:20:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L3",
+   "seq": 2,
+   "race_id": "R1",
+   "ring": "H",
+   "clock": "2026-06-01T07:30:00Z"
+  },
+  {
+   "type": "ring_replaced",
+   "old_ring": "A",
+   "new_ring": "B"
+  },
+  {
+   "type": "ring_replaced",
+   "old_ring": "B",
+   "new_ring": "C"
+  },
+  {
+   "type": "ring_replaced",
+   "old_ring": "F",
+   "new_ring": "G"
+  }
+ ],
+ "expected": [
+  {
+   "ring": "A",
+   "speed_m_per_min": 100.0
+  },
+  {
+   "ring": "H",
+   "speed_m_per_min": 80.0
+  }
+ ]
+}

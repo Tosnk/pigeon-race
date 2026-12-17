@@ -1,0 +1,123 @@
+{
+ "name": "clock_reset_two_powerons_unchecked_and_precheck_arrival",
+ "source": "arena p4 clock_reset#1 (deepseek), expected recomputed by oracle.py",
+ "category": "clock_reset",
+ "trap": "A naive service applies a clock_check offset only to arrivals after the check (or skips pre-check arrivals), and may carry a reset segment's offset back into an earlier unchecked segment or skip an unknown first arrival to use a later known one.",
+ "race_id": "R1",
+ "events": [
+  {
+   "type": "race",
+   "race_id": "R1",
+   "release_at": "2026-06-01T08:00:00Z",
+   "entries": [
+    {
+     "ring": "UA-26-0001",
+     "loft_id": "L1"
+    },
+    {
+     "ring": "UA-26-0002",
+     "loft_id": "L2"
+    },
+    {
+     "ring": "UA-26-0003",
+     "loft_id": "L3"
+    },
+    {
+     "ring": "UA-26-0004",
+     "loft_id": "L3"
+    }
+   ],
+   "distances_m": {
+    "L1": 6000,
+    "L2": 9000,
+    "L3": 10000
+   }
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L3",
+   "seq": 2,
+   "race_id": "R1",
+   "ring": "UA-26-0003",
+   "clock": "2026-06-01T00:10:00Z"
+  },
+  {
+   "type": "clock_check",
+   "timer_id": "L2",
+   "seq": 4,
+   "clock": "2026-06-01T00:30:00Z",
+   "true_time": "2026-06-01T09:00:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "UA-26-0001",
+   "clock": "2026-06-01T08:20:00Z"
+  },
+  {
+   "type": "power_on",
+   "timer_id": "L3",
+   "seq": 1,
+   "clock": "2026-06-01T00:00:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 2,
+   "race_id": "R1",
+   "ring": "UA-26-0002",
+   "clock": "2026-06-01T00:20:00Z"
+  },
+  {
+   "type": "clock_check",
+   "timer_id": "L3",
+   "seq": 3,
+   "clock": "2026-06-01T00:30:00Z",
+   "true_time": "2026-06-01T10:30:00Z"
+  },
+  {
+   "type": "power_on",
+   "timer_id": "L2",
+   "seq": 3,
+   "clock": "2026-06-01T00:00:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L3",
+   "seq": 4,
+   "race_id": "R1",
+   "ring": "UA-26-0004",
+   "clock": "2026-06-01T01:00:00Z"
+  },
+  {
+   "type": "power_on",
+   "timer_id": "L2",
+   "seq": 1,
+   "clock": "2026-06-01T00:00:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 5,
+   "race_id": "R1",
+   "ring": "UA-26-0002",
+   "clock": "2026-06-01T00:40:00Z"
+  }
+ ],
+ "expected": [
+  {
+   "ring": "UA-26-0001",
+   "speed_m_per_min": 300.0
+  },
+  {
+   "ring": "UA-26-0003",
+   "speed_m_per_min": 76.92
+  },
+  {
+   "ring": "UA-26-0004",
+   "speed_m_per_min": 55.56
+  }
+ ]
+}

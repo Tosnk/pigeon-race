@@ -1,0 +1,104 @@
+{
+ "name": "duplicate_first_copy_wins",
+ "source": "arena p4 duplicates#2 (deepseek), expected recomputed by oracle.py",
+ "category": "duplicates",
+ "trap": "A naive implementation lets retries overwrite the first copy: the conflicting race retry moves release_at to 08:06:00 (skipping bird OLD-A and inflating B's speed), and the conflicting arrival retries move clocks earlier (inflating speeds). It may also fail to deduplicate repeated ring_replaced/arrival events.",
+ "race_id": "R1",
+ "events": [
+  {
+   "type": "race",
+   "race_id": "R1",
+   "release_at": "2026-06-01T08:00:00Z",
+   "entries": [
+    {
+     "ring": "OLD-A",
+     "loft_id": "L1"
+    },
+    {
+     "ring": "B",
+     "loft_id": "L2"
+    }
+   ],
+   "distances_m": {
+    "L1": 1000,
+    "L2": 2000
+   }
+  },
+  {
+   "type": "ring_replaced",
+   "old_ring": "OLD-A",
+   "new_ring": "NEW-A"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "NEW-A",
+   "clock": "2026-06-01T08:05:00Z"
+  },
+  {
+   "type": "race",
+   "race_id": "R1",
+   "release_at": "2026-06-01T08:06:00Z",
+   "entries": [
+    {
+     "ring": "OLD-A",
+     "loft_id": "L1"
+    },
+    {
+     "ring": "B",
+     "loft_id": "L2"
+    }
+   ],
+   "distances_m": {
+    "L1": 1000,
+    "L2": 2000
+   }
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "NEW-A",
+   "clock": "2026-06-01T08:02:00Z"
+  },
+  {
+   "type": "ring_replaced",
+   "old_ring": "OLD-A",
+   "new_ring": "NEW-A"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "B",
+   "clock": "2026-06-01T08:12:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "B",
+   "clock": "2026-06-01T08:07:00Z"
+  },
+  {
+   "type": "ring_replaced",
+   "old_ring": "OLD-A",
+   "new_ring": "NEW-A"
+  }
+ ],
+ "expected": [
+  {
+   "ring": "OLD-A",
+   "speed_m_per_min": 200.0
+  },
+  {
+   "ring": "B",
+   "speed_m_per_min": 166.67
+  }
+ ]
+}

@@ -1,0 +1,121 @@
+{
+ "name": "late_race_check_before_power_on",
+ "source": "arena p4 out_of_order#0 (deepseek), expected recomputed by oracle.py",
+ "category": "out_of_order",
+ "trap": "A naive implementation processes events in arrival order or attaches a clock_check only to a power_on already seen, so L1 seq11 becomes UNKNOWN or unshifted, and it misses the late race and ring_replaced events. It must also ignore the later duplicate clock_check with the same (timer_id, seq) instead of overwriting the first copy.",
+ "race_id": "race-1",
+ "events": [
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 11,
+   "race_id": "race-1",
+   "ring": "UA-26-0001",
+   "clock": "2026-06-01T00:06:00Z"
+  },
+  {
+   "type": "clock_check",
+   "timer_id": "L1",
+   "seq": 12,
+   "clock": "2026-06-01T00:10:00Z",
+   "true_time": "2026-06-01T08:20:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 7,
+   "race_id": "race-1",
+   "ring": "UA-26-0102",
+   "clock": "2026-06-01T08:10:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L3",
+   "seq": 4,
+   "race_id": "race-1",
+   "ring": "UA-26-0003",
+   "clock": "2026-06-01T08:20:00Z"
+  },
+  {
+   "type": "power_on",
+   "timer_id": "L1",
+   "seq": 10,
+   "clock": "2026-06-01T00:00:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 1,
+   "race_id": "race-1",
+   "ring": "UA-26-0001",
+   "clock": "2026-06-01T07:55:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 6,
+   "race_id": "race-1",
+   "ring": "UA-26-0102",
+   "clock": "2026-06-01T07:59:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 8,
+   "race_id": "race-1",
+   "ring": "UA-26-0102",
+   "clock": "2026-06-01T08:15:00Z"
+  },
+  {
+   "type": "ring_replaced",
+   "old_ring": "UA-26-0002",
+   "new_ring": "UA-26-0102"
+  },
+  {
+   "type": "race",
+   "club": "Pigeon Club",
+   "race_id": "race-1",
+   "release_at": "2026-06-01T08:00:00Z",
+   "entries": [
+    {
+     "ring": "UA-26-0001",
+     "loft_id": "L1"
+    },
+    {
+     "ring": "UA-26-0002",
+     "loft_id": "L2"
+    },
+    {
+     "ring": "UA-26-0003",
+     "loft_id": "L3"
+    }
+   ],
+   "distances_m": {
+    "L1": 12000,
+    "L2": 15000,
+    "L3": 18000
+   }
+  },
+  {
+   "type": "clock_check",
+   "timer_id": "L1",
+   "seq": 12,
+   "clock": "2026-06-01T00:10:00Z",
+   "true_time": "2026-06-01T08:30:00Z"
+  }
+ ],
+ "expected": [
+  {
+   "ring": "UA-26-0002",
+   "speed_m_per_min": 1500.0
+  },
+  {
+   "ring": "UA-26-0003",
+   "speed_m_per_min": 900.0
+  },
+  {
+   "ring": "UA-26-0001",
+   "speed_m_per_min": 750.0
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "name": "rounding_ties_all_same_cent",
+ "source": "arena p4 rounding_ties#1 (deepseek), expected recomputed by oracle.py",
+ "category": "rounding_ties",
+ "trap": "A naive implementation may round before sorting (then sort all tied rounded speeds by ring), or use banker's rounding that turns 15.625 into 15.62; exact speeds must be ordered first, with 15.625 rounded half-up to 15.63.",
+ "race_id": "R1",
+ "events": [
+  {
+   "type": "race",
+   "race_id": "R1",
+   "release_at": "2026-06-01T07:00:00Z",
+   "entries": [
+    {
+     "ring": "UA-26-0001",
+     "loft_id": "L1"
+    },
+    {
+     "ring": "UA-26-0002",
+     "loft_id": "L1"
+    },
+    {
+     "ring": "UA-26-0003",
+     "loft_id": "L2"
+    },
+    {
+     "ring": "UA-26-0004",
+     "loft_id": "L2"
+    }
+   ],
+   "distances_m": {
+    "L1": 1000,
+    "L2": 1200
+   }
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "UA-26-0003",
+   "clock": "2026-06-01T08:16:46Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "UA-26-0001",
+   "clock": "2026-06-01T08:04:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 2,
+   "race_id": "R1",
+   "ring": "UA-26-0004",
+   "clock": "2026-06-01T08:16:47Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 2,
+   "race_id": "R1",
+   "ring": "UA-26-0002",
+   "clock": "2026-06-01T08:04:00Z"
+  }
+ ],
+ "expected": [
+  {
+   "ring": "UA-26-0003",
+   "speed_m_per_min": 15.63
+  },
+  {
+   "ring": "UA-26-0004",
+   "speed_m_per_min": 15.63
+  },
+  {
+   "ring": "UA-26-0001",
+   "speed_m_per_min": 15.63
+  },
+  {
+   "ring": "UA-26-0002",
+   "speed_m_per_min": 15.63
+  }
+ ]
+}

@@ -1,0 +1,138 @@
+{
+ "name": "clock_reset_unchecked_segment",
+ "source": "arena p4 clock_reset#2 (deepseek), expected recomputed by oracle.py",
+ "category": "clock_reset",
+ "trap": "A naive implementation either applies the later clock_check offset to the earlier unchecked segment (crediting UA-26-0002) or applies a check only to arrivals after its seq (using the repeat entry for UA-26-0001 and getting 250.00 instead of 500.00).",
+ "race_id": "R1",
+ "events": [
+  {
+   "type": "race",
+   "race_id": "R1",
+   "release_at": "2026-06-01T07:00:00Z",
+   "entries": [
+    {
+     "ring": "UA-26-0001",
+     "loft_id": "L1"
+    },
+    {
+     "ring": "UA-26-0002",
+     "loft_id": "L2"
+    },
+    {
+     "ring": "UA-26-0003",
+     "loft_id": "L3"
+    }
+   ],
+   "distances_m": {
+    "L1": 10000,
+    "L2": 12000,
+    "L3": 9000
+   }
+  },
+  {
+   "type": "clock_check",
+   "timer_id": "L1",
+   "seq": 3,
+   "clock": "2026-06-01T00:30:00Z",
+   "true_time": "2026-06-01T07:30:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 4,
+   "race_id": "R1",
+   "ring": "UA-26-0002",
+   "clock": "2026-06-01T00:10:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L3",
+   "seq": 2,
+   "race_id": "R1",
+   "ring": "UA-26-0003",
+   "clock": "2026-06-01T07:12:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 2,
+   "race_id": "R1",
+   "ring": "UA-26-0001",
+   "clock": "2026-06-01T00:20:00Z"
+  },
+  {
+   "type": "power_on",
+   "timer_id": "L2",
+   "seq": 1,
+   "clock": "2026-06-01T00:00:00Z"
+  },
+  {
+   "type": "power_on",
+   "timer_id": "L1",
+   "seq": 1,
+   "clock": "2026-06-01T00:00:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L3",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "UA-26-0003",
+   "clock": "2026-06-01T06:50:00Z"
+  },
+  {
+   "type": "clock_check",
+   "timer_id": "L2",
+   "seq": 5,
+   "clock": "2026-06-01T00:15:00Z",
+   "true_time": "2026-06-01T07:15:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 2,
+   "race_id": "R1",
+   "ring": "UA-26-0002",
+   "clock": "2026-06-01T00:05:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 4,
+   "race_id": "R1",
+   "ring": "UA-26-0001",
+   "clock": "2026-06-01T00:40:00Z"
+  },
+  {
+   "type": "power_on",
+   "timer_id": "L2",
+   "seq": 3,
+   "clock": "2026-06-01T00:00:00Z"
+  }
+ ],
+ "expected": [
+  {
+   "ring": "UA-26-0002",
+   "speed_m_per_min": 1200.0
+  },
+  {
+   "ring": "UA-26-0003",
+   "speed_m_per_min": 750.0
+  },
+  {
+   "ring": "UA-26-0001",
+   "speed_m_per_min": 500.0
+  }
+ ],
+ "worker_expected": [
+  {
+   "ring": "UA-26-0003",
+   "speed_m_per_min": 750.0
+  },
+  {
+   "ring": "UA-26-0001",
+   "speed_m_per_min": 500.0
+  }
+ ],
+ "review_note": "Worker omitted UA-26-0002. Oracle is right: L2 power_on seq3 has true time 07:00 (segment offset +7h), so the unchecked arrival seq2 is provably before release and is skipped; seq4 at 07:10 counts."
+}

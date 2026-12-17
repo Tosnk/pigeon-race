@@ -1,0 +1,62 @@
+{
+ "name": "timer_ids_differ_from_loft_ids",
+ "source": "hand-written by the lead",
+ "category": "hand",
+ "trap": "R3: timer ids share no namespace with loft ids; mapping is inferred, and B's visit to T-1 (L1) is a neighbour visit.",
+ "race_id": "R1",
+ "events": [
+  {
+   "type": "race",
+   "race_id": "R1",
+   "release_at": "2026-06-01T07:00:00Z",
+   "entries": [
+    {
+     "ring": "A",
+     "loft_id": "L1"
+    },
+    {
+     "ring": "B",
+     "loft_id": "L2"
+    }
+   ],
+   "distances_m": {
+    "L1": 30000,
+    "L2": 40000
+   }
+  },
+  {
+   "type": "arrival",
+   "timer_id": "T-1",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "A",
+   "clock": "2026-06-01T07:30:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "T-1",
+   "seq": 2,
+   "race_id": "R1",
+   "ring": "B",
+   "clock": "2026-06-01T07:35:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "T-2",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "B",
+   "clock": "2026-06-01T07:50:00Z"
+  }
+ ],
+ "expected": [
+  {
+   "ring": "A",
+   "speed_m_per_min": 1000.0
+  },
+  {
+   "ring": "B",
+   "speed_m_per_min": 800.0
+  }
+ ]
+}

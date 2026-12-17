@@ -1,0 +1,173 @@
+{
+ "name": "clock_reset_two_powerons_and_check_window",
+ "source": "arena p4 clock_reset#3 (deepseek), expected recomputed by oracle.py",
+ "category": "clock_reset",
+ "trap": "A naive implementation applies a clock_check only to later seq arrivals (missing L1 seq2), applies the second segment's offset to an earlier unchecked segment (wrongly timing L2 seq11), or uses a later arrival despite an unresolved UNKNOWN first arrival (wrongly including L2). It may also fail to skip L3 seq22 when a later known pre-release event proves it was before release.",
+ "race_id": "R1",
+ "events": [
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 4,
+   "race_id": "R1",
+   "ring": "UA-26-0001",
+   "clock": "2026-06-01T00:20:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 11,
+   "race_id": "R1",
+   "ring": "UA-26-0002",
+   "clock": "2026-06-01T00:05:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L3",
+   "seq": 20,
+   "race_id": "R1",
+   "ring": "UA-26-0003",
+   "clock": "2026-06-01T07:40:00Z"
+  },
+  {
+   "type": "race",
+   "race_id": "R1",
+   "release_at": "2026-06-01T08:00:00Z",
+   "entries": [
+    {
+     "ring": "UA-26-0001",
+     "loft_id": "L1"
+    },
+    {
+     "ring": "UA-26-0002",
+     "loft_id": "L2"
+    },
+    {
+     "ring": "UA-26-0003",
+     "loft_id": "L3"
+    }
+   ],
+   "distances_m": {
+    "L1": 1200,
+    "L2": 1800,
+    "L3": 2400
+   }
+  },
+  {
+   "type": "power_on",
+   "timer_id": "L1",
+   "seq": 1,
+   "clock": "2026-06-01T00:00:00Z"
+  },
+  {
+   "type": "power_on",
+   "timer_id": "L3",
+   "seq": 21,
+   "clock": "2026-06-01T00:00:00Z"
+  },
+  {
+   "type": "power_on",
+   "timer_id": "L2",
+   "seq": 10,
+   "clock": "2026-06-01T00:00:00Z"
+  },
+  {
+   "type": "clock_check",
+   "timer_id": "L1",
+   "seq": 3,
+   "clock": "2026-06-01T00:15:00Z",
+   "true_time": "2026-06-01T08:12:00Z"
+  },
+  {
+   "type": "power_on",
+   "timer_id": "L2",
+   "seq": 12,
+   "clock": "2026-06-01T00:01:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 2,
+   "race_id": "R1",
+   "ring": "UA-26-0001",
+   "clock": "2026-06-01T00:12:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L3",
+   "seq": 22,
+   "race_id": "R1",
+   "ring": "UA-26-0003",
+   "clock": "2026-06-01T00:10:00Z"
+  },
+  {
+   "type": "clock_check",
+   "timer_id": "L2",
+   "seq": 13,
+   "clock": "2026-06-01T02:00:00Z",
+   "true_time": "2026-06-01T08:30:00Z"
+  },
+  {
+   "type": "power_on",
+   "timer_id": "L3",
+   "seq": 23,
+   "clock": "2026-06-01T00:01:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 14,
+   "race_id": "R1",
+   "ring": "UA-26-0002",
+   "clock": "2026-06-01T02:05:00Z"
+  },
+  {
+   "type": "clock_check",
+   "timer_id": "L3",
+   "seq": 24,
+   "clock": "2026-06-01T01:00:00Z",
+   "true_time": "2026-06-01T07:55:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L3",
+   "seq": 25,
+   "race_id": "R1",
+   "ring": "UA-26-0003",
+   "clock": "2026-06-01T01:03:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L3",
+   "seq": 26,
+   "race_id": "R1",
+   "ring": "UA-26-0003",
+   "clock": "2026-06-01T01:10:00Z"
+  }
+ ],
+ "expected": [
+  {
+   "ring": "UA-26-0003",
+   "speed_m_per_min": 480.0
+  },
+  {
+   "ring": "UA-26-0001",
+   "speed_m_per_min": 133.33
+  },
+  {
+   "ring": "UA-26-0002",
+   "speed_m_per_min": 51.43
+  }
+ ],
+ "worker_expected": [
+  {
+   "ring": "UA-26-0003",
+   "speed_m_per_min": 480.0
+  },
+  {
+   "ring": "UA-26-0001",
+   "speed_m_per_min": 133.33
+  }
+ ],
+ "review_note": "Worker omitted UA-26-0002. Oracle is right: L2 power_on seq12 has true time 06:31 <= release, which proves unchecked seq11 was pre-release; seq14 at 08:35 counts (1800 m / 35 min = 51.43)."
+}

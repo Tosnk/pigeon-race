@@ -1,0 +1,127 @@
+{
+ "name": "duplicates_first_copy_wins",
+ "source": "arena p4 duplicates#0 (deepseek), expected recomputed by oracle.py",
+ "category": "duplicates",
+ "trap": "A naive service lets a later conflicting copy overwrite the first (changing release, distances, clock and ring), or matches the first arrival before the late ring_replaced arrives, instead of keeping the first copy and resolving ring links at query time.",
+ "race_id": "R1",
+ "events": [
+  {
+   "type": "race",
+   "race_id": "R1",
+   "release_at": "2026-06-01T07:00:00Z",
+   "entries": [
+    {
+     "ring": "UA-26-0001",
+     "loft_id": "L1"
+    },
+    {
+     "ring": "UA-26-0002",
+     "loft_id": "L2"
+    },
+    {
+     "ring": "UA-26-0003",
+     "loft_id": "L1"
+    }
+   ],
+   "distances_m": {
+    "L1": 1000,
+    "L2": 2400
+   }
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "UA-26-0009",
+   "clock": "2026-06-01T07:10:00Z"
+  },
+  {
+   "type": "ring_replaced",
+   "old_ring": "UA-26-0001",
+   "new_ring": "UA-26-0009"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "UA-26-0002",
+   "clock": "2026-06-01T07:20:00Z"
+  },
+  {
+   "type": "race",
+   "race_id": "R1",
+   "release_at": "2026-06-01T06:00:00Z",
+   "entries": [
+    {
+     "ring": "UA-26-0001",
+     "loft_id": "L1"
+    },
+    {
+     "ring": "UA-26-0002",
+     "loft_id": "L2"
+    },
+    {
+     "ring": "UA-26-0003",
+     "loft_id": "L1"
+    }
+   ],
+   "distances_m": {
+    "L1": 1500,
+    "L2": 3000
+   }
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "UA-26-0003",
+   "clock": "2026-06-01T07:40:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 2,
+   "race_id": "R1",
+   "ring": "UA-26-0003",
+   "clock": "2026-06-01T07:15:00Z"
+  },
+  {
+   "type": "ring_replaced",
+   "old_ring": "UA-26-0001",
+   "new_ring": "UA-26-0009"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "UA-26-0002",
+   "clock": "2026-06-01T07:20:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 2,
+   "race_id": "R1",
+   "ring": "UA-26-0003",
+   "clock": "2026-06-01T07:15:00Z"
+  }
+ ],
+ "expected": [
+  {
+   "ring": "UA-26-0002",
+   "speed_m_per_min": 120.0
+  },
+  {
+   "ring": "UA-26-0001",
+   "speed_m_per_min": 100.0
+  },
+  {
+   "ring": "UA-26-0003",
+   "speed_m_per_min": 66.67
+  }
+ ]
+}

@@ -1,0 +1,164 @@
+{
+ "name": "duplicate_first_wins_interleaved",
+ "source": "arena p4 duplicates#4 (deepseek), expected recomputed by oracle.py",
+ "category": "duplicates",
+ "trap": "Naive code lets the last retry overwrite the first copy (so it uses the altered race distances and the 09:00/09:45 copies of L1 seq 2), or fails to canonicalize duplicated timer events and ring_replaced links; it will produce wrong or missing results instead of first-received-wins.",
+ "race_id": "R1",
+ "events": [
+  {
+   "type": "race",
+   "race_id": "R1",
+   "release_at": "2026-06-01T08:00:00Z",
+   "entries": [
+    {
+     "ring": "UA-26-0001",
+     "loft_id": "L1"
+    },
+    {
+     "ring": "UA-26-0002",
+     "loft_id": "L1"
+    },
+    {
+     "ring": "UA-26-0003",
+     "loft_id": "L2"
+    }
+   ],
+   "distances_m": {
+    "L1": 120000,
+    "L2": 90000
+   }
+  },
+  {
+   "type": "ring_replaced",
+   "old_ring": "UA-26-0002",
+   "new_ring": "UA-26-0102"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "UA-26-0003",
+   "clock": "2026-06-01T07:50:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 2,
+   "race_id": "R1",
+   "ring": "UA-26-0102",
+   "clock": "2026-06-01T09:30:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "UA-26-0001",
+   "clock": "2026-06-01T07:55:00Z"
+  },
+  {
+   "type": "ring_replaced",
+   "old_ring": "UA-26-0002",
+   "new_ring": "UA-26-0102"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 2,
+   "race_id": "R1",
+   "ring": "UA-26-0003",
+   "clock": "2026-06-01T09:20:00Z"
+  },
+  {
+   "type": "race",
+   "race_id": "R1",
+   "release_at": "2026-06-01T08:00:00Z",
+   "entries": [
+    {
+     "ring": "UA-26-0001",
+     "loft_id": "L1"
+    },
+    {
+     "ring": "UA-26-0002",
+     "loft_id": "L1"
+    },
+    {
+     "ring": "UA-26-0003",
+     "loft_id": "L2"
+    }
+   ],
+   "distances_m": {
+    "L1": 999999,
+    "L2": 1
+   }
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 2,
+   "race_id": "R1",
+   "ring": "UA-26-0102",
+   "clock": "2026-06-01T09:00:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 2,
+   "race_id": "R1",
+   "ring": "UA-26-0003",
+   "clock": "2026-06-01T09:20:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 3,
+   "race_id": "R1",
+   "ring": "UA-26-0001",
+   "clock": "2026-06-01T10:00:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 4,
+   "race_id": "R1",
+   "ring": "UA-26-0102",
+   "clock": "2026-06-01T10:05:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 2,
+   "race_id": "R1",
+   "ring": "UA-26-0102",
+   "clock": "2026-06-01T09:45:00Z"
+  },
+  {
+   "type": "ring_replaced",
+   "old_ring": "UA-26-0002",
+   "new_ring": "UA-26-0102"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 3,
+   "race_id": "R1",
+   "ring": "UA-26-0003",
+   "clock": "2026-06-01T09:40:00Z"
+  }
+ ],
+ "expected": [
+  {
+   "ring": "UA-26-0002",
+   "speed_m_per_min": 1333.33
+  },
+  {
+   "ring": "UA-26-0003",
+   "speed_m_per_min": 1125.0
+  },
+  {
+   "ring": "UA-26-0001",
+   "speed_m_per_min": 1000.0
+  }
+ ]
+}

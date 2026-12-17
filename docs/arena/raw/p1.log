@@ -1,0 +1,10 @@
+batch 3a083f69a4-p1-deepseek deepseek-v4.1-flash 120 tasks
+  0s pending=120 running=0 ok=0 failed=0
+  16s pending=102 running=8 ok=10 failed=0
+  31s pending=85 running=6 ok=29 failed=0
+  47s pending=64 running=12 ok=44 failed=0
+  62s pending=48 running=11 ok=61 failed=0
+  78s pending=29 running=10 ok=81 failed=0
+  94s pending=10 running=11 ok=99 failed=0
+  110s pending=0 running=5 ok=115 failed=0
+saved /Users/tos/Desktop/Repos/pigeon-race/docs/arena/raw/p1-deepseek.json answered 120/120 wall 127.8s tokens {'input': 140142, 'output': 299115, 'cache_read': 279244}

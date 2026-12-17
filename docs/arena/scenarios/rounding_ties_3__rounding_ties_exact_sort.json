@@ -1,0 +1,104 @@
+{
+ "name": "rounding_ties_exact_sort",
+ "source": "arena p4 rounding_ties#3 (deepseek), expected recomputed by oracle.py",
+ "category": "rounding_ties",
+ "trap": "A naive implementation rounds each speed before sorting, uses half-even instead of half-up, or tie-breaks equal rounded speeds by ring. It would mishandle 100.005 half-up rounding and would order the four 100.00-rounded birds by ring rather than by exact speed.",
+ "race_id": "R1",
+ "events": [
+  {
+   "type": "race",
+   "race_id": "R1",
+   "release_at": "2026-06-01T06:00:00Z",
+   "entries": [
+    {
+     "ring": "UA-26-0001",
+     "loft_id": "L4"
+    },
+    {
+     "ring": "UA-26-0002",
+     "loft_id": "L3"
+    },
+    {
+     "ring": "UA-26-0003",
+     "loft_id": "L2"
+    },
+    {
+     "ring": "UA-26-0004",
+     "loft_id": "L1"
+    },
+    {
+     "ring": "UA-26-0005",
+     "loft_id": "L4"
+    }
+   ],
+   "distances_m": {
+    "L1": 20001,
+    "L2": 25001,
+    "L3": 5000,
+    "L4": 60000
+   }
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L4",
+   "seq": 2,
+   "race_id": "R1",
+   "ring": "UA-26-0001",
+   "clock": "2026-06-01T16:00:01Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "UA-26-0003",
+   "clock": "2026-06-01T10:10:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "UA-26-0004",
+   "clock": "2026-06-01T09:20:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L4",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "UA-26-0005",
+   "clock": "2026-06-01T16:00:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L3",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "UA-26-0002",
+   "clock": "2026-06-01T06:50:00Z"
+  }
+ ],
+ "expected": [
+  {
+   "ring": "UA-26-0004",
+   "speed_m_per_min": 100.01
+  },
+  {
+   "ring": "UA-26-0003",
+   "speed_m_per_min": 100.0
+  },
+  {
+   "ring": "UA-26-0002",
+   "speed_m_per_min": 100.0
+  },
+  {
+   "ring": "UA-26-0005",
+   "speed_m_per_min": 100.0
+  },
+  {
+   "ring": "UA-26-0001",
+   "speed_m_per_min": 100.0
+  }
+ ]
+}

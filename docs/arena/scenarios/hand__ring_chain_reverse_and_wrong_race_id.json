@@ -1,0 +1,65 @@
+{
+ "name": "ring_chain_reverse_and_wrong_race_id",
+ "source": "hand-written by the lead",
+ "category": "hand",
+ "trap": "R5: chain A->A2->A3 sent after the arrival; an arrival tagged with another race_id is ignored.",
+ "race_id": "R1",
+ "events": [
+  {
+   "type": "race",
+   "race_id": "R1",
+   "release_at": "2026-06-01T07:00:00Z",
+   "entries": [
+    {
+     "ring": "A",
+     "loft_id": "L1"
+    },
+    {
+     "ring": "B",
+     "loft_id": "L2"
+    }
+   ],
+   "distances_m": {
+    "L1": 30000,
+    "L2": 40000
+   }
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "A3",
+   "clock": "2026-06-01T07:30:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 1,
+   "race_id": "R0",
+   "ring": "B",
+   "clock": "2026-06-01T07:40:00Z"
+  },
+  {
+   "type": "ring_replaced",
+   "old_ring": "A2",
+   "new_ring": "A3"
+  },
+  {
+   "type": "ring_replaced",
+   "old_ring": "A",
+   "new_ring": "A2"
+  },
+  {
+   "type": "ring_replaced",
+   "old_ring": "A",
+   "new_ring": "A2"
+  }
+ ],
+ "expected": [
+  {
+   "ring": "A",
+   "speed_m_per_min": 1000.0
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "name": "clock_reset_two_powerons_unchecked_segment_split_check",
+ "source": "arena p4 clock_reset#0 (deepseek), expected recomputed by oracle.py",
+ "category": "clock_reset",
+ "trap": "A naive implementation that applies one latest clock_check offset to the entire timer includes B2 from the unchecked segment between the two power_ons, and a naive one that applies the check only to later arrivals drops B3 whose only arrival is before the check in the same segment.",
+ "race_id": "race-1",
+ "events": [
+  {
+   "type": "race",
+   "race_id": "race-1",
+   "release_at": "2026-06-01T08:00:00Z",
+   "entries": [
+    {
+     "ring": "UA-26-0001",
+     "loft_id": "L1"
+    },
+    {
+     "ring": "UA-26-0002",
+     "loft_id": "L2"
+    },
+    {
+     "ring": "UA-26-0003",
+     "loft_id": "L2"
+    },
+    {
+     "ring": "UA-26-0004",
+     "loft_id": "L2"
+    }
+   ],
+   "distances_m": {
+    "L1": 24000,
+    "L2": 15000
+   }
+  },
+  {
+   "type": "clock_check",
+   "timer_id": "L2",
+   "seq": 5,
+   "clock": "2026-06-01T00:10:00Z",
+   "true_time": "2026-06-01T08:20:00Z"
+  },
+  {
+   "type": "power_on",
+   "timer_id": "L2",
+   "seq": 1,
+   "clock": "2026-06-01T00:00:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 1,
+   "race_id": "race-1",
+   "ring": "UA-26-0001",
+   "clock": "2026-06-01T08:20:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 4,
+   "race_id": "race-1",
+   "ring": "UA-26-0003",
+   "clock": "2026-06-01T00:05:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 2,
+   "race_id": "race-1",
+   "ring": "UA-26-0002",
+   "clock": "2026-06-01T00:01:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 6,
+   "race_id": "race-1",
+   "ring": "UA-26-0004",
+   "clock": "2026-06-01T00:06:00Z"
+  },
+  {
+   "type": "power_on",
+   "timer_id": "L2",
+   "seq": 3,
+   "clock": "2026-06-01T00:00:00Z"
+  }
+ ],
+ "expected": [
+  {
+   "ring": "UA-26-0001",
+   "speed_m_per_min": 1200.0
+  },
+  {
+   "ring": "UA-26-0003",
+   "speed_m_per_min": 1000.0
+  },
+  {
+   "ring": "UA-26-0004",
+   "speed_m_per_min": 937.5
+  }
+ ]
+}

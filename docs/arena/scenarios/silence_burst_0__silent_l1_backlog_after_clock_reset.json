@@ -1,0 +1,99 @@
+{
+ "name": "silent_l1_backlog_after_clock_reset",
+ "source": "arena p4 silence_burst#0 (deepseek), expected recomputed by oracle.py",
+ "category": "silence_burst",
+ "trap": "A naive service freezes L2's completed result before L1's late burst, or processes the burst online: clock_check arrives before power_on and both L1 arrivals have lower seq than the check, so it treats them as UNKNOWN instead of reordering all L1 events by seq and applying the clock_check offset to the whole reset segment.",
+ "race_id": "R1",
+ "events": [
+  {
+   "type": "race",
+   "race_id": "R1",
+   "release_at": "2026-06-01T07:00:00Z",
+   "entries": [
+    {
+     "ring": "UA-26-0001",
+     "loft_id": "L1"
+    },
+    {
+     "ring": "UA-26-0002",
+     "loft_id": "L1"
+    },
+    {
+     "ring": "UA-26-0003",
+     "loft_id": "L2"
+    }
+   ],
+   "distances_m": {
+    "L1": 1500,
+    "L2": 1200
+   }
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "UA-26-0003",
+   "clock": "2026-06-01T07:10:00Z"
+  },
+  {
+   "type": "clock_check",
+   "timer_id": "L1",
+   "seq": 6,
+   "clock": "2026-06-01T00:20:00Z",
+   "true_time": "2026-06-01T07:30:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 3,
+   "race_id": "R1",
+   "ring": "UA-26-0001",
+   "clock": "2026-06-01T00:11:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 4,
+   "race_id": "R1",
+   "ring": "UA-26-0001",
+   "clock": "2026-06-01T00:12:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 5,
+   "race_id": "R1",
+   "ring": "UA-26-0002",
+   "clock": "2026-06-01T00:15:00Z"
+  },
+  {
+   "type": "power_on",
+   "timer_id": "L1",
+   "seq": 2,
+   "clock": "2026-06-01T00:05:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "UA-26-0001",
+   "clock": "2026-06-01T06:55:00Z"
+  }
+ ],
+ "expected": [
+  {
+   "ring": "UA-26-0003",
+   "speed_m_per_min": 120.0
+  },
+  {
+   "ring": "UA-26-0001",
+   "speed_m_per_min": 71.43
+  },
+  {
+   "ring": "UA-26-0002",
+   "speed_m_per_min": 60.0
+  }
+ ]
+}

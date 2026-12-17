@@ -1,0 +1,75 @@
+{
+ "name": "out_of_order_reset_and_early_arrival",
+ "source": "arena p4 out_of_order#4 (deepseek), expected recomputed by oracle.py",
+ "category": "out_of_order",
+ "trap": "A clock_check arrives before its power_on and all arrivals arrive before the race event; a naive service drops pre-race events or cannot apply the reset offset, so it loses or miscalculates UA-1.",
+ "race_id": "R1",
+ "events": [
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 3,
+   "race_id": "R1",
+   "ring": "UA-1",
+   "clock": "2026-06-01T07:01:30Z"
+  },
+  {
+   "type": "clock_check",
+   "timer_id": "L1",
+   "seq": 4,
+   "clock": "2026-06-01T07:02:00Z",
+   "true_time": "2026-06-01T07:12:00Z"
+  },
+  {
+   "type": "power_on",
+   "timer_id": "L1",
+   "seq": 2,
+   "clock": "2026-06-01T07:01:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "UA-1",
+   "clock": "2026-06-01T06:59:50Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "UA-2",
+   "clock": "2026-06-01T07:15:00Z"
+  },
+  {
+   "type": "race",
+   "race_id": "R1",
+   "release_at": "2026-06-01T07:00:00Z",
+   "entries": [
+    {
+     "ring": "UA-1",
+     "loft_id": "L1"
+    },
+    {
+     "ring": "UA-2",
+     "loft_id": "L2"
+    }
+   ],
+   "distances_m": {
+    "L1": 1000,
+    "L2": 1200
+   }
+  }
+ ],
+ "expected": [
+  {
+   "ring": "UA-1",
+   "speed_m_per_min": 86.96
+  },
+  {
+   "ring": "UA-2",
+   "speed_m_per_min": 80.0
+  }
+ ]
+}
