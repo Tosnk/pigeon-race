@@ -22,6 +22,13 @@ def parse(ans):
         except ValueError:
             pass
         i = s.find("{", i + 1)
+    for tail in ("}", "}}"):  # two answers were cut one brace short
+        try:
+            obj = json.loads(s[s.find("{"):] + tail, strict=False)
+            if isinstance(obj, dict) and "choice" in obj:
+                return obj
+        except ValueError:
+            pass
     return None
 
 

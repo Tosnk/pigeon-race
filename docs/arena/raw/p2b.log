@@ -26,3 +26,9 @@ batch aed3127b2a-p2b-glm glm-5.3-flash 4 tasks
   367s pending=0 running=2 ok=2 failed=0
   383s pending=0 running=2 ok=2 failed=0
   398s pending=0 running=2 ok=2 failed=0
+  413s pending=0 running=2 ok=2 failed=0
+  429s pending=0 running=2 ok=2 failed=0
+  444s pending=0 running=2 ok=2 failed=0
+  459s pending=0 running=2 ok=2 failed=0
+  475s pending=0 running=1 ok=3 failed=0
+saved /Users/tos/Desktop/Repos/pigeon-race/docs/arena/raw/p2b-glm.json answered 4/4 wall 491.1s tokens {'input': 32372, 'output': 16315, 'cache_read': 0}

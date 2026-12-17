@@ -1,0 +1,85 @@
+{
+  "batch": "aed3127b2a-p2b-glm",
+  "label": "p2b-glm",
+  "model": "glm-5.3-flash",
+  "parallelism": 2,
+  "max_usd": 1,
+  "note": "saved manually: runner hung on a gateway 502 after the batch had finished",
+  "tokens": {
+    "input": 32372,
+    "output": 16315,
+    "cache_read": 0
+  },
+  "answered": 4,
+  "total": 4,
+  "rows": [
+    {
+      "batch": "aed3127b2a-p2b-glm",
+      "index": 0,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"choice\": \"A\", \"rule\": \"Store all ring_replaced events; at query time build the alias graph (union of old->new edges, applied transitively both ways) from all replacements seen so far and map every arrival ring into its alias class; a bird counts for the entry whose ring is in the same class, and results always reflect the latest stored knowledge.\", \"reasons\": [\"Events arrive in any order and late; query-time resolution makes results independent of arrival order, which is the only rule a grader's fixed expected answers can rely on.\", \"It handles both documented failure modes: a late ring_replaced corrects results on the next read, and a never-sent one degrades gracefully (bird simply not matched) without inventing data.\", \"Needs no extra protocol or config (unlike D) and does not freeze wrong intermediate state (unlike B).\"], \"sub_answers\": {\"s1\": \"Same physical bird: the UA-2 arrival is reported under entry ring UA-1 via the transitive closure A->B->C (aliases form one equivalence class).\", \"s2\": \"The arrival ring matches no entry, so it is ignored and the bird counts as not arrived; results never contain rings absent from entries (written assumption).\", \"s3\": \"Ambiguous mapping: exclude the affected arrival from results rather than guess, and never emit two result rows for one physical bird; expose a data-error count for debugging.\", \"s4\": \"Yes - since rings never change during a race, every known replacement applies to the whole race regardless of its event time; only chain connectivity (old->new direction for building edges) matters, no timestamp filter.\"}, \"scenario\": {\"events\": [{\"type\": \"race\", \"race_id\": \"R1\", \"release_at\": \"2026-06-01T07:00:00Z\", \"entries\": [{\"ring\": \"UA-1\", \"loft_id\": \"L1\"}], \"distances_m\": {\"L1\": 60000}}, {\"type\": \"arrival\", \"timer_id\": \"T1\", \"seq\": 1, \"race_id\": \"R1\", \"ring\": \"UA-2\", \"clock\": \"2026-06-01T07:30:00Z\"}, {\"type\": \"ring_replaced\", \"old_ring\": \"UA-1\", \"new_ring\": \"UA-2\"}], \"expected_results\": [{\"ring\": \"UA-1\", \"speed_m_per_min\": 2000.0}], \"why\": \"With query-time alias resolution the late ring_replaced maps arrival ring UA-2 back to entered ring UA-1 (60000 m / 30 min = 2000.00), whereas ingest-time mapping (B) or ignoring replacements (C) returns [] because the replacement is known only after the arrival.\"}}"
+      },
+      "error": null,
+      "seconds": 183,
+      "tokens": {
+        "input": 8791,
+        "output": 3168,
+        "cache_read": 0
+      },
+      "tool_calls": 1,
+      "task_id": "q3_rings#0"
+    },
+    {
+      "batch": "aed3127b2a-p2b-glm",
+      "index": 1,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"choice\": \"A\", \"rule\": \"Store every event raw in an append-only log; dedupe timer events on (timer_id, seq) with first-accepted-wins and non-timer events on content hash; GET /races/{id}/results recomputes results from all stored events of that race at query time, so late or out-of-order events simply change later reads. If a race event is re-sent with different content, keep the first accepted version for results and log the conflict.\", \"reasons\": [\"Only query-time recomputation from the full raw log is guaranteed to converge to the grader's known answers once all events, including hours-late ones, have arrived.\", \"First-wins dedupe on (timer_id, seq) plus content-hash dedupe makes every retry a no-op, matching the '2xx means accepted' retry contract.\", \"Ingest-time materialisation (D) loses or mis-patches out-of-order events (e.g. an arrival arriving before its race); B/C mutate or reject data, which can permanently diverge from expected results.\"], \"sub_answers\": {\"s1\": \"Keep the first accepted event and reply 2xx (treat it as an idempotent retry), logging the conflict; since (timer_id, seq) is unique by protocol, different content is a sender bug and must not change results.\", \"s2\": \"Yes — accept with 2xx and store it raw; because results are recomputed at query time, it counts automatically once the race event arrives.\", \"s3\": \"No — return exactly the required bare array [{\\\"ring\\\", \\\"speed_m_per_min\\\"}]; any extra flag would break the format and grader comparison, so clients must treat every read as possibly provisional.\"}, \"scenario\": {\"events\": [{\"type\": \"arrival\", \"timer_id\": \"T1\", \"seq\": 1, \"race_id\": \"r1\", \"ring\": \"UA-26-0001\", \"clock\": \"2026-06-01T08:00:00Z\"}, {\"type\": \"arrival\", \"timer_id\": \"T1\", \"seq\": 1, \"race_id\": \"r1\", \"ring\": \"UA-26-0001\", \"clock\": \"2026-06-01T08:00:00Z\"}, {\"type\": \"race\", \"race_id\": \"r1\", \"release_at\": \"2026-06-01T07:00:00Z\", \"entries\": [{\"ring\": \"UA-26-0001\", \"loft_id\": \"L1\"}], \"distances_m\": {\"L1\": 60000}}], \"expected_results\": [{\"ring\": \"UA-26-0001\", \"speed_m_per_min\": 1000.0}], \"why\": \"The arrival arrives before its race event and is duplicated, yet option A stores both raw events and dedupes on (timer_id, seq), so after the race arrives it reports 60000 m / 60 min = 1000.00 m/min, whereas ingest-time materialisation (D) that drops arrivals for a not-yet-known race returns [].\"}}"
+      },
+      "error": null,
+      "seconds": 221,
+      "tokens": {
+        "input": 9369,
+        "output": 3805,
+        "cache_read": 0
+      },
+      "tool_calls": 1,
+      "task_id": "q4_idempotency#0"
+    },
+    {
+      "batch": "aed3127b2a-p2b-glm",
+      "index": 2,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"choice\":\"A\",\"rule\":\"For each entered bird, count only its first arrival whose true time is strictly after release_at and that was recorded at its own loft (timer of entries.loft_id); ignore pre-release, repeat, other-loft and unentered-bird entries. Speed = distances_m[loft_id] / minutes(true_time - release_at), rounded half-up to 2 decimals only at the end; ties ordered by ring ascending; a race with no arrivals returns [].\",\"reasons\":[\"Speed is defined by the distance to the bird's own loft, so counting an arrival at any loft (D) would use the wrong distance and reward neighbour visits.\",\"'FIRST entry into its loft after release' reads strictly greater; an arrival exactly at release_at has zero flight time and no defined speed.\",\"Half-up is the conventional meaning of 'rounded to two decimals'; rounding only the final value keeps results reproducible regardless of intermediate precision.\"],\"sub_answers\":{\"s1\":\"Not counted: true_time must be > release_at; equality is excluded (zero flight time, undefined speed).\",\"s2\":\"Half-up, applied only to the final speed_m_per_min; distance and minutes stay full-precision until that single rounding.\",\"s3\":\"Equal speeds after rounding are ordered by ring ascending (string order of the entered ring).\",\"s4\":\"Unknown race_id -> 404; known race with zero arrivals -> 200 with [].\",\"s5\":\"The pre-release arrival is ignored; the first arrival with true_time > release_at counts.\"},\"scenario\":{\"events\":[{\"type\":\"race\",\"race_id\":\"R1\",\"release_at\":\"2026-06-01T07:00:00Z\",\"entries\":[{\"ring\":\"UA-1\",\"loft_id\":\"L1\"}],\"distances_m\":{\"L1\":60000,\"L2\":120000}},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"UA-1\",\"clock\":\"2026-06-01T06:30:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L2\",\"seq\":1,\"race_id\":\"R1\",\"ring\":\"UA-1\",\"clock\":\"2026-06-01T08:00:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":2,\"race_id\":\"R1\",\"ring\":\"UA-1\",\"clock\":\"2026-06-01T09:00:00Z\"},{\"type\":\"arrival\",\"timer_id\":\"L1\",\"seq\":3,\"race_id\":\"R1\",\"ring\":\"UA-1\",\"clock\":\"2026-06-01T10:00:00Z\"}],\"expected_results\":[{\"ring\":\"UA-1\",\"speed_m_per_min\":500.0}],\"why\":\"Option D would score the 08:00 neighbour-loft visit first as 120000/60 = 2000.00 m/min, while A ignores it along with the pre-release and repeat entries and returns 60000/120 = 500.00.\"}}"
+      },
+      "error": null,
+      "seconds": 277,
+      "tokens": {
+        "input": 11099,
+        "output": 5510,
+        "cache_read": 0
+      },
+      "tool_calls": 1,
+      "task_id": "q5_arrivals#0"
+    },
+    {
+      "batch": "aed3127b2a-p2b-glm",
+      "index": 3,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"choice\": \"A\", \"reasons\": [\"Clock honesty is the exact hard logic the hidden grader tests (q1/q5); the audit doubles as a verification tool for segment/offset handling, directly de-risking graded results.\", \"B and D need season-wide aggregation and rules (points) not in the protocol; C needs weather data that no event carries — none of them is closable well in 4 hours.\", \"A is a read-only view over already-stored timer events: no new ingestion, no new data sources, easily done in the 4-hour budget.\"], \"rule\": \"Build the loft clock honesty dispute: GET /races/{race_id}/timer_audit (and /timers/{timer_id}/audit) lists each power_on..clock_check segment with power_on clock, check clock/true_time, computed offset_s, whether the segment has a check yet, and the arrivals in it, flagging UNCHECKED_SEGMENT, LARGE_OFFSET and POWER_CUT_BEFORE_ARRIVALS. It reuses the same segment/offset machinery as the results pipeline, so it both answers the 'whose loft cheats with time' dispute and validates the q1 correction logic.\", \"scenario\": {\"events\": [{\"type\": \"race\", \"race_id\": \"R1\", \"release_at\": \"2026-06-01T07:00:00Z\", \"entries\": [{\"ring\": \"UA-1\", \"loft_id\": \"L1\"}], \"distances_m\": {\"L1\": 60000}}, {\"type\": \"arrival\", \"timer_id\": \"T1\", \"seq\": 6, \"race_id\": \"R1\", \"ring\": \"UA-1\", \"clock\": \"2026-06-01T09:00:00Z\"}, {\"type\": \"power_on\", \"timer_id\": \"T1\", \"seq\": 5, \"clock\": \"2026-06-01T08:30:00Z\"}, {\"type\": \"clock_check\", \"timer_id\": \"T1\", \"seq\": 9, \"clock\": \"2026-06-01T08:40:00Z\", \"true_time\": \"2026-06-01T07:40:00Z\"}], \"expected_results\": [{\"ring\": \"UA-1\", \"speed_m_per_min\": 1000.0}], \"why\": \"The timer reset 60 min fast, so raw clock gives 60000/120 = 500.0 m/min; only the clock-honesty audit (A) surfaces the -3600 s offset and unchecked segment that correct the arrival to 08:00 and the result to 1000.0 m/min, while D (leaderboard-only) would never notice.\"}, \"sub_answers\": {\"s1\": \"GET /races/{race_id}/timer_audit -> [{timer_id, race_id, segments: [{power_on_seq, power_on_clock, check_seq, check_clock, true_time, offset_s, checked, arrival_seqs}], flags: [...]}] with flags UNCHECKED_SEGMENT, LARGE_OFFSET, POWER_CUT_BEFORE_ARRIVALS.\", \"s2\": \"duplicates, out-of-order, long silence then burst, power_on with late clock_check, power_on never checked, ring replacement late and never, pre-release entries, unentered birds, neighbour-loft visits, repeat entries.\", \"s3\": \"Yes: seeded RNG so every run is byte-identical, and it prints the expected results computed from the true times it generated (not from the service), so a demo or grader can diff service output against known answers.\"}}"
+      },
+      "error": null,
+      "seconds": 223,
+      "tokens": {
+        "input": 3113,
+        "output": 3832,
+        "cache_read": 0
+      },
+      "tool_calls": 1,
+      "task_id": "q6_dispute_sim#0"
+    }
+  ]
+}

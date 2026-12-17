@@ -26,7 +26,12 @@ def run(tasks, label, model, system, parallelism, max_usd, timeout):
     batch = spawned["batch"]
     print("batch", batch, model, len(tasks), "tasks", flush=True)
     while True:
-        st = swarm.call("status", batch=batch)
+        try:
+            st = swarm.call("status", batch=batch)
+        except SystemExit as e:  # the stdlib client exits on HTTP errors (gateway 502 seen once)
+            print("  status error, retrying:", str(e)[:120], flush=True)
+            time.sleep(30)
+            continue
         if st.get("pending", 0) + st.get("running", 0) == 0:
             break
         print(f"  {int(time.monotonic() - t0)}s pending={st.get('pending')} running={st.get('running')} "
