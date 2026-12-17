@@ -38,7 +38,7 @@ services:
     environment:
       APP_URL: http://app:8000
       SEED: "2026"
-      TIMER_MODE: loft          # or "prefixed" (timer ids T-1.. differ from loft ids)
+      TIMER_MODE: ${TIMER_MODE:-loft}   # "prefixed": timer ids T-1.. differ from loft ids
       LIVE_INTERVAL: "60"
     volumes:
       - shared:/shared
