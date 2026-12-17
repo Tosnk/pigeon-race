@@ -5,3 +5,33 @@ batch a9101de471-p3-judges-glm glm-5.3-flash 1 tasks
   46s pending=0 running=1 ok=0 failed=0
   61s pending=0 running=1 ok=0 failed=0
   76s pending=0 running=1 ok=0 failed=0
+  92s pending=0 running=1 ok=0 failed=0
+  107s pending=0 running=1 ok=0 failed=0
+  122s pending=0 running=1 ok=0 failed=0
+  138s pending=0 running=1 ok=0 failed=0
+  153s pending=0 running=1 ok=0 failed=0
+  168s pending=0 running=1 ok=0 failed=0
+  184s pending=0 running=1 ok=0 failed=0
+  199s pending=0 running=1 ok=0 failed=0
+  214s pending=0 running=1 ok=0 failed=0
+  229s pending=0 running=1 ok=0 failed=0
+  245s pending=0 running=1 ok=0 failed=0
+  260s pending=0 running=1 ok=0 failed=0
+  275s pending=0 running=1 ok=0 failed=0
+  291s pending=0 running=1 ok=0 failed=0
+  306s pending=0 running=1 ok=0 failed=0
+  321s pending=0 running=1 ok=0 failed=0
+  336s pending=0 running=1 ok=0 failed=0
+  352s pending=0 running=1 ok=0 failed=0
+  367s pending=0 running=1 ok=0 failed=0
+  382s pending=0 running=1 ok=0 failed=0
+  398s pending=0 running=1 ok=0 failed=0
+  413s pending=0 running=1 ok=0 failed=0
+  428s pending=0 running=1 ok=0 failed=0
+  443s pending=0 running=1 ok=0 failed=0
+  459s pending=0 running=1 ok=0 failed=0
+  474s pending=0 running=1 ok=0 failed=0
+  489s pending=0 running=1 ok=0 failed=0
+  505s pending=0 running=1 ok=0 failed=0
+  520s pending=0 running=1 ok=0 failed=0
+saved /Users/tos/Desktop/Repos/pigeon-race/docs/arena/raw/p3-judges-glm.json answered 1/1 wall 535.9s tokens {'input': 2479, 'output': 9092, 'cache_read': 0}

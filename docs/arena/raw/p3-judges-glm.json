@@ -1,0 +1,37 @@
+{
+  "batch": "a9101de471-p3-judges-glm",
+  "label": "p3-judges-glm",
+  "model": "glm-5.3-flash",
+  "parallelism": 1,
+  "max_usd": 0.5,
+  "wall_seconds": 535.9,
+  "tokens": {
+    "input": 2479,
+    "output": 9092,
+    "cache_read": 0
+  },
+  "spawn_reply": {
+    "batch": "a9101de471-p3-judges-glm"
+  },
+  "answered": 1,
+  "total": 1,
+  "rows": [
+    {
+      "batch": "a9101de471-p3-judges-glm",
+      "index": 0,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"j1_conflicts\": {\"choice\": \"Q\", \"expected\": \"R1 keeps distances_m L1=30000 (first accepted); an L1 bird flying 60 min gets 30000/60 = 500.00 m/min; the 36000 race event is accepted but only audited, never applied.\", \"reasons\": [\"Senders retry after any error or timeout, so a 409 (P) creates endless retry loops; 2xx keeps the pipeline healthy\", \"First-wins is stable against duplicate redelivery; last-wins (R) flip-flops when a retried older copy arrives after a correction\", \"The conflict record preserves the discrepancy for audit without violating the '2xx means accepted' contract\"], \"risk\": \"If the hidden test treats a second race event as an official club correction (last-wins) it expects 600.00 m/min; results are also order-dependent if the test delivers 36000 first.\", \"rule\": \"Deduplicate by identity (race_id for race events; (timer_id, seq) for timer events). First accepted content defines state; an identical duplicate gets 2xx silently; a conflicting duplicate gets 2xx but is stored only in a conflict/audit record and never changes results.\"}, \"j2_timer_loft\": {\"choice\": \"Q\", \"expected\": \"T-1 and T-2 are unknown timers, so both count as own-loft arrivals: A at 07:30 = 30 min -> 30000/30 = 1000.00; B's first arrival is T-1 07:35 = 35 min -> 40000/35 = 1142.86 (beats T-2 07:50 = 800.00). Results: [{\\\"ring\\\": \\\"B\\\", \\\"speed_m_per_min\\\": 1142.86}, {\\\"ring\\\": \\\"A\\\", \\\"speed_m_per_min\\\": 1000.00}]\", \"reasons\": [\"Strict identity (P) yields empty results whenever id spaces differ - a total failure where a partial rule succeeds\", \"Physically a racing bird enters only its own loft, so an unknown timer's record of an entered bird is almost certainly its home arrival\", \"Degrades to the panel's strict rule whenever timer_id equals a loft_id, so shared-id-space tests behave identically\"], \"risk\": \"If the test intends T-1 as another loft's timer (neighbour visit before reaching its own loft) and expects B's own-loft arrival to be T-2 at 07:50 (800.00), Q over-credits B with 1142.86.\", \"rule\": \"If timer_id equals a loft_id of the race, count an arrival only for birds entered in that loft; if timer_id is not a loft of the race, treat the arrival as recorded at the bird's own entered loft, with first post-release entry winning; duplicate (timer_id, seq) ignored.\"}, \"j3_initial_check\": {\"choice\": \"P\", \"expected\": \"As stated: seq 3 and seq 8 arrivals use raw clock times (offset 0), check logged as anomaly. If power_on seq 2 arrives later, both seq 3 and seq 8 shift +10 min (true = clock + 10); any event with seq < 2 stays unshifted.\", \"reasons\": [\"The spec states the clock shows correct time until the first power cut, so with no power_on the facts dictate offset 0\", \"Senders retry, so events are delayed not lost; computing at query time lets a late power_on re-segment the timeline and correct past arrivals\", \"Constant clock rate means one check's offset covers the whole post-cut segment, so seq 3 and seq 8 must shift together once power_on(seq 2) is known; R (shift only after the check) contradicts the constant rate\"], \"risk\": \"If the hidden test contains a power cut whose power_on is never delivered and expects the judge's true_time to be trusted anyway (Q), my arrival times stay 10 minutes fast and speeds are wrong for that timer.\", \"rule\": \"Offset is 0 from the timer's start until its first power_on. A clock_check sets offset = true_time - clock for the segment between the preceding and next power_on. A nonzero check with no preceding power_on is stored as an anomaly and shifts nothing; if a smaller-seq power_on arrives later, recompute at query time.\"}, \"j4_ties\": {\"choice\": \"P\", \"expected\": \"[{\\\"ring\\\": \\\"UA-2\\\", \\\"speed_m_per_min\\\": 1000.00}, {\\\"ring\\\": \\\"UA-1\\\", \\\"speed_m_per_min\\\": 1000.00}] - UA-2 first by exact speed, both displayed 1000.00.\", \"reasons\": [\"A reference implementation naturally sorts full-precision values and rounds only when serializing, so a grader's known answers most likely follow exact speed\", \"The winner is defined by highest true speed; sorting by the rounded value (Q) would rank the slower bird 1000.001 above the faster 1000.004, which is unfair and contradicts the race definition\", \"Arrival time (R) is not a speed tie-break: distance and time are already folded into speed, and equal display is not a real tie\"], \"risk\": \"Fails only if the grader's reference sorts on rounded speeds or on arrival time, or if it formats numbers differently (e.g. 1000.0 vs 1000.00).\", \"rule\": \"Compute exact speed = distance_m / exact minutes, sort descending by exact value with ring ascending as tie-break; round to 2 decimals half-up only at serialization.\"}}"
+      },
+      "error": null,
+      "seconds": 513,
+      "tokens": {
+        "input": 2479,
+        "output": 9092,
+        "cache_read": 0
+      },
+      "tool_calls": 1,
+      "task_id": "judge_all#glm"
+    }
+  ]
+}
