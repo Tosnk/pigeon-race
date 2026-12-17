@@ -1,0 +1,200 @@
+{
+  "batch": "63625d713a-p2-glm",
+  "label": "p2-glm",
+  "model": "glm-5.3-flash",
+  "parallelism": 2,
+  "max_usd": 1,
+  "status_at_cancel": {
+    "batch": "63625d713a-p2-glm",
+    "pending": 14,
+    "running": 1,
+    "succeeded": 3,
+    "failed": 0,
+    "phases": {
+      "0": "Succeeded",
+      "1": "Succeeded",
+      "2": "Running",
+      "3": "Succeeded",
+      "4": "Pending",
+      "5": "Pending",
+      "6": "Pending",
+      "7": "Pending",
+      "8": "Pending",
+      "9": "Pending",
+      "10": "Pending",
+      "11": "Pending",
+      "12": "Pending",
+      "13": "Pending",
+      "14": "Pending",
+      "15": "Pending",
+      "16": "Pending",
+      "17": "Pending"
+    }
+  },
+  "note": "cancelled after ~25 min with 2/18 answered (about 300 s per task, indexes 2-3 still running); remaining questions re-asked in p2b-glm",
+  "tokens": {
+    "input": 9335,
+    "output": 11016,
+    "cache_read": 0
+  },
+  "answered": 3,
+  "total": 18,
+  "rows": [
+    {
+      "batch": "63625d713a-p2-glm",
+      "index": 0,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"choice\": \"A\", \"reasons\": [\"Exact-match lens: a raw-clock speed from an uncorrected segment is almost never the grader's known answer, so never publish one; provisional rows (B) can be read mid-stream and mismatch.\", \"Correction is exact once the check arrives: the clock runs at the correct rate, so offset = true_time - clock is constant within a segment and can be applied to every arrival in it.\", \"D ignores resets and C guesses an epoch/interpolation the protocol does not define; both produce invented speeds, only A emits only defensible numbers.\"], \"rule\": \"Define reset segments per timer by seq: a segment starts at the timer's first event or at each power_on and ends at the next power_on. An arrival's true time = clock + offset, where offset = true_time - clock from a clock_check whose seq falls in the same segment; arrivals in a segment with no clock_check are excluded from results and results are recomputed when the check arrives. Before the first power_on, clock is treated as true time (a clock_check there with offset 0 is consistent with this).\", \"scenario\": {\"events\": [{\"type\": \"race\", \"race_id\": \"r1\", \"release_at\": \"2026-06-01T06:00:00Z\", \"entries\": [{\"ring\": \"A\", \"loft_id\": \"L1\"}, {\"ring\": \"B\", \"loft_id\": \"L1\"}], \"distances_m\": {\"L1\": 60000}}, {\"type\": \"arrival\", \"timer_id\": \"T1\", \"seq\": 1, \"race_id\": \"r1\", \"ring\": \"A\", \"clock\": \"2026-06-01T06:30:00Z\"}, {\"type\": \"power_on\", \"timer_id\": \"T1\", \"seq\": 2, \"clock\": \"2026-06-01T07:00:00Z\"}, {\"type\": \"arrival\", \"timer_id\": \"T1\", \"seq\": 3, \"race_id\": \"r1\", \"ring\": \"B\", \"clock\": \"2026-06-01T07:10:00Z\"}], \"expected_results\": [{\"ring\": \"A\", \"speed_m_per_min\": 2000.0}], \"why\": \"Bird B's arrival sits in a power-cut segment with no clock_check, so A omits it (60000/30 = 2000.00 for A only), while B or D would wrongly list it at raw-clock speed 60000/70 = 857.14.\"}, \"sub_answers\": {\"s1\": \"Only the segment containing the check: the interval from the last power_on before the check (by seq) to the next power_on. Earlier unchecked segments stay excluded; one check never retro-corrects earlier resets.\", \"s2\": \"It is still valid evidence of the clock's offset for its segment (from the timer's start or last power_on to the next power_on): apply offset = true_time - clock to that segment's arrivals; if the offset is 0 it is a harmless no-op.\", \"s3\": \"The later power_on starts a new segment, so the earlier check's offset does not apply to that arrival; it stays excluded until a clock_check with seq in its own segment arrives.\"}}"
+      },
+      "error": null,
+      "seconds": 302,
+      "tokens": {
+        "input": 3109,
+        "output": 3850,
+        "cache_read": 0
+      },
+      "tool_calls": 1,
+      "task_id": "q1_clock#0"
+    },
+    {
+      "batch": "63625d713a-p2-glm",
+      "index": 1,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"choice\": \"A\", \"reasons\": [\"After a reset the raw clock offset is arbitrary, so any provisional speed is meaningless and could falsely rank or crown a winner — wrong results are worse than missing ones.\", \"With results computed at query time from stored events (cheap in a 4-hour build), exclusion self-heals: the check arrives later and the next read includes the arrival, so no incremental patching is needed.\", \"C needs assumptions the protocol doesn't give (reset epoch, other timers may be wrong too); D is simply incorrect — the protocol explicitly says the clock resets.\", \"Exclusion rule is deterministic and easy to implement: segment by seq, correct only segments containing a clock_check.\"], \"rule\": \"Store events and compute results at query time; order each timer's events by seq and split its timeline into segments at each power_on. True time of an arrival = clock + offset of its segment, where offset comes from the first clock_check (by seq) inside that segment (offset 0 before the first power_on). Arrivals in a segment with no clock_check yet are excluded from results until the check arrives; since results are recomputed per read, they appear automatically then.\", \"scenario\": {\"events\": [{\"type\": \"race\", \"race_id\": \"R1\", \"release_at\": \"2026-06-01T07:00:00Z\", \"entries\": [{\"ring\": \"UA-26-0001\", \"loft_id\": \"L1\"}, {\"ring\": \"UA-26-0002\", \"loft_id\": \"L2\"}], \"distances_m\": {\"L1\": 60000, \"L2\": 120000}}, {\"type\": \"power_on\", \"timer_id\": \"T2\", \"seq\": 1, \"clock\": \"2026-06-01T09:00:00Z\"}, {\"type\": \"arrival\", \"timer_id\": \"T1\", \"seq\": 1, \"race_id\": \"R1\", \"ring\": \"UA-26-0001\", \"clock\": \"2026-06-01T07:10:00Z\"}, {\"type\": \"arrival\", \"timer_id\": \"T2\", \"seq\": 2, \"race_id\": \"R1\", \"ring\": \"UA-26-0002\", \"clock\": \"2026-06-01T09:05:00Z\"}], \"expected_results\": [{\"ring\": \"UA-26-0001\", \"speed_m_per_min\": 6000.0}], \"why\": \"UA-26-0002's arrival lies in a reset segment with no clock_check, so A omits it, whereas B/D would report a bogus 960.00 m/min from the uncalibrated clock (120000 m / 125 min); UA-26-0001's timer never cut power so its speed is 60000/10 = 6000.00.\"}, \"sub_answers\": {\"s1\": \"Only the segment containing the check is corrected (from the last power_on before the check's seq up to the check). Each reset may set a different offset, so earlier reset segments stay excluded until they get their own clock_check.\", \"s2\": \"Treat it as correcting the timer's first segment: apply offset = true_time - clock to all that timer's arrivals with seq before the next power_on. Since clocks are correct before the first power cut, the offset should come out ~0; the check just confirms it.\", \"s3\": \"The later power_on wins: the arrival belongs to the new reset segment created after the check, so the check's offset does not apply; the arrival stays excluded until a clock_check for that segment arrives.\"}}"
+      },
+      "error": null,
+      "seconds": 308,
+      "tokens": {
+        "input": 3112,
+        "output": 4074,
+        "cache_read": 0
+      },
+      "tool_calls": 1,
+      "task_id": "q1_clock#1"
+    },
+    {
+      "batch": "63625d713a-p2-glm",
+      "index": 2,
+      "tail": "",
+      "phase": "Running",
+      "task_id": "q1_clock#2"
+    },
+    {
+      "batch": "63625d713a-p2-glm",
+      "index": 3,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"choice\": \"A\", \"reasons\": [\"It is the only decidable rule that makes 'first entry into its own loft' and 'entries at other lofts are ignored' implementable from the defined protocol; a fair hidden scenario almost certainly names timers with timer_id == loft_id.\", \"Option B counts any arrival of the entered ring, so a neighbour-loft visit would be taken as the bird's arrival and yield a too-fast speed.\", \"C learns a mapping from sparse/ambiguous data (unentered birds!) and D rejects events the grader will never register; both risk mismatches, while A is deterministic and matches the grader's construction.\"], \"rule\": \"Assume timer_id == loft_id (one timer per loft, same identifier), recorded as an explicit written assumption; an arrival at timer T is an entry into loft T, so it counts for an entered bird only when T equals the bird's entries.loft_id, and the speed uses distances_m[T].\", \"scenario\": {\"events\": [{\"distances_m\": {\"L1\": 60000}, \"entries\": [{\"loft_id\": \"L1\", \"ring\": \"A\"}], \"race_id\": \"R1\", \"release_at\": \"2026-06-01T07:00:00Z\", \"type\": \"race\"}, {\"clock\": \"2026-06-01T07:10:00Z\", \"race_id\": \"R1\", \"ring\": \"A\", \"seq\": 1, \"timer_id\": \"T2\", \"type\": \"arrival\"}, {\"clock\": \"2026-06-01T07:20:00Z\", \"race_id\": \"R1\", \"ring\": \"A\", \"seq\": 1, \"timer_id\": \"L1\", \"type\": \"arrival\"}], \"expected_results\": [{\"ring\": \"A\", \"speed_m_per_min\": 3000.0}], \"why\": \"Under A the T2 arrival is at a foreign loft and is ignored, giving 60000 m / 20 min = 3000.00 m/min, whereas B counts the neighbour visit as the first arrival and reports 60000/10 = 6000.00 m/min.\"}, \"sub_answers\": {\"s1\": \"The arrival is an entry into the neighbour's loft, not the bird's own; ignore it for that race's flight time and use the bird's own loft timer arrival (a later one) instead.\", \"s2\": \"Accept it with 2xx and store it (senders retry; other races may use that timer), but it matches no entered loft in this race, so it is ignored for results.\"}}"
+      },
+      "error": null,
+      "seconds": 198,
+      "tokens": {
+        "input": 3114,
+        "output": 3092,
+        "cache_read": 0
+      },
+      "tool_calls": 1,
+      "task_id": "q2_timer_loft#0"
+    },
+    {
+      "batch": "63625d713a-p2-glm",
+      "index": 4,
+      "phase": "Pending",
+      "error": "Error from server (BadRequest): container \"worker\" in pod \"swarm-63625d713a-p2-glm-4-qvvsb\" is waiting to start: PodInitializing",
+      "task_id": "q2_timer_loft#1"
+    },
+    {
+      "batch": "63625d713a-p2-glm",
+      "index": 5,
+      "phase": "Pending",
+      "tail": null,
+      "task_id": "q2_timer_loft#2"
+    },
+    {
+      "batch": "63625d713a-p2-glm",
+      "index": 6,
+      "phase": "Pending",
+      "tail": null,
+      "task_id": "q3_rings#0"
+    },
+    {
+      "batch": "63625d713a-p2-glm",
+      "index": 7,
+      "phase": "Pending",
+      "tail": null,
+      "task_id": "q3_rings#1"
+    },
+    {
+      "batch": "63625d713a-p2-glm",
+      "index": 8,
+      "phase": "Pending",
+      "tail": null,
+      "task_id": "q3_rings#2"
+    },
+    {
+      "batch": "63625d713a-p2-glm",
+      "index": 9,
+      "phase": "Pending",
+      "tail": null,
+      "task_id": "q4_idempotency#0"
+    },
+    {
+      "batch": "63625d713a-p2-glm",
+      "index": 10,
+      "phase": "Pending",
+      "tail": null,
+      "task_id": "q4_idempotency#1"
+    },
+    {
+      "batch": "63625d713a-p2-glm",
+      "index": 11,
+      "phase": "Pending",
+      "tail": null,
+      "task_id": "q4_idempotency#2"
+    },
+    {
+      "batch": "63625d713a-p2-glm",
+      "index": 12,
+      "phase": "Pending",
+      "tail": null,
+      "task_id": "q5_arrivals#0"
+    },
+    {
+      "batch": "63625d713a-p2-glm",
+      "index": 13,
+      "phase": "Pending",
+      "tail": null,
+      "task_id": "q5_arrivals#1"
+    },
+    {
+      "batch": "63625d713a-p2-glm",
+      "index": 14,
+      "phase": "Pending",
+      "tail": null,
+      "task_id": "q5_arrivals#2"
+    },
+    {
+      "batch": "63625d713a-p2-glm",
+      "index": 15,
+      "phase": "Pending",
+      "tail": null,
+      "task_id": "q6_dispute_sim#0"
+    },
+    {
+      "batch": "63625d713a-p2-glm",
+      "index": 16,
+      "phase": "Pending",
+      "tail": null,
+      "task_id": "q6_dispute_sim#1"
+    },
+    {
+      "batch": "63625d713a-p2-glm",
+      "index": 17,
+      "phase": "Pending",
+      "tail": null,
+      "task_id": "q6_dispute_sim#2"
+    }
+  ]
+}

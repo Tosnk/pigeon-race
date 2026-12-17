@@ -1,0 +1,18 @@
+[
+ {
+  "id": "q3_rings#0",
+  "text": "Lens: you care most about matching a hidden grader's known answers exactly.\nAnswer question q3_rings (Ring replacement) from the question list in the system prompt. Answer only that question."
+ },
+ {
+  "id": "q4_idempotency#0",
+  "text": "Lens: you care most about matching a hidden grader's known answers exactly.\nAnswer question q4_idempotency (Idempotency and ordering) from the question list in the system prompt. Answer only that question."
+ },
+ {
+  "id": "q5_arrivals#0",
+  "text": "Lens: you care most about matching a hidden grader's known answers exactly.\nAnswer question q5_arrivals (Arrival rules) from the question list in the system prompt. Answer only that question."
+ },
+ {
+  "id": "q6_dispute_sim#0",
+  "text": "Lens: you care most about matching a hidden grader's known answers exactly.\nAnswer question q6_dispute_sim (The one dispute and the simulator) from the question list in the system prompt. Answer only that question."
+ }
+]
