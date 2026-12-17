@@ -1,0 +1,82 @@
+[
+ {
+  "id": "redteam_00",
+  "text": "Focus your review on: clock correction rules D1 and assumption A4-A6. Mention other issues only if severe."
+ },
+ {
+  "id": "redteam_01",
+  "text": "Focus your review on: timer to loft mapping D2. Mention other issues only if severe."
+ },
+ {
+  "id": "redteam_02",
+  "text": "Focus your review on: ring replacement D3. Mention other issues only if severe."
+ },
+ {
+  "id": "redteam_03",
+  "text": "Focus your review on: idempotency, HTTP codes and ordering D4. Mention other issues only if severe."
+ },
+ {
+  "id": "redteam_04",
+  "text": "Focus your review on: arrival rules, rounding and sorting D5. Mention other issues only if severe."
+ },
+ {
+  "id": "redteam_05",
+  "text": "Focus your review on: the dispute and simulator D6. Mention other issues only if severe."
+ },
+ {
+  "id": "redteam_06",
+  "text": "Focus your review on: the stack choice and docker compose requirements. Mention other issues only if severe."
+ },
+ {
+  "id": "redteam_07",
+  "text": "Focus your review on: the 4-hour plan and cut line. Mention other issues only if severe."
+ },
+ {
+  "id": "redteam_08",
+  "text": "Focus your review on: the assumptions list: missing or wrong ones. Mention other issues only if severe."
+ },
+ {
+  "id": "redteam_09",
+  "text": "Focus your review on: the tricky scenarios table: is any expected behaviour wrong?. Mention other issues only if severe."
+ },
+ {
+  "id": "redteam_10",
+  "text": "Focus your review on: clock correction rules D1 and assumption A4-A6. Mention other issues only if severe."
+ },
+ {
+  "id": "redteam_11",
+  "text": "Focus your review on: timer to loft mapping D2. Mention other issues only if severe."
+ },
+ {
+  "id": "redteam_12",
+  "text": "Focus your review on: ring replacement D3. Mention other issues only if severe."
+ },
+ {
+  "id": "redteam_13",
+  "text": "Focus your review on: idempotency, HTTP codes and ordering D4. Mention other issues only if severe."
+ },
+ {
+  "id": "redteam_14",
+  "text": "Focus your review on: arrival rules, rounding and sorting D5. Mention other issues only if severe."
+ },
+ {
+  "id": "redteam_15",
+  "text": "Focus your review on: the dispute and simulator D6. Mention other issues only if severe."
+ },
+ {
+  "id": "redteam_16",
+  "text": "Focus your review on: the stack choice and docker compose requirements. Mention other issues only if severe."
+ },
+ {
+  "id": "redteam_17",
+  "text": "Focus your review on: the 4-hour plan and cut line. Mention other issues only if severe."
+ },
+ {
+  "id": "redteam_18",
+  "text": "Focus your review on: the assumptions list: missing or wrong ones. Mention other issues only if severe."
+ },
+ {
+  "id": "redteam_19",
+  "text": "Focus your review on: the tricky scenarios table: is any expected behaviour wrong?. Mention other issues only if severe."
+ }
+]

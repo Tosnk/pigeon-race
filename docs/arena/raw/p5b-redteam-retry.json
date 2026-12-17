@@ -1,0 +1,210 @@
+{
+  "batch": "bcd1ddc273-p5b-redteam-retry",
+  "label": "p5b-redteam-retry",
+  "model": "deepseek-v4.1-flash",
+  "parallelism": 12,
+  "max_usd": 0.6,
+  "wall_seconds": 77.9,
+  "tokens": {
+    "input": 5893,
+    "output": 159433,
+    "cache_read": 110522
+  },
+  "spawn_reply": {
+    "batch": "bcd1ddc273-p5b-redteam-retry"
+  },
+  "answered": 5,
+  "total": 12,
+  "rows": [
+    {
+      "batch": "bcd1ddc273-p5b-redteam-retry",
+      "index": 0,
+      "status": "no_answer",
+      "answer": null,
+      "error": null,
+      "seconds": 57,
+      "tokens": {
+        "input": 494,
+        "output": 16384,
+        "cache_read": 9210
+      },
+      "tool_calls": 0,
+      "task_id": "redteam_00"
+    },
+    {
+      "batch": "bcd1ddc273-p5b-redteam-retry",
+      "index": 1,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"issues\":[{\"severity\":\"high\",\"section\":\"D2\",\"problem\":\"Inferring timer→loft by maximizing 'arrivals after release' assumes an arrival identifies the home loft, but a bird visiting a neighbor's timer looks identical to a home arrival. With no contradicting evidence the maximizer maps the neighbor timer to the bird's own loft and credits a wrong-loft visit, directly contradicting D2's claim that visits are not counted.\",\"fix\":\"Do not infer the mapping from arrivals. Accept arrivals only when timer_id equals loft_id (or when an explicit, independent mapping exists); if the mapping is unknown, exclude the arrival/result instead of fabricating an assignment.\",\"scenario\":\"race R: entries A@L1, B@L2; release 07:00; distances {L1:1000, L2:2000}; timer IDs T-1,T-2 (not equal to loft IDs). Event: arrival {timer_id:T-2, seq:1, race_id:R, ring:A, clock:07:10}. Actual T-2 is at L2 and A is visiting L2; B never arrives. Maximization assigns T-2→L1 (count 1 vs 0), so A appears with 100.00 m/min. Correct result is [].\"},{\"severity\":\"high\",\"section\":\"D2\",\"problem\":\"The one-to-one matching has no tie-break. Equal maxima are common (e.g. one arrival at a timer per candidate loft), so the selected mapping depends on dict/DB iteration order and can flip between runs or between harness implementations.\",\"fix\":\"Specify a deterministic tie-break and, more safely, treat tied mappings as ambiguous and exclude the affected loft(s) rather than choosing one; best is to remove inferred matching entirely.\",\"scenario\":\"race R: entries A@L1, B@L2. Both A and B send exactly one arrival at T-1; T-2 has none. Mapping T-1→L1 and T-1→L2 both score 1. If T-1 is actually L1, A is the only valid result, but an arbitrary tie-break can map T-1→L2 and report B instead.\"},{\"severity\":\"medium\",\"section\":\"D2\",\"problem\":\"The matching domain is undefined: it does not say whether all observed timers, only timers with race arrivals, or only lofts in entries participate, nor what happens when observed timers outnumber race lofts. Neighbor visits routinely create extra timers, making a one-to-one assignment impossible and implementation-dependent.\",\"fix\":\"State the candidate sets and unmatched-timer behavior explicitly; preferably require an explicit timer-loft mapping and ignore arrivals from unmapped timers.\",\"scenario\":\"race R: entries A@L1, B@L2. Timers T-1,T-2,T-3 exist; A arrives at T-2 and T-3. Three timers cannot be matched one-to-one to two lofts; the implementation may silently drop a timer or choose T-2/T-3 for L1, producing an arbitrary result.\"}],\"verdict\":\"D2's inference is unsound because neighbor visits are indistinguishable from home arrivals and ties/domains are unspecified, so hidden scenarios can yield false or nondeterministic results; remove inferred mapping.\"}"
+      },
+      "error": null,
+      "seconds": 19,
+      "tokens": {
+        "input": 490,
+        "output": 5863,
+        "cache_read": 9210
+      },
+      "tool_calls": 1,
+      "task_id": "redteam_01"
+    },
+    {
+      "batch": "bcd1ddc273-p5b-redteam-retry",
+      "index": 2,
+      "status": "no_answer",
+      "answer": null,
+      "error": null,
+      "seconds": 60,
+      "tokens": {
+        "input": 486,
+        "output": 16384,
+        "cache_read": 9212
+      },
+      "tool_calls": 0,
+      "task_id": "redteam_02"
+    },
+    {
+      "batch": "bcd1ddc273-p5b-redteam-retry",
+      "index": 3,
+      "status": "no_answer",
+      "answer": null,
+      "error": null,
+      "seconds": 56,
+      "tokens": {
+        "input": 492,
+        "output": 16384,
+        "cache_read": 9210
+      },
+      "tool_calls": 0,
+      "task_id": "redteam_04"
+    },
+    {
+      "batch": "bcd1ddc273-p5b-redteam-retry",
+      "index": 4,
+      "status": "no_answer",
+      "answer": null,
+      "error": null,
+      "seconds": 53,
+      "tokens": {
+        "input": 491,
+        "output": 16384,
+        "cache_read": 9210
+      },
+      "tool_calls": 0,
+      "task_id": "redteam_08"
+    },
+    {
+      "batch": "bcd1ddc273-p5b-redteam-retry",
+      "index": 5,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"issues\":[{\"severity\":\"high\",\"section\":\"D2 / §6 row 10\",\"problem\":\"The derived timer_id→loft_id mapping is under-specified and can be wrong. Maximising the number of credited birds has no tie-break, and a tie can credit different arrivals with different speeds. Worse, the heuristic can count a visit to a neighbour as a home arrival when that assignment yields a higher total, contradicting row 10's claim that visits are not counted.\",\"fix\":\"Do not infer a mapping from the arrivals being scored unless it is unique. Define a deterministic tie-break and mark ambiguous mappings as unknown, or require an explicit/assumed mapping; otherwise return no derived results for that race.\",\"scenario\":\"entries: r1→L1, r2→L2; timers T1,T2 (no ID match). T1 receives r1 then r2; T2 receives r1 after release. Mapping T1→L1,T2→L2 credits only r1; mapping T1→L2,T2→L1 credits both r2 at T1 and r1 at T2. Both satisfy a maximum-count objective depending on timing; results differ.\"},{\"severity\":\"medium\",\"section\":\"D5 / §6 row 4\",\"problem\":\"The exception only says that if the first unknown arrival is followed by a known event ≤ release, 'we go further'. It does not say what happens when a second unknown arrival occurs before the next known post-release arrival. That second unknown may itself be the first post-release entry, so the bird must remain absent; a literal 'go further' implementation could wrongly credit a later arrival.\",\"fix\":\"Apply the test per arrival: skip an unknown arrival only if a later event of the same timer has a known corrected time ≤ release; otherwise stop and return no result for that bird.\",\"scenario\":\"power_on1; arrival A (unchecked segment 1); power_on2 with corrected time ≤ release; arrival B (unchecked segment 3); arrival C in checked segment 4 with corrected time > release. A is proven pre-release, but B is not; bird must be absent. Naive skipping to C is wrong.\"}],\"verdict\":\"The table is mostly consistent, but row 10's inferred mapping is non-deterministic and can credit neighbour visits, and row 4's single-unknown exception is incomplete for multiple unchecked segments.\"}"
+      },
+      "error": null,
+      "seconds": 45,
+      "tokens": {
+        "input": 493,
+        "output": 13500,
+        "cache_read": 9210
+      },
+      "tool_calls": 1,
+      "task_id": "redteam_09"
+    },
+    {
+      "batch": "bcd1ddc273-p5b-redteam-retry",
+      "index": 6,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"issues\": [{\"severity\": \"high\", \"section\": \"D1\", \"problem\": \"For a nonzero clock_check in segment 0, D1 applies that check's offset to every arrival with seq after the check. The check only proves a reset occurred before the check; it does not prove no second reset occurred between the check and the arrival. If that second power_on is late or lost, the arrival gets the wrong segment's offset, violating the stated rule never to publish a number that can be wrong.\", \"fix\": \"Do not use a check to correct any arrival until the segment boundary is proven: require the opening power_on with seq below the check and bound the correction to arrivals before the next known power_on. If the opening power_on is unseen, treat the check as unusable and mark the affected arrivals unknown.\", \"scenario\": \"[clock_check T1 seq3 clock=00:00 true_time=00:10 (no power_on), arrival T1 seq7 clock=00:05]. A second reset with a late power_on occurred after seq3; the rule corrects seq7 by +10 min and returns a wrong time.\"}, {\"severity\": \"medium\", \"section\": \"D1\", \"problem\": \"With two clock_checks in one seq-defined segment, D1 takes the one with the largest seq and applies its offset to the whole segment, including arrivals before it. If the checks disagree, the correct-rate fact means a reset occurred between them, so the later check cannot correct earlier arrivals. Taking the latest check can silently corrupt those earlier arrivals.\", \"fix\": \"If two checks in the same seq segment disagree, do not apply the later offset backwards across the disagreement. Mark the segment unknown or infer and require an intervening power_on boundary before using either check.\", \"scenario\": \"[clock_check T1 seq3 offset 0, arrival T1 seq4, clock_check T1 seq5 offset +60s]. A hidden power_on lies between seq4 and seq5; D1 applies seq5's +60s to arrival seq4, which belongs to the earlier segment.\"}, {\"severity\": \"medium\", \"section\": \"A6\", \"problem\": \"A6 says clock_check corrects its entire segment, including arrivals before the check, but D1's nonzero segment-0 rule explicitly refuses to correct arrivals before the check until a power_on arrives. The two rules give opposite instructions for the same arrival.\", \"fix\": \"Restate A6 conditionally: the check corrects the full segment only once the segment's opening power_on is known and the checks agree; otherwise arrivals before the check remain unknown.\", \"scenario\": \"[clock_check T1 seq3 clock=00:00 true_time=00:10 (no power_on), arrival T1 seq2 clock=23:59:50]. A6 would correct and include seq2; D1 excludes it as unknown.\"}], \"verdict\": \"The core segment model is sound, but D1's handling of unseen or disagreeing power_on boundaries can publish wrong corrected times and contradicts A6.\"}"
+      },
+      "error": null,
+      "seconds": 50,
+      "tokens": {
+        "input": 494,
+        "output": 14352,
+        "cache_read": 9210
+      },
+      "tool_calls": 1,
+      "task_id": "redteam_10"
+    },
+    {
+      "batch": "bcd1ddc273-p5b-redteam-retry",
+      "index": 7,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"issues\":[{\"severity\":\"high\",\"section\":\"D3\",\"problem\":\"The rule 'arrival with unknown ring is credited to nobody' contradicts a protocol fact: the owner may forget to send ring_replaced. The hidden grader's known answer is computed from which bird actually arrived, so a race with exactly one entry from a loft and an unknown-ring arrival at that loft has a determinate answer the service throws away. The alias graph alone cannot recover it, but the timer→loft mapping (D2) plus the entries list often can (e.g. exactly one unmatched entry at that loft).\",\"fix\":\"When the arrival ring is not in the race's entries and resolves to no entry ring, if the arrival's loft has exactly one entry in that race with no credited arrival, attribute the arrival to that entry; otherwise report the bird as unresolved in the audit. Record this as an explicit assumption in §5.\",\"scenario\":\"race R1 release 08:00, entries [{UA-1,L1}], distances {L1:12000}; arrival {timer L1, seq 1, race R1, ring UA-2, clock 08:10:00Z}; no ring_replaced. True bird UA-1 arrived at 08:10 (1200.00 m/min). D3 returns [], expected [{UA-1,1200.00}].\"},{\"severity\":\"high\",\"section\":\"D3\",\"problem\":\"Connected components are global, undirected and never scoped by race or time; ring_replaced carries no timestamp at all, and 'no ring reuse' is only assumption A8, not a protocol fact. A single late, mistyped or cross-season report permanently merges two birds' rings and retroactively changes results already served, including dropping birds from finished races. The ambiguity branch also ignores arrivals whose ring directly equals an entry ring: if entries contain UA-1 and UA-2 and any edge UA-1–UA-2 exists, arrivals with those rings are both discarded even though each is an exact match to its own entry.\",\"fix\":\"Resolve directly first: if the arrival ring is in the race's entries, credit that entry regardless of aliases. Only alias-resolve when it is not. Scope edges to the race/season (document that ring_replaced has no timestamp so the only possible scoping is 'rings in this race's entries or arrivals' or per-season; state this as an assumption). Surface every ambiguous/unresolved arrival in the D6 audit instead of silently dropping it.\",\"scenario\":\"race R2 entries [{UA-1,L1},{UA-2,L2}]; ring_replaced {old_ring:UA-1,new_ring:UA-2}; arrivals with UA-1 at L1 and UA-2 at L2 both after release. D3 returns []; a direct-match rule credits both. No audit flag records the loss.\"},{\"severity\":\"low\",\"section\":\"D3/D4\",\"problem\":\"The rule treats ring_replaced as undirected but D4's dedup key is the ordered pair (old_ring,new_ring). Two copies of the same replacement with fields swapped, or a later correction reversing the direction, are stored as separate events and never flagged as conflicting duplicates; only the graph hides the inconsistency.\",\"fix\":\"Either document that direction is ignored and dedup on a canonically sorted pair, or keep ordered dedup but validate direction against the room's known alias set and flag reversed/self edges in the conflict audit.\",\"scenario\":\"ring_replaced {UA-1,UA-2} followed by ring_replaced {UA-2,UA-1}: both accepted as distinct, no conflict recorded.\"}],\"verdict\":\"D3 is sound for the happy-path alias case but fails the protocol's explicit 'forgotten replacement' case and is unsafe and silently destructive whenever the global ring graph merges two entries, so it needs a direct-match-first rule, loft-based fallback, and visible ambiguity reporting before it can pass hidden failure scenarios.\"}"
+      },
+      "error": null,
+      "seconds": 27,
+      "tokens": {
+        "input": 487,
+        "output": 7725,
+        "cache_read": 9210
+      },
+      "tool_calls": 1,
+      "task_id": "redteam_12"
+    },
+    {
+      "batch": "bcd1ddc273-p5b-redteam-retry",
+      "index": 8,
+      "status": "no_answer",
+      "answer": null,
+      "error": null,
+      "seconds": 54,
+      "tokens": {
+        "input": 492,
+        "output": 16384,
+        "cache_read": 9210
+      },
+      "tool_calls": 0,
+      "task_id": "redteam_14"
+    },
+    {
+      "batch": "bcd1ddc273-p5b-redteam-retry",
+      "index": 9,
+      "status": "answered",
+      "answer": {
+        "answer": "{\"issues\": [{\"severity\": \"high\", \"section\": \"D6 (audit flags)\", \"problem\": \"`power_on_near_release` is defined as a reset within 30 minutes of release, but the `power_on` event carries the timer's post-reset clock, which is meaningless until the segment's `clock_check` gives the offset. Comparing raw `power_on.clock` to `release_at` is never meaningful, and if the segment has no `clock_check` the `power_on` time is unknown, so the flag is undefined. Also `power_on` is sent when power returns, not when power was lost, so even a corrected `power_on` time is only an upper bound on the cut time.\", \"fix\": \"Compute `power_on` true time as `clock + offset(segment)` using the segment's chosen `clock_check` (same offset as D1); if the segment is unchecked, report the flag as unknown/null rather than false. Rename or redefine the flag as 'power restored near release' and say the cut time is unknown, or drop the flag.\", \"scenario\": \"race release_at=2026-06-01T06:00:00Z; power_on seq=5 clock=1970-01-01T00:00:00Z; arrival seq=6 clock=1970-01-01T01:58:00Z; clock_check seq=7 clock=1970-01-01T02:00:00Z true_time=2026-06-01T08:00:00Z. Offset is ~56 years; corrected power_on is 2026-06-01T06:00:00Z (exactly at release, flag must fire), while raw comparison against 06:00 in 2026 says never.\"}, {\"severity\": \"medium\", \"section\": \"D6 (simulator expectations)\", \"problem\": \"`check.sh` compares the service against expected results the simulator computes from 'true' time by removing birds whose time 'cannot be known from the events'. That filter is a second, hand-written copy of D1/D5 (unknown segment, first-arrival-vs-later-proof, neighbour loft, unsent ring). A wrong interpretation shared by simulator and service passes `check.sh` silently, and the doc only names the simple case ('segment without a check').\", \"fix\": \"State explicitly in D6 that the simulator's filter must implement D5 in full, including the exception where an unknown first arrival is followed by a known arrival with time <= release_at (the document's own scenario 4), and validate expectations against an independent path (oracle on the generated event list), not only against the simulator's intended flight times. Add a simulator case that exercises that exception so `check.sh` would fail if the filter or service diverges.\", \"scenario\": \"Bird P1: release 06:00. arrival seq=1 in unchecked segment (after power_on), later arrival seq=3 in checked segment at 06:00:51.43 corrected. Simulator that drops any bird with an unchecked-segment arrival expects nothing; the D5-correct service includes P1, so `check.sh` fails or, worse, the filter hides a wrong service rule if both share the bug.\"}, {\"severity\": \"medium\", \"section\": \"D6 (dispute endpoint coverage and attribution)\", \"problem\": \"D6's deliverable (clock-audit endpoints, the 'one closed dispute') has no end-to-end check: `scripts/check.sh` only compares `GET /races/{id}/results`, the plan gives the audit 30 minutes and 3 unit tests, and it is named the first cut item. The audit is also keyed only by `timer_id`, while its stated purpose is 'whose loft cheats'; per D2 the timer-to-loft mapping for non-identical ids is heuristic and may be ambiguous, so the audit cannot name a loft in the very case D2 was added for.\", \"fix\": \"Have the simulator print a small set of expected audit facts (segment count, offset, unchecked-arrival count) for the generated season and compare them in `check.sh`; attach the resolved loft_id to each audit row with the mapping marked as inferred when timer_id != loft_id.\", \"scenario\": \"Timer T-1, loft L1 (D2 scenario 10): audit is emitted under T-1 with no loft attribution, and a regression in segment/offset logic is never caught because `check.sh` only inspects /results.\"}], \"verdict\": \"The core recompute design is sound, but D6's dispute flags are computed from a pre-correction clock, the simulator's expected results re-implement the rules they are meant to test, and the chosen dispute itself has no end-to-end check.\"}"
+      },
+      "error": null,
+      "seconds": 12,
+      "tokens": {
+        "input": 490,
+        "output": 3305,
+        "cache_read": 9210
+      },
+      "tool_calls": 1,
+      "task_id": "redteam_15"
+    },
+    {
+      "batch": "bcd1ddc273-p5b-redteam-retry",
+      "index": 10,
+      "status": "no_answer",
+      "answer": null,
+      "error": null,
+      "seconds": 53,
+      "tokens": {
+        "input": 491,
+        "output": 16384,
+        "cache_read": 9210
+      },
+      "tool_calls": 0,
+      "task_id": "redteam_18"
+    },
+    {
+      "batch": "bcd1ddc273-p5b-redteam-retry",
+      "index": 11,
+      "status": "no_answer",
+      "answer": null,
+      "error": null,
+      "seconds": 54,
+      "tokens": {
+        "input": 493,
+        "output": 16384,
+        "cache_read": 9210
+      },
+      "tool_calls": 0,
+      "task_id": "redteam_19"
+    }
+  ]
+}

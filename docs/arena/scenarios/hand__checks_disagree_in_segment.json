@@ -1,0 +1,78 @@
+{
+ "name": "checks_disagree_in_segment",
+ "source": "hand-written by the lead after red team",
+ "category": "hand",
+ "trap": "Red-team finding: two clock_checks in one segment with different offsets prove an unseen reset between them; A's arrival between them is unknown, so A is absent (taking the latest check would give 857.14).",
+ "race_id": "R1",
+ "events": [
+  {
+   "type": "clock_check",
+   "timer_id": "L1",
+   "seq": 4,
+   "clock": "2000-01-01T00:40:00Z",
+   "true_time": "2026-06-01T07:50:00Z"
+  },
+  {
+   "type": "race",
+   "race_id": "R1",
+   "release_at": "2026-06-01T07:00:00Z",
+   "entries": [
+    {
+     "ring": "A",
+     "loft_id": "L1"
+    },
+    {
+     "ring": "B",
+     "loft_id": "L2"
+    }
+   ],
+   "distances_m": {
+    "L1": 30000,
+    "L2": 40000
+   }
+  },
+  {
+   "type": "power_on",
+   "timer_id": "L1",
+   "seq": 1,
+   "clock": "2000-01-01T00:00:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 3,
+   "race_id": "R1",
+   "ring": "A",
+   "clock": "2000-01-01T00:25:00Z"
+  },
+  {
+   "type": "clock_check",
+   "timer_id": "L1",
+   "seq": 2,
+   "clock": "2000-01-01T00:10:00Z",
+   "true_time": "2026-06-01T07:10:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 5,
+   "race_id": "R1",
+   "ring": "A",
+   "clock": "2000-01-01T00:45:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L2",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "B",
+   "clock": "2026-06-01T07:40:00Z"
+  }
+ ],
+ "expected": [
+  {
+   "ring": "B",
+   "speed_m_per_min": 1000.0
+  }
+ ]
+}

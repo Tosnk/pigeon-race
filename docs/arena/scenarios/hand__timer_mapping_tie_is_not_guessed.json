@@ -1,0 +1,45 @@
+{
+ "name": "timer_mapping_tie_is_not_guessed",
+ "source": "hand-written by the lead after red team",
+ "category": "hand",
+ "trap": "Red-team finding: T-x saw A and B equally, so mapping it to L1 or L2 is a tie; the timer stays unmapped and nothing is published.",
+ "race_id": "R1",
+ "events": [
+  {
+   "type": "race",
+   "race_id": "R1",
+   "release_at": "2026-06-01T07:00:00Z",
+   "entries": [
+    {
+     "ring": "A",
+     "loft_id": "L1"
+    },
+    {
+     "ring": "B",
+     "loft_id": "L2"
+    }
+   ],
+   "distances_m": {
+    "L1": 30000,
+    "L2": 40000
+   }
+  },
+  {
+   "type": "arrival",
+   "timer_id": "T-x",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "A",
+   "clock": "2026-06-01T07:30:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "T-x",
+   "seq": 2,
+   "race_id": "R1",
+   "ring": "B",
+   "clock": "2026-06-01T07:40:00Z"
+  }
+ ],
+ "expected": []
+}

@@ -32,7 +32,7 @@ def dedupe(events):
         elif t == "race":
             key = ("race", e["race_id"])
         elif t == "ring_replaced":
-            key = ("ring", e["old_ring"], e["new_ring"])
+            key = ("ring",) + tuple(sorted((e["old_ring"], e["new_ring"])))  # undirected link
         else:
             continue
         if key not in seen:
@@ -42,7 +42,16 @@ def dedupe(events):
 
 
 def true_times(timer_events):
-    """R4: map seq -> true time (Fraction) or None (unknown) for one timer's events."""
+    """R4: map seq -> true time (Fraction) or None (unknown) for one timer's events.
+
+    A timer's events are split into segments at each power_on (by seq). Inside a segment the
+    clock_checks are check points (seq, offset); segment 0 also has an implicit check point
+    with offset 0 at its start (the clock is correct until the first power cut). The clock runs
+    at the correct rate, so two neighbouring check points with different offsets prove a reset
+    whose power_on has not arrived: events between them are unknown. Events before the first
+    check point use its offset, events after the last one use its offset. A reset segment with
+    no check point is unknown entirely.
+    """
     evs = sorted(timer_events, key=lambda e: e["seq"])
     segments, cur = [], []
     for e in evs:
@@ -54,25 +63,21 @@ def true_times(timer_events):
     segments.append(cur)
     out = {}
     for i, seg in enumerate(segments):
-        checks = [e for e in seg if e["type"] == "clock_check"]
-        if i > 0:
-            off = None
-            if checks:
-                c = max(checks, key=lambda e: e["seq"])
-                off = ts(c["true_time"]) - ts(c["clock"])
-            for e in seg:
-                out[e["seq"]] = None if off is None else ts(e["clock"]) + off
-        else:
-            nonzero = [c for c in checks if ts(c["true_time"]) != ts(c["clock"])]
-            first_bad = min(nonzero, key=lambda e: e["seq"]) if nonzero else None
-            for e in seg:
-                if first_bad is None:
-                    out[e["seq"]] = ts(e["clock"])          # clock correct until first power cut
-                elif e["seq"] < first_bad["seq"]:
-                    out[e["seq"]] = None                    # a power_on we have not seen may lie before it
-                else:
-                    c = max((x for x in nonzero if x["seq"] <= e["seq"]), key=lambda x: x["seq"])
-                    out[e["seq"]] = ts(e["clock"]) + ts(c["true_time"]) - ts(c["clock"])
+        cps = [(e["seq"], ts(e["true_time"]) - ts(e["clock"])) for e in seg if e["type"] == "clock_check"]
+        if i == 0:
+            cps = [(float("-inf"), Fraction(0))] + cps
+        for e in seg:
+            s = e["seq"]
+            if not cps:
+                off = None
+            elif s < cps[0][0]:
+                off = cps[0][1]
+            elif s >= cps[-1][0]:
+                off = cps[-1][1]
+            else:
+                j = max(k for k, cp in enumerate(cps) if cp[0] <= s)
+                off = cps[j][1] if cps[j][1] == cps[j + 1][1] else None
+            out[s] = None if off is None else ts(e["clock"]) + off
     return out
 
 
@@ -123,23 +128,35 @@ def results(events, race_id):
         rings = comp_entries.get(find(e["ring"]), [])
         return rings[0] if len(rings) == 1 else None
 
-    # R3: timer -> loft
+    # R3: timer -> loft. Identity first; then, per race, the timers that recorded arrivals of
+    # this race are matched one-to-one to the remaining lofts so that the number of distinct
+    # entered birds seen after release at their own loft is maximal. A timer is mapped only
+    # if it gets the same loft in EVERY optimal assignment (no guessing on ties).
     loft_of = {tid: tid for tid in timers if tid in lofts}
-    free_timers = sorted(t for t in timers if t not in loft_of)
+    free_timers = sorted(t for t, evs in timers.items() if t not in loft_of
+                         and any(e["type"] == "arrival" and e.get("race_id") == race_id for e in evs))
     free_lofts = sorted(lofts - set(loft_of.values()))
     if free_timers and free_lofts:
         def score(t, loft):
+            if loft is None:
+                return 0
             birds = {owner(e) for e in timers[t] if e["type"] == "arrival"
                      and tt[t][e["seq"]] is not None and tt[t][e["seq"]] > release}
             return sum(1 for b in birds if b and entries[b] == loft)
-        best, best_s = None, -1
-        k = min(len(free_timers), len(free_lofts))
-        for ts_ in itertools.combinations(free_timers, k):
-            for ls in itertools.permutations(free_lofts, k):
-                s = sum(score(t, l) for t, l in zip(ts_, ls))
-                if s > best_s:
-                    best, best_s = list(zip(ts_, ls)), s
-        loft_of.update(dict(best))
+        optima, best_s = [], 0
+        for choice in itertools.product(free_lofts + [None], repeat=len(free_timers)):
+            used = [c for c in choice if c is not None]
+            if len(used) != len(set(used)):
+                continue
+            sc = sum(score(t, c) for t, c in zip(free_timers, choice))
+            if sc > best_s:
+                optima, best_s = [choice], sc
+            elif sc == best_s and sc > 0:
+                optima.append(choice)
+        for k, t in enumerate(free_timers):
+            picks = {o[k] for o in optima}
+            if len(picks) == 1 and None not in picks:
+                loft_of[t] = picks.pop()
 
     out = []
     for ring, loft in entries.items():
