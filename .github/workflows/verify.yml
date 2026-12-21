@@ -1,0 +1,21 @@
+# The same command a person or an agent runs, on real amd64 and real arm64 machines.
+name: verify
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: uname -m && docker version --format '{{.Server.Version}} {{.Server.Arch}}'
+      - run: scripts/verify.sh
