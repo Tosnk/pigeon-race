@@ -1,0 +1,42 @@
+[
+ {
+  "id": "review#0",
+  "text": "Focus: the grader posts its own scenario into the running stack while the simulator is also sending."
+ },
+ {
+  "id": "review#1",
+  "text": "Focus: clock correction in app/core.py."
+ },
+ {
+  "id": "review#2",
+  "text": "Focus: timer to loft inference when timer ids differ from loft ids."
+ },
+ {
+  "id": "review#3",
+  "text": "Focus: ring replacement matching."
+ },
+ {
+  "id": "review#4",
+  "text": "Focus: POST /events validation: valid events wrongly rejected, inputs causing HTTP 500."
+ },
+ {
+  "id": "review#5",
+  "text": "Focus: database layer: concurrency, retries, duplicates and conflicts."
+ },
+ {
+  "id": "review#6",
+  "text": "Focus: arrival selection, rounding and sorting."
+ },
+ {
+  "id": "review#7",
+  "text": "Focus: docker compose start, restart, down/up and re-sending."
+ },
+ {
+  "id": "review#8",
+  "text": "Focus: the clock audit: wrong or misleading flags."
+ },
+ {
+  "id": "review#9",
+  "text": "Focus: whether simulator truth and check.py could hide a real bug."
+ }
+]

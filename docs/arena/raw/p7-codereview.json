@@ -1,0 +1,180 @@
+{
+  "batch": "cdc3ecd241-p7-codereview",
+  "label": "p7-codereview",
+  "model": "deepseek-v4.1-flash",
+  "parallelism": 10,
+  "max_usd": 0.4,
+  "wall_seconds": 108.4,
+  "tokens": {
+    "input": 150733,
+    "output": 163840,
+    "cache_read": 20154
+  },
+  "spawn_reply": {
+    "batch": "cdc3ecd241-p7-codereview"
+  },
+  "answered": 0,
+  "total": 10,
+  "rows": [
+    {
+      "batch": "cdc3ecd241-p7-codereview",
+      "index": 0,
+      "status": "no_answer",
+      "answer": null,
+      "error": null,
+      "seconds": 83,
+      "tokens": {
+        "input": 17094,
+        "output": 16384,
+        "cache_read": 0
+      },
+      "tool_calls": 0,
+      "usd": 0.012394,
+      "task_id": "review#0"
+    },
+    {
+      "batch": "cdc3ecd241-p7-codereview",
+      "index": 1,
+      "status": "no_answer",
+      "answer": null,
+      "error": null,
+      "seconds": 89,
+      "tokens": {
+        "input": 451,
+        "output": 16384,
+        "cache_read": 16634
+      },
+      "tool_calls": 0,
+      "usd": 0.009998,
+      "task_id": "review#1"
+    },
+    {
+      "batch": "cdc3ecd241-p7-codereview",
+      "index": 2,
+      "status": "no_answer",
+      "answer": null,
+      "error": null,
+      "seconds": 78,
+      "tokens": {
+        "input": 17089,
+        "output": 16384,
+        "cache_read": 0
+      },
+      "tool_calls": 0,
+      "usd": 0.012394,
+      "task_id": "review#2"
+    },
+    {
+      "batch": "cdc3ecd241-p7-codereview",
+      "index": 3,
+      "status": "no_answer",
+      "answer": null,
+      "error": null,
+      "seconds": 85,
+      "tokens": {
+        "input": 17082,
+        "output": 16384,
+        "cache_read": 0
+      },
+      "tool_calls": 0,
+      "usd": 0.012393,
+      "task_id": "review#3"
+    },
+    {
+      "batch": "cdc3ecd241-p7-codereview",
+      "index": 4,
+      "status": "no_answer",
+      "answer": null,
+      "error": null,
+      "seconds": 81,
+      "tokens": {
+        "input": 17094,
+        "output": 16384,
+        "cache_read": 0
+      },
+      "tool_calls": 0,
+      "usd": 0.012394,
+      "task_id": "review#4"
+    },
+    {
+      "batch": "cdc3ecd241-p7-codereview",
+      "index": 5,
+      "status": "no_answer",
+      "answer": null,
+      "error": null,
+      "seconds": 82,
+      "tokens": {
+        "input": 16211,
+        "output": 16384,
+        "cache_read": 880
+      },
+      "tool_calls": 0,
+      "usd": 0.012267,
+      "task_id": "review#5"
+    },
+    {
+      "batch": "cdc3ecd241-p7-codereview",
+      "index": 6,
+      "status": "no_answer",
+      "answer": null,
+      "error": null,
+      "seconds": 81,
+      "tokens": {
+        "input": 16205,
+        "output": 16384,
+        "cache_read": 880
+      },
+      "tool_calls": 0,
+      "usd": 0.012266,
+      "task_id": "review#6"
+    },
+    {
+      "batch": "cdc3ecd241-p7-codereview",
+      "index": 7,
+      "status": "no_answer",
+      "answer": null,
+      "error": null,
+      "seconds": 89,
+      "tokens": {
+        "input": 16211,
+        "output": 16384,
+        "cache_read": 880
+      },
+      "tool_calls": 0,
+      "usd": 0.012267,
+      "task_id": "review#7"
+    },
+    {
+      "batch": "cdc3ecd241-p7-codereview",
+      "index": 8,
+      "status": "no_answer",
+      "answer": null,
+      "error": null,
+      "seconds": 82,
+      "tokens": {
+        "input": 16207,
+        "output": 16384,
+        "cache_read": 880
+      },
+      "tool_calls": 0,
+      "usd": 0.012267,
+      "task_id": "review#8"
+    },
+    {
+      "batch": "cdc3ecd241-p7-codereview",
+      "index": 9,
+      "status": "no_answer",
+      "answer": null,
+      "error": null,
+      "seconds": 85,
+      "tokens": {
+        "input": 17089,
+        "output": 16384,
+        "cache_read": 0
+      },
+      "tool_calls": 0,
+      "usd": 0.012394,
+      "task_id": "review#9"
+    }
+  ]
+}
