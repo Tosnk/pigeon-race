@@ -18,6 +18,7 @@ wait_app() {
   echo "app did not become healthy"; exit 1
 }
 before=$(mktemp); after=$(mktemp)
+docker compose stop simulator   # so the snapshot never catches a half-sent race
 snap > "$before"
 docker compose down
 docker compose up -d db app

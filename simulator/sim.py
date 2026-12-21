@@ -8,6 +8,7 @@ entered which loft. It only marks birds whose time it deliberately made unknowab
 clock segment, a ring replacement that is never sent). scripts/check.py compares the app with the
 oracle and with this truth.
 """
+import itertools
 import json
 import os
 import pathlib
@@ -206,11 +207,21 @@ def generate_season(seed=2026, timer_mode="loft"):
                                           "races": truth_races, "expected_flags": flags}}
 
 
+def live_race_id(index):
+    return f"SIM-2026-L{index + 1:03d}"
+
+
+def first_live_index(race_ids):
+    """Where to continue after a restart: the last live race the app has. It may be half-sent, so send it again."""
+    known = [int(r.rsplit("L", 1)[1]) for r in race_ids if r.startswith("SIM-2026-L")]
+    return max(known) - 1 if known else 0
+
+
 def generate_live_race(seed=2026, index=0, timer_mode="loft"):
     """One more race after the season. Each race day starts with a reset and a judge's check."""
     rng = random.Random(f"{seed}-live-{index}")
     release = datetime(2026, 5, 23, 7, tzinfo=timezone.utc) + timedelta(days=7 * index)
-    race_id = f"SIM-2026-L{index + 1:03d}"
+    race_id = live_race_id(index)
     current = {b: b for b in BIRDS}
     current.update({"SIM-26-0005": "SIM-26-0205", "SIM-26-0009": "SIM-26-0309"})
     tl = Timeline()
@@ -265,7 +276,6 @@ def main():
     mode = os.environ.get("TIMER_MODE", "loft")
     delay = float(os.environ.get("SEND_DELAY", "0.02"))
     interval = float(os.environ.get("LIVE_INTERVAL", "60"))
-    live_max = int(os.environ.get("LIVE_RACES", "1000"))
     shared = pathlib.Path(os.environ.get("SHARED_DIR", "/shared"))
     shared.mkdir(parents=True, exist_ok=True)
 
@@ -283,12 +293,18 @@ def main():
     write_json(shared / "truth.json", truth)
     print("season sent; live races every", interval, "s", flush=True)
 
-    for i in range(live_max):
-        time.sleep(interval)
+    with urllib.request.urlopen(url + "/races", timeout=30) as r:
+        resume = first_live_index([x["race_id"] for x in json.loads(r.read())])
+    for i in itertools.count():
         lr = generate_live_race(seed, i, mode)
+        sent += lr["events"]
+        if i < resume:  # already in the app from an earlier run
+            truth["races"][lr["race_id"]] = {"true_speeds": lr["true_speeds"], "unknowable": lr["unknowable"]}
+            truth["complete_races"].append(lr["race_id"])
+            continue
+        time.sleep(interval)
         for ev in lr["events"]:
             post(url, ev)
-            sent.append(ev)
             time.sleep(delay)
         write_json(shared / "sent.json", sent)
         truth["races"][lr["race_id"]] = {"true_speeds": lr["true_speeds"], "unknowable": lr["unknowable"]}

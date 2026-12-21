@@ -46,6 +46,7 @@ services:
       app:
         condition: service_healthy
     restart: on-failure
+    init: true   # so that "stop" is immediate
 
 volumes:
   pgdata:
