@@ -1,4 +1,5 @@
 """Simulator: determinism, injected faults, and the truth property (no HTTP needed)."""
+import json
 import pathlib
 import sys
 from decimal import Decimal
@@ -55,3 +56,30 @@ def test_sim4_live_races_are_deterministic_and_new():
     assert a["race_id"] != b["race_id"]
     got = core.results_json(a["events"], a["race_id"])
     assert {r["ring"] for r in got} <= set(a["true_speeds"])
+
+
+@pytest.mark.parametrize("mode", ["loft", "prefixed"])
+def test_sim5_simulator_data_never_changes_a_foreign_scenario(mode):
+    """A reviewer posts their own scenario while the simulator runs: same results as in an empty DB."""
+    noise = list(sim.generate_season(2026, mode)["send_order"])
+    for i in range(3):
+        noise += sim.generate_live_race(2026, i, mode)["events"]
+    fixtures = sorted((ROOT / "docs" / "arena" / "scenarios").glob("*.json"))
+    assert fixtures
+    changed = []
+    for f in fixtures:
+        sc = json.loads(f.read_text())
+        if core.results_json(noise + sc["events"], sc["race_id"]) != core.results_json(sc["events"], sc["race_id"]):
+            changed.append(f.stem)
+    assert not changed, f"{len(changed)} of {len(fixtures)} scenarios changed by simulator data"
+
+
+@pytest.mark.parametrize("mode", ["loft", "prefixed"])
+def test_sim5_every_simulator_id_is_namespaced(mode):
+    ids = set()
+    for e in sim.generate_season(2026, mode)["send_order"] + sim.generate_live_race(2026, 0, mode)["events"]:
+        ids |= {e[k] for k in ("race_id", "timer_id", "ring", "old_ring", "new_ring") if k in e}
+        ids |= set(e.get("distances_m", {}))
+        for en in e.get("entries", []):
+            ids |= {en["ring"], en["loft_id"]}
+    assert ids and all(i.startswith("SIM-") for i in ids)

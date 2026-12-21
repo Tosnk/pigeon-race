@@ -133,3 +133,14 @@ def test_clk3_late_check_changes_later_read(client):
     assert client.get("/races/R1/results").json() == []
     post(client, chk("L1", 3, c("01:00"), t("07:50")))
     assert client.get("/races/R1/results").json() == [{"ring": "A", "speed_m_per_min": 1000.0}]
+
+
+def test_ing7_unstorable_text_is_422_not_500(client):
+    bad = ['{"type":"ring_replaced","old_ring":"a\\u0000","new_ring":"b"}',
+           '{"type":"ring_replaced","old_ring":"\\ud800","new_ring":"b"}',
+           "[" * 200_000]
+    for body in bad:
+        r = client.post("/events", content=body, headers={"content-type": "application/json"})
+        assert r.status_code == 422, body[:60]
+    ok = '{"type":"ring_replaced","old_ring":"\\ud83d\\udd4a","new_ring":"b"}'  # a valid pair (dove) is fine
+    assert client.post("/events", content=ok, headers={"content-type": "application/json"}).status_code == 200

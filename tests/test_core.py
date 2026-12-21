@@ -191,7 +191,7 @@ def test_arr3_unknown_race_is_none():
 
 
 def test_arr4_half_up_rounding_and_exact_division():
-    # 1 m in 8 s... use 10001 m in 7 min = 1428.7142857 -> 1428.71; 2000.005 needs exact half
+    # 2000.005 m in 1 min is an exact half; 10001 m in 7 min = 1428.7142857...
     ev = [race(entries=[{"ring": "A", "loft_id": "L1"}], distances={"L1": Decimal("2000.005")}), arr("L1", 1, "A", t("07:01"))]
     assert res(ev) == [("A", "2000.01")]  # banker's rounding would give 2000.00
     ev = [race(entries=[{"ring": "A", "loft_id": "L1"}], distances={"L1": 10001}), arr("L1", 1, "A", t("07:07"))]
