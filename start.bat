@@ -9,6 +9,7 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
+if "%APP_PORT%"=="" if exist .env for /f "tokens=2 delims==" %%p in ('findstr /b "APP_PORT=" .env') do set APP_PORT=%%p
 if "%APP_PORT%"=="" set APP_PORT=8000
 echo Starting on port %APP_PORT%. The first start can take a few minutes...
 docker compose up -d --build
@@ -22,6 +23,8 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
+rem Remember the port for later "docker compose" commands.
+> .env echo APP_PORT=%APP_PORT%
 echo Ready: http://localhost:%APP_PORT%
 start "" http://localhost:%APP_PORT%
 pause

@@ -4,7 +4,8 @@ cd "$(dirname "$0")" || exit 1
 fail() { echo; echo "$1"; exit 1; }
 command -v docker >/dev/null 2>&1 || fail "Docker не знайдено. Встановіть Docker Desktop: https://www.docker.com/products/docker-desktop/"
 docker info >/dev/null 2>&1 || fail "Docker встановлено, але він не запущений. Відкрийте Docker Desktop, дочекайтеся запуску і спробуйте ще раз."
-ports=${APP_PORT:-"8000 8001 8002 8003 8010 18000"}
+saved=$(sed -n "s/^APP_PORT=//p" .env 2>/dev/null)   # the port that worked last time
+ports=${APP_PORT:-"$saved 8000 8001 8002 8003 8010 18000"}
 ok=""
 for p in $ports; do
   echo "Запускаю на порту $p (перший раз це може тривати кілька хвилин)..."
@@ -15,6 +16,8 @@ for p in $ports; do
   esac
 done
 [ -n "$ok" ] || fail "Усі порти зайняті. Вкажіть вільний: APP_PORT=9123 ./start.sh"
+# Remember the port: a later plain "docker compose ..." must not go back to a busy one.
+{ grep -v "^APP_PORT=" .env 2>/dev/null; echo "APP_PORT=$ok"; } > .env.new && mv .env.new .env
 url="http://localhost:$ok"
 echo
 echo "Готово: $url"

@@ -50,6 +50,13 @@ def test_ops5_start_files_for_every_desktop():
     assert "docker info" in (ROOT / "start.sh").read_text() and "docker info" in (ROOT / "start.bat").read_text()
 
 
+def test_ops5_chosen_port_is_remembered():
+    # otherwise a later plain `docker compose up` goes back to a busy 8000 and breaks the running app
+    for name in ("start.sh", "start.bat"):
+        assert "APP_PORT=" in (ROOT / name).read_text() and ".env" in (ROOT / name).read_text(), name
+    assert ".env" in (ROOT / ".gitignore").read_text().split()
+
+
 def test_ops6_verify_is_isolated_and_complete():
     sh = (ROOT / "scripts" / "verify.sh").read_text()
     assert "COMPOSE_PROJECT_NAME" in sh and "APP_PORT=0" in sh
