@@ -2,10 +2,22 @@
 
 These rules were used while building the app with Claude Code. They hold for any agent (Claude Code, Codex, OpenCode).
 
+## Run it (only Docker is needed)
+| Goal | Command | Success looks like |
+|---|---|---|
+| Start and get the URL | `NO_BROWSER=1 ./start.sh` | prints `http://localhost:PORT` (picks a free port) |
+| Prove everything works | `scripts/verify.sh` | last line `VERIFY OK`, exit code 0, about 1–3 minutes |
+| Stop, keep data | `docker compose down` | |
+| Stop, **delete all season data** | `docker compose down -v` | ask the user first |
+
+`verify.sh` uses its own compose project and a random port, so it never touches a running season. If it fails, read the first failing step: steps are numbered 1/5 to 5/5.
+Explain results to a non-technical user in their language and in plain words: say what was checked and what was not.
+
 ## Source of truth, in this order
+0. `docs/constitution.md`: nine rules that no change may break.
 1. `docs/spec.md`: requirements with IDs. Change behaviour only by changing the spec first.
 2. `docs/arena/oracle.py`: the reference implementation of the rules. It is small and slow on purpose.
-3. `docs/arena/scenarios/*.json`: 46 fixtures with expected results. **Never edit an `expected` value to make a test pass.** If a fixture is wrong, say so, explain why in `review_note`, and recompute it with the oracle.
+3. `docs/arena/scenarios/*.json`: 47 fixtures with expected results. **Never edit an `expected` value to make a test pass.** If a fixture is wrong, say so, explain why in `review_note`, and recompute it with the oracle.
 4. `docs/architecture.md`: why each rule exists (decision records D1–D6).
 
 ## Code layout
@@ -21,14 +33,14 @@ These rules were used while building the app with Claude Code. They hold for any
 
 ## Checks
 ```bash
-docker compose run --rm app pytest -q
+scripts/verify.sh
 ```
+Fast loop while editing (stack running):
 ```bash
-docker compose up -d --build && scripts/check.sh
+docker compose run --rm -v "$PWD:/srv" app pytest -q
 ```
-```bash
-scripts/persistence.sh
-```
+CI (`.github/workflows/verify.yml`) runs `verify.sh` on amd64 and arm64.
+
 `python3 scripts/trace.py` prints the requirement → test table.
 
 ## Hard rules
@@ -36,5 +48,6 @@ scripts/persistence.sh
 - `POST /events` answers 2xx for every valid event, including duplicates and conflicts. It answers 422 only for invalid input.
 - `GET /races/{id}/results` returns a bare array, and speeds are written with exactly two decimals. Do not add fields.
 - Never guess: unknown clock time, an unknown ring or a tied timer mapping means no result for that bird.
+- Every simulator id starts with `SIM-`. Never use ids a real club or a reviewer might use.
 - No secrets in git. The database password in `compose.yaml` is a local-only default.
 - Docs are in Ukrainian; code, identifiers and commit messages are in English.
