@@ -31,7 +31,7 @@ def create_app(database_url: str | None = None) -> FastAPI:
             ev = parse_event(raw)
         except ValidationError as e:
             return JSONResponse({"detail": json.loads(e.json(include_url=False))}, status_code=422)
-        except (ValueError, TypeError) as e:
+        except (ValueError, TypeError, RecursionError) as e:
             return JSONResponse({"detail": str(e)}, status_code=422)
         return {"status": db.insert_event(request.app.state.pool, ev)}
 

@@ -19,8 +19,9 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from decimal import ROUND_HALF_UP, Decimal
 
-LOFTS = ["L1", "L2", "L3", "L4"]
-BIRDS = {f"UA-26-{i:04d}": LOFTS[(i - 1) // 3] for i in range(1, 13)}  # 3 birds per loft
+# Every id starts with "SIM-", so a scenario posted by someone else never shares a key with ours (SIM-5).
+LOFTS = ["SIM-L1", "SIM-L2", "SIM-L3", "SIM-L4"]
+BIRDS = {f"SIM-26-{i:04d}": LOFTS[(i - 1) // 3] for i in range(1, 13)}  # 3 birds per loft
 EPOCH_2000 = datetime(2000, 1, 1, tzinfo=timezone.utc)
 SEASON_DAYS = [datetime(2026, 5, 2, 7, tzinfo=timezone.utc), datetime(2026, 5, 9, 7, tzinfo=timezone.utc),
                datetime(2026, 5, 16, 7, tzinfo=timezone.utc)]
@@ -31,7 +32,7 @@ def iso(dt):
 
 
 def tid(loft, mode):
-    return loft if mode == "loft" else "T-" + loft[1:]
+    return loft if mode == "loft" else loft.replace("SIM-L", "SIM-T")
 
 
 def speed_str(distance, flight_seconds):
@@ -84,25 +85,25 @@ def generate_season(seed=2026, timer_mode="loft"):
     worn = {r: r for r in BIRDS}  # physical ring each bird wears now
 
     for ri, release in enumerate(SEASON_DAYS):
-        race_id = f"2026-R{ri + 1:02d}"
+        race_id = f"SIM-2026-R{ri + 1:02d}"
         distances = {lo: rng.randint(40_000, 120_000) for lo in LOFTS}
         if ri == 1:
-            distances["L3"] = rng.randint(40_000, 120_000) + 0.5  # non-integer distance (exact in binary)
-        omitted = {0: "UA-26-0012", 1: "UA-26-0006", 2: "UA-26-0003"}[ri]
+            distances["SIM-L3"] = rng.randint(40_000, 120_000) + 0.5  # non-integer distance (exact in binary)
+        omitted = {0: "SIM-26-0012", 1: "SIM-26-0006", 2: "SIM-26-0003"}[ri]
         # ring changes happen between races: entries use the ring at entry time
         if ri == 1:
-            worn["UA-26-0005"] = "UA-26-0105"  # replaced after entry, notice sent late
-        entry_ring = {b: (b if ri < 2 else {"UA-26-0005": "UA-26-0105"}.get(b, b)) for b in BIRDS}
+            worn["SIM-26-0005"] = "SIM-26-0105"  # replaced after entry, notice sent late
+        entry_ring = {b: (b if ri < 2 else {"SIM-26-0005": "SIM-26-0105"}.get(b, b)) for b in BIRDS}
         if ri == 2:
-            worn["UA-26-0005"] = "UA-26-0205"  # chain 0005 -> 0105 -> 0205
-            worn["UA-26-0009"] = "UA-26-0309"  # notice never sent
+            worn["SIM-26-0005"] = "SIM-26-0205"  # chain 0005 -> 0105 -> 0205
+            worn["SIM-26-0009"] = "SIM-26-0309"  # notice never sent
         entries = [{"ring": entry_ring[b], "loft_id": lo} for b, lo in BIRDS.items() if b != omitted]
         races.append({"type": "race", "race_id": race_id, "release_at": iso(release),
                       "entries": entries, "distances_m": dict(distances)})
         tr = {"true_speeds": {}, "unknowable": []}
         truth_races[race_id] = tr
 
-        lost = "UA-26-0001" if ri == 1 else None
+        lost = "SIM-26-0001" if ri == 1 else None
         neighbour_bird = rng.choice([b for b in BIRDS if b not in (lost, omitted)])
         for b, home in BIRDS.items():
             ring = worn[b]
@@ -120,10 +121,10 @@ def generate_season(seed=2026, timer_mode="loft"):
                 nb = LOFTS[(LOFTS.index(home) + 1) % 4]
                 tl.add(home_at - timedelta(minutes=rng.randint(3, 9)), nb, "arrival", race_id=race_id, ring=ring)
                 faults.add("neighbour_visits")
-            if ri == 0 and b == "UA-26-0004":
+            if ri == 0 and b == "SIM-26-0004":
                 tl.add(release, home, "arrival", race_id=race_id, ring=ring)
                 faults.add("entry_exactly_at_release")
-            if ri == 1 and b == "UA-26-0010":
+            if ri == 1 and b == "SIM-26-0010":
                 tl.add(release - timedelta(minutes=40), home, "arrival", race_id=race_id, ring=ring)
                 faults.add("pre_release_entries")
             tl.add(home_at, home, "arrival", race_id=race_id, ring=ring)
@@ -133,33 +134,33 @@ def generate_season(seed=2026, timer_mode="loft"):
             tr["true_speeds"][entry_ring[b]] = speed_str(distances[home], flight)
 
         if ri == 0:  # L2 loses power mid-race; the judge's check is delivered last
-            tl.add(release + timedelta(minutes=50), "L2", "power_on")
-            tl.add(release + timedelta(hours=3), "L2", "clock_check", tag="late_check")
+            tl.add(release + timedelta(minutes=50), "SIM-L2", "power_on")
+            tl.add(release + timedelta(hours=3), "SIM-L2", "clock_check", tag="late_check")
             faults.add("late_clock_check")
         if ri == 1:  # L3 resets its clock 10 minutes before release: the audit must flag it
-            tl.add(release - timedelta(minutes=10), "L3", "power_on")
-            tl.add(release + timedelta(hours=4), "L3", "clock_check")
+            tl.add(release - timedelta(minutes=10), "SIM-L3", "power_on")
+            tl.add(release + timedelta(hours=4), "SIM-L3", "clock_check")
             faults.add("tampered_power_on_near_release")
         if ri == 2:  # L4 loses power after release and is never checked
-            tl.add(release + timedelta(minutes=5), "L4", "power_on")
+            tl.add(release + timedelta(minutes=5), "SIM-L4", "power_on")
             faults.add("never_checked_power_on")
-            tr["unknowable"] += [entry_ring[b] for b, lo in BIRDS.items() if lo == "L4" and b != omitted]
-            tr["unknowable"].append(entry_ring["UA-26-0009"])
+            tr["unknowable"] += [entry_ring[b] for b, lo in BIRDS.items() if lo == "SIM-L4" and b != omitted]
+            tr["unknowable"].append(entry_ring["SIM-26-0009"])
             faults.update({"ring_chain", "unsent_ring_replaced"})
 
     timer = tl.timer_events(timer_mode)
     # ---- delivery: base order by true time (race events 2 h before release), then faults
-    rings = [(SEASON_DAYS[1] - timedelta(hours=1), {"type": "ring_replaced", "old_ring": "UA-26-0005",
-                                                     "new_ring": "UA-26-0105"}, "late_ring"),
-             (SEASON_DAYS[2] - timedelta(hours=3), {"type": "ring_replaced", "old_ring": "UA-26-0105",
-                                                     "new_ring": "UA-26-0205"}, None)]
+    rings = [(SEASON_DAYS[1] - timedelta(hours=1), {"type": "ring_replaced", "old_ring": "SIM-26-0005",
+                                                     "new_ring": "SIM-26-0105"}, "late_ring"),
+             (SEASON_DAYS[2] - timedelta(hours=3), {"type": "ring_replaced", "old_ring": "SIM-26-0105",
+                                                     "new_ring": "SIM-26-0205"}, None)]
     base = [(SEASON_DAYS[i] - timedelta(hours=2), r, "race3" if i == 2 else None) for i, r in enumerate(races)]
     base += [(when, ev, data.get("tag")) for when, ev, data in timer.values()]
     base += rings
     base.sort(key=lambda x: x[0])
 
     late, silent, normal = [], [], []
-    burst_timer = tid("L1", timer_mode)
+    burst_timer = tid("SIM-L1", timer_mode)
     r1_end = SEASON_DAYS[0] + timedelta(hours=12)
     for when, ev, tag in base:
         if tag in ("late_check", "late_ring"):
@@ -171,9 +172,9 @@ def generate_season(seed=2026, timer_mode="loft"):
     faults.update({"silent_timer_burst", "late_ring_replaced"})
 
     # race 3 announced after some of its arrivals
-    r3 = next(e for e in normal if e.get("type") == "race" and e["race_id"] == "2026-R03")
+    r3 = next(e for e in normal if e.get("type") == "race" and e["race_id"] == "SIM-2026-R03")
     normal.remove(r3)
-    first_r3 = next(i for i, e in enumerate(normal) if e.get("race_id") == "2026-R03" and e["type"] == "arrival")
+    first_r3 = next(i for i, e in enumerate(normal) if e.get("race_id") == "SIM-2026-R03" and e["type"] == "arrival")
     normal.insert(first_r3 + 3, r3)
     faults.add("race_after_arrivals")
 
@@ -193,14 +194,14 @@ def generate_season(seed=2026, timer_mode="loft"):
     faults.add("duplicates")
 
     # one conflicting re-send of an irrelevant repeat entry on L2, appended last
-    l2 = [e for e in send if e.get("timer_id") == tid("L2", timer_mode) and e["type"] == "arrival"]
+    l2 = [e for e in send if e.get("timer_id") == tid("SIM-L2", timer_mode) and e["type"] == "arrival"]
     victim = l2[-1]
-    send.append(dict(victim, ring="UA-26-9999"))
+    send.append(dict(victim, ring="SIM-26-9999"))
     faults.add("conflicting_duplicate")
 
-    flags = {tid("L2", timer_mode): ["conflicting_duplicate"],
-             tid("L3", timer_mode): ["power_on_near_release"],
-             tid("L4", timer_mode): ["unchecked_segment_with_arrivals"]}
+    flags = {tid("SIM-L2", timer_mode): ["conflicting_duplicate"],
+             tid("SIM-L3", timer_mode): ["power_on_near_release"],
+             tid("SIM-L4", timer_mode): ["unchecked_segment_with_arrivals"]}
     return {"send_order": send, "truth": {"seed": seed, "timer_mode": timer_mode, "faults": sorted(faults),
                                           "races": truth_races, "expected_flags": flags}}
 
@@ -209,9 +210,9 @@ def generate_live_race(seed=2026, index=0, timer_mode="loft"):
     """One more race after the season. Each race day starts with a reset and a judge's check."""
     rng = random.Random(f"{seed}-live-{index}")
     release = datetime(2026, 5, 23, 7, tzinfo=timezone.utc) + timedelta(days=7 * index)
-    race_id = f"2026-L{index + 1:03d}"
+    race_id = f"SIM-2026-L{index + 1:03d}"
     current = {b: b for b in BIRDS}
-    current.update({"UA-26-0005": "UA-26-0205", "UA-26-0009": "UA-26-0309"})
+    current.update({"SIM-26-0005": "SIM-26-0205", "SIM-26-0009": "SIM-26-0309"})
     tl = Timeline()
     distances = {lo: rng.randint(40_000, 120_000) for lo in LOFTS}
     entered = [b for b in BIRDS if int(b[-2:]) % 3 != 0]  # 2 birds per loft

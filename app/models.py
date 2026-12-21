@@ -1,4 +1,5 @@
 """Event validation (spec API-2, ING-5). Output is the normalized payload stored in the DB."""
+import json
 from decimal import Decimal
 from typing import Annotated, List, Literal, Union
 
@@ -71,8 +72,20 @@ Event = Annotated[Union[Race, Arrival, PowerOn, ClockCheck, RingReplaced], Field
 _adapter = TypeAdapter(Event)
 
 
+def _has_nul(v) -> bool:
+    if isinstance(v, dict):
+        return any(_has_nul(k) or _has_nul(x) for k, x in v.items())
+    if isinstance(v, list):
+        return any(_has_nul(x) for x in v)
+    return isinstance(v, str) and "\x00" in v
+
+
 def parse_event(raw) -> dict:
     """Validate one event; return the normalized dict (Decimals become strings). Raises ValueError."""
     if not isinstance(raw, dict):
         raise ValueError("event must be a JSON object")
-    return _adapter.validate_python(raw).model_dump(mode="json")
+    ev = _adapter.validate_python(raw).model_dump(mode="json")
+    if _has_nul(ev):  # PostgreSQL text and jsonb cannot hold it (ING-7)
+        raise ValueError("text must not contain U+0000")
+    json.dumps(ev, ensure_ascii=False).encode("utf-8")  # a lone surrogate raises UnicodeEncodeError (a ValueError) -> 422
+    return ev
