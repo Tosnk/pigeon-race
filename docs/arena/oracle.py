@@ -111,9 +111,6 @@ def results(events, race_id):
         entries.setdefault(en["ring"], en["loft_id"])
     lofts = set(race["distances_m"])
     find = ring_components(events)
-    comp_entries = {}
-    for ring in entries:
-        comp_entries.setdefault(find(ring), []).append(ring)
 
     timers = {}
     for e in events:
@@ -121,28 +118,37 @@ def results(events, race_id):
             timers.setdefault(e["timer_id"], []).append(e)
     tt = {tid: true_times(evs) for tid, evs in timers.items()}
 
-    def owner(e):
-        """Entered ring this arrival belongs to, or None."""
-        if e.get("race_id") != race_id:
+    def owner(e, race=race):
+        """Entered ring this arrival belongs to in `race`, or None. A literal match wins (R5)."""
+        if e.get("race_id") != race["race_id"]:
             return None
-        rings = comp_entries.get(find(e["ring"]), [])
-        return rings[0] if len(rings) == 1 else None
+        entered = {en["ring"] for en in race["entries"]}
+        if e["ring"] in entered:
+            return e["ring"]
+        same_bird = [r for r in entered if find(r) == find(e["ring"])]
+        return same_bird[0] if len(same_bird) == 1 else None
 
-    # R3: timer -> loft. Identity first; then, per race, the timers that recorded arrivals of
-    # this race are matched one-to-one to the remaining lofts so that the number of distinct
-    # entered birds seen after release at their own loft is maximal. A timer is mapped only
+    # R3: timer -> loft. Identity first. Only if no timer id is a loft id, the timers that recorded
+    # arrivals of this race are matched one-to-one to its lofts so that the number of distinct
+    # (race, bird) pairs seen after release at their own loft, over all races, is maximal. A timer is mapped only
     # if it gets the same loft in EVERY optimal assignment (no guessing on ties).
     loft_of = {tid: tid for tid in timers if tid in lofts}
     free_timers = sorted(t for t, evs in timers.items() if t not in loft_of
                          and any(e["type"] == "arrival" and e.get("race_id") == race_id for e in evs))
     free_lofts = sorted(lofts - set(loft_of.values()))
-    if free_timers and free_lofts:
+    all_races = [e for e in events if e["type"] == "race"]
+    if free_timers and not loft_of:
         def score(t, loft):
             if loft is None:
                 return 0
-            birds = {owner(e) for e in timers[t] if e["type"] == "arrival"
-                     and tt[t][e["seq"]] is not None and tt[t][e["seq"]] > release}
-            return sum(1 for b in birds if b and entries[b] == loft)
+            pairs = set()
+            for r in all_races:
+                home = {en["ring"]: en["loft_id"] for en in reversed(r["entries"])}  # first entry wins
+                for e in timers[t]:
+                    if e["type"] == "arrival" and owner(e, r) and home[owner(e, r)] == loft:
+                        if tt[t][e["seq"]] is not None and tt[t][e["seq"]] > ts(r["release_at"]):
+                            pairs.add((r["race_id"], owner(e, r)))
+            return len(pairs)
         optima, best_s = [], 0
         for choice in itertools.product(free_lofts + [None], repeat=len(free_timers)):
             used = [c for c in choice if c is not None]

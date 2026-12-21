@@ -55,7 +55,7 @@ def create_app(database_url: str | None = None) -> FastAPI:
             return JSONResponse({"detail": str(e)}, status_code=422)
         return {"status": db.insert_event(request.app.state.pool, ev)}
 
-    @app.get("/races/{race_id}/results")
+    @app.get("/races/{race_id:path}/results")
     def results(race_id: str, request: Request):
         res = core.compute_results(db.load_events(request.app.state.pool), race_id)
         if res is None:
@@ -71,7 +71,7 @@ def create_app(database_url: str | None = None) -> FastAPI:
         return [{"race_id": e["race_id"], "release_at": e["release_at"], "entries": len(e["entries"])}
                 for e in evs if e["type"] == "race"]
 
-    @app.get("/timers/{timer_id}/clock-audit")
+    @app.get("/timers/{timer_id:path}/clock-audit")
     def timer_audit(timer_id: str, request: Request):
         pool = request.app.state.pool
         a = core.clock_audit(db.load_events(pool), timer_id, db.load_conflicts(pool))

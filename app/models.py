@@ -3,9 +3,18 @@ import json
 from decimal import Decimal
 from typing import Annotated, List, Literal, Union
 
-from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, field_validator
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, TypeAdapter, field_validator
 
 from app.timeparse import parse_ts
+
+MAX_ID = 500  # characters; a longer key would not fit a PostgreSQL index
+MAX_METERS = 10 ** 9
+
+
+def _distance(v: Decimal) -> Decimal:
+    if not 0 <= v <= MAX_METERS or v.as_tuple().exponent < -30:
+        raise ValueError("distance must be between 0 and 10^9 m")
+    return v
 
 
 class _Base(BaseModel):
@@ -31,7 +40,7 @@ class Race(_Base):
     race_id: str
     release_at: str
     entries: List[Entry]
-    distances_m: dict[str, Decimal]
+    distances_m: dict[str, Annotated[Decimal, AfterValidator(_distance)]]
     check_times = _times("release_at")
 
 
@@ -72,6 +81,12 @@ Event = Annotated[Union[Race, Arrival, PowerOn, ClockCheck, RingReplaced], Field
 _adapter = TypeAdapter(Event)
 
 
+def _too_long(ev) -> bool:
+    ids = [ev.get(k) or "" for k in ("race_id", "timer_id", "ring", "old_ring", "new_ring")]
+    ids += [x for en in ev.get("entries", []) for x in en.values()] + list(ev.get("distances_m", {}))
+    return any(len(x) > MAX_ID for x in ids)
+
+
 def _has_nul(v) -> bool:
     if isinstance(v, dict):
         return any(_has_nul(k) or _has_nul(x) for k, x in v.items())
@@ -85,6 +100,8 @@ def parse_event(raw) -> dict:
     if not isinstance(raw, dict):
         raise ValueError("event must be a JSON object")
     ev = _adapter.validate_python(raw).model_dump(mode="json")
+    if _too_long(ev):
+        raise ValueError(f"an id is longer than {MAX_ID} characters")
     if _has_nul(ev):  # PostgreSQL text and jsonb cannot hold it (ING-7)
         raise ValueError("text must not contain U+0000")
     json.dumps(ev, ensure_ascii=False).encode("utf-8")  # a lone surrogate raises UnicodeEncodeError (a ValueError) -> 422

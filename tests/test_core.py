@@ -34,7 +34,7 @@ def test_arr7_fixture_matches_expected_and_oracle(path):
 
 
 def test_arr7_fixture_count():
-    assert len(FIXTURES) == 46
+    assert len(FIXTURES) == 47
 
 
 # ---- ING-5: exact time parsing ----
@@ -43,7 +43,7 @@ def test_ing5_parse_ts_exact_fraction_and_offsets():
     assert parse_ts("2026-06-01T07:00:00Z") == parse_ts("2026-06-01T09:00:00+02:00")
     assert parse_ts("2026-06-01T07:00:00.1234567Z") - parse_ts("2026-06-01T07:00:00Z") == Fraction(1234567, 10_000_000)
     with pytest.raises(ValueError):
-        parse_ts("2026-06-01 07:00")
+        parse_ts("01.06.2026 07:00")
     with pytest.raises(ValueError):
         parse_ts("2026-13-01T07:00:00Z")
 

@@ -3,7 +3,9 @@
 Events are plain dicts (the normalized payloads stored in the DB). Everything is recomputed
 from the full event list on every call, so arrival order and lateness do not matter.
 """
-from decimal import ROUND_HALF_UP, Decimal
+import bisect
+import itertools
+from decimal import Decimal
 from fractions import Fraction
 
 from app.timeparse import parse_ts
@@ -187,6 +189,42 @@ def infer_lofts(free_timers, free_lofts, weight):
 
 # ---------------------------------------------------------------- results (ARR-1..7)
 
+def _entry_owner(race, rings):
+    """({entered ring: loft}, function arrival -> entered ring or None) for one race (RNG-1..3, ARR-3)."""
+    entries, by_component = {}, {}
+    for en in race["entries"]:
+        entries.setdefault(str(en["ring"]), str(en["loft_id"]))
+    for ring in entries:
+        by_component.setdefault(rings.find(ring), []).append(ring)
+    race_id = str(race["race_id"])
+
+    def owner(e):
+        if str(e["race_id"]) != race_id:
+            return None
+        ring = str(e["ring"])
+        if ring in entries:
+            return ring
+        same_bird = by_component.get(rings.find(ring), [])
+        return same_bird[0] if len(same_bird) == 1 else None
+    return entries, owner
+
+
+def _homes_seen(events, rings, timers, tt):
+    """MAP-2 evidence: {(timer, loft): {(race, bird)}} for birds of that loft seen after release, all races."""
+    races = {str(r["race_id"]): (parse_ts(r["release_at"]), *_entry_owner(r, rings))
+             for r in events if r["type"] == "race"}
+    seen = {}
+    for t, evs in timers.items():
+        for e in evs:
+            if e["type"] != "arrival" or str(e["race_id"]) not in races:
+                continue
+            release, entries, owner = races[str(e["race_id"])]
+            when, bird = tt[t][int(e["seq"])], owner(e)
+            if bird and when is not None and when > release:
+                seen.setdefault((t, entries[bird]), set()).add((str(e["race_id"]), bird))
+    return seen
+
+
 def compute_results(events, race_id):
     """None for an unknown race; else [(entry_ring, Decimal speed)] sorted per ARR-5."""
     race_id = str(race_id)
@@ -196,13 +234,8 @@ def compute_results(events, race_id):
         return None
     release = parse_ts(race["release_at"])
     distances = {str(k): Fraction(str(v)) for k, v in race["distances_m"].items()}
-    entries = {}
-    for en in race["entries"]:
-        entries.setdefault(str(en["ring"]), str(en["loft_id"]))
     rings = _Rings(events)
-    comp_entries = {}
-    for ring in entries:
-        comp_entries.setdefault(rings.find(ring), []).append(ring)
+    entries, owner = _entry_owner(race, rings)
 
     timers = {}
     for e in events:
@@ -210,29 +243,12 @@ def compute_results(events, race_id):
             timers.setdefault(str(e["timer_id"]), []).append(e)
     tt = {tid: true_times(evs) for tid, evs in timers.items()}
 
-    def owner(e):
-        if str(e.get("race_id")) != race_id:
-            return None
-        rs = comp_entries.get(rings.find(str(e["ring"])), [])
-        return rs[0] if len(rs) == 1 else None
-
-    lofts = set(distances)
-    loft_of = {tid: tid for tid in timers if tid in lofts}
-    free_timers = sorted(t for t, evs in timers.items() if t not in loft_of and any(
-        e["type"] == "arrival" and str(e.get("race_id")) == race_id for e in evs))
-    free_lofts = sorted(lofts - set(loft_of.values()))
-    seen_home = {}
-    for t in free_timers:
-        birds = set()
-        for e in timers[t]:
-            if e["type"] == "arrival":
-                v = tt[t][int(e["seq"])]
-                b = owner(e) if v is not None and v > release else None
-                if b:
-                    birds.add(b)
-        seen_home[t] = birds
-    loft_of.update(infer_lofts(free_timers, free_lofts,
-                               lambda t, lo: sum(1 for b in seen_home[t] if entries[b] == lo)))
+    loft_of = {tid: tid for tid in timers if tid in distances}
+    if not loft_of:  # MAP-4: infer only when timer ids and loft ids are clearly different sets
+        free = sorted(t for t, evs in timers.items() if any(
+            e["type"] == "arrival" and str(e["race_id"]) == race_id for e in evs))
+        homes = _homes_seen(events, rings, {t: timers[t] for t in free}, tt)
+        loft_of = infer_lofts(free, sorted(distances), lambda t, lo: len(homes.get((t, lo), ())))
 
     by_loft = {}
     for tid, lo in loft_of.items():
@@ -270,7 +286,9 @@ def compute_results(events, race_id):
 
 
 def _round2(f: Fraction) -> Decimal:
-    return (Decimal(f.numerator) / Decimal(f.denominator)).quantize(Decimal("0.01"), ROUND_HALF_UP)
+    """Exact half-up to two decimals (speeds are never negative), with no precision limit."""
+    cents = (f * 200 + 1) // 2
+    return Decimal(f"{cents // 100}.{cents % 100:02d}")
 
 
 def results_json(events, race_id):
@@ -287,7 +305,7 @@ def clock_audit(events, timer_id, conflicts=()):
     mine = [e for e in events if e["type"] in TIMER_TYPES and str(e["timer_id"]) == timer_id]
     if not mine:
         return None
-    releases = [(str(e["race_id"]), parse_ts(e["release_at"])) for e in events if e["type"] == "race"]
+    releases = sorted((parse_ts(e["release_at"]), str(e["race_id"])) for e in events if e["type"] == "race")
     segs_out, flags = [], []
     for i, sg in enumerate(segments(mine)):
         cps = sg["checkpoints"]
@@ -324,8 +342,9 @@ def clock_audit(events, timer_id, conflicts=()):
                           "detail": f"segment {i}: checks give offsets " + ", ".join(f"{float(o):+.0f} s" for _, o in explicit)})
         if po is not None and explicit:
             pt = sg["times"][int(po["seq"])]
-            for rid, rel in releases:
-                if pt is not None and abs(pt - rel) < NEAR_RELEASE_SECONDS:
+            start = len(releases) if pt is None else bisect.bisect_left(releases, (pt - NEAR_RELEASE_SECONDS, ""))
+            for rel, rid in itertools.takewhile(lambda x: x[0] < pt + NEAR_RELEASE_SECONDS, itertools.islice(releases, start, None)):
+                if abs(pt - rel) < NEAR_RELEASE_SECONDS:
                     flags.append({"code": "power_on_near_release",
                                   "detail": f"power_on seq {po['seq']} is {float(pt - rel) / 60:+.1f} min from release of {rid}"})
     for cf in conflicts:

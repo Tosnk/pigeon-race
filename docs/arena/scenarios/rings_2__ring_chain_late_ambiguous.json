@@ -74,8 +74,13 @@
  ],
  "expected": [
   {
+   "ring": "Y",
+   "speed_m_per_min": 180.0
+  },
+  {
    "ring": "A",
    "speed_m_per_min": 128.57
   }
- ]
+ ],
+ "review_note": "2026-12-21: rule RNG-2 changed, expected recomputed with oracle.py. A ring literally listed in entries now wins; before, both entered rings of one component were dropped. Previous expected: [{\"ring\": \"A\", \"speed_m_per_min\": 128.57}]"
 }
