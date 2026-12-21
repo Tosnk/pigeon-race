@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Клуб поштових голубів</title>
+<style>
+:root { color-scheme: light dark; --line: #8885; --ok: #18794e; --warn: #b45309; }
+@media (prefers-color-scheme: dark) { :root { --ok: #4cc38a; --warn: #f5a524; } }
+body { font: 17px/1.5 system-ui, sans-serif; max-width: 860px; margin: 0 auto; padding: 24px 16px 60px; }
+h1 { font-size: 1.7rem; margin: 0 0 4px; } h2 { font-size: 1.25rem; margin: 36px 0 8px; }
+.wrap { overflow-x: auto; } table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+select { font: inherit; padding: 6px 8px; max-width: 100%; }
+.ok { color: var(--ok); } .warn { color: var(--warn); font-weight: 600; } ul { margin: 0; padding-left: 18px; }
+</style>
+</head>
+<body>
+<h1>Клуб поштових голубів</h1>
+<p>Результати перегонів і перевірка годинників у голубʼятнях. Сторінка оновлюється сама.</p>
+<p id="state" role="status">Завантаження…</p>
+
+<h2>Хто найшвидший</h2>
+<label for="race">Перегони: </label><select id="race"></select>
+<p id="summary"></p>
+<div class="wrap"><table><thead><tr><th class="n">Місце</th><th>Кільце</th><th class="n">Швидкість, м/хв</th></tr></thead><tbody id="results"></tbody></table></div>
+
+<h2>Чия голубʼятня мухлює з часом</h2>
+<p>Позначка не є доказом шахрайства. Вона показує, де судді варто перевірити годинник.</p>
+<div class="wrap"><table><thead><tr><th>Таймер</th><th>Що помічено</th><th class="n">Заходів із невідомим часом</th></tr></thead><tbody id="audit"></tbody></table></div>
+
+<h2>Звідки дані</h2>
+<p>Перегони з назвою на <b>SIM-</b> створив симулятор: справжніх таймерів у клубу ще немає. Нові перегони зʼявляються приблизно раз на хвилину. Для програмістів: <a href="/docs">опис API</a>.</p>
+
+<script>
+const FLAGS = {
+  unchecked_segment_with_arrivals: "Після вимкнення світла годинник ніхто не звірив, але птахів він записував",
+  nonzero_check_without_power_on: "Годинник показував неправильний час, хоча про вимкнення світла не повідомляли",
+  checks_disagree: "Дві звірки дали різну похибку: між ними годинник, імовірно, скинули ще раз",
+  conflicting_duplicate: "Одну й ту саму подію надіслали двічі з різним вмістом (зараховано першу)",
+  power_on_near_release: "Світло вимкнули менш ніж за 30 хвилин до або після випуску птахів",
+};
+const $ = id => document.getElementById(id);
+const get = async p => { const r = await fetch(p); if (!r.ok) throw new Error(r.status); return r.json(); };
+const cell = (tr, text, cls) => { const td = tr.insertCell(); td.textContent = text; if (cls) td.className = cls; return td; };
+let chosen = null;
+$("race").onchange = e => { chosen = e.target.value; refresh(); };
+
+async function refresh() {
+  try {
+    const races = (await get("/races")).sort((a, b) => b.release_at.localeCompare(a.release_at));
+    const pick = races.some(r => r.race_id === chosen) ? chosen : races[0]?.race_id;
+    const opts = races.map(r => {
+      const d = new Date(r.release_at).toLocaleDateString("uk-UA", { timeZone: "UTC" });
+      const o = new Option(`${r.race_id} (${d})`, r.race_id); o.selected = r.race_id === pick; return o;
+    });
+    if (document.activeElement !== $("race")) $("race").replaceChildren(...opts);
+    const body = document.createElement("tbody"); body.id = "results";
+    if (pick) {
+      const res = await get(`/races/${encodeURIComponent(pick)}/results`);
+      res.forEach((x, i) => { const tr = body.insertRow(); cell(tr, i + 1, "n"); cell(tr, x.ring); cell(tr, x.speed_m_per_min.toFixed(2), "n"); });
+      const n = races.find(r => r.race_id === pick).entries;
+      $("summary").textContent = `Записано птахів: ${n}. З результатом: ${res.length}.` +
+        (res.length < n ? " Решта не долетіла, або їхній час неможливо встановити чесно, тому ми його не вгадуємо." : "");
+    } else $("summary").textContent = "Перегонів ще немає.";
+    $("results").replaceWith(body);
+    const audit = document.createElement("tbody"); audit.id = "audit";
+    for (const a of await get("/clock-audit")) {
+      const tr = audit.insertRow(); cell(tr, a.timer_id);
+      const td = cell(tr, a.flags.length ? "" : "Зауважень немає", a.flags.length ? "warn" : "ok");
+      if (a.flags.length) { const ul = document.createElement("ul"); for (const f of a.flags) { const li = document.createElement("li"); li.textContent = FLAGS[f] || f; ul.append(li); } td.append(ul); }
+      cell(tr, a.arrivals_unknown_time, "n");
+    }
+    $("audit").replaceWith(audit);
+    $("state").textContent = `Перегонів: ${races.length}. Оновлено о ${new Date().toLocaleTimeString("uk-UA")}.`;
+  } catch (e) { $("state").textContent = "Застосунок не відповідає. Спробуємо ще раз за 10 секунд."; }
+}
+refresh(); setInterval(refresh, 10000);
+</script>
+</body>
+</html>

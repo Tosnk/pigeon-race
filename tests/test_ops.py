@@ -1,4 +1,5 @@
 """Static checks of the run setup. The live checks are scripts/check.sh and scripts/persistence.sh."""
+import os
 import pathlib
 import re
 
@@ -41,3 +42,16 @@ def test_ing6_named_volume_for_db():
     y = compose()
     assert re.search(r"pgdata:/var/lib/postgresql/data", y)
     assert re.search(r"^volumes:\s*\n\s+pgdata:", y, re.M)
+
+
+def test_ops5_start_files_for_every_desktop():
+    for name in ("start.sh", "start.command"):
+        assert os.access(ROOT / name, os.X_OK), name
+    assert "docker info" in (ROOT / "start.sh").read_text() and "docker info" in (ROOT / "start.bat").read_text()
+
+
+def test_ops6_verify_is_isolated_and_complete():
+    sh = (ROOT / "scripts" / "verify.sh").read_text()
+    assert "COMPOSE_PROJECT_NAME" in sh and "APP_PORT=0" in sh
+    for step in ("pytest", "check.sh", "foreign_scenarios.py", "persistence.sh", "VERIFY OK"):
+        assert step in sh, step

@@ -1,15 +1,31 @@
 """HTTP API (spec section 1). Results are computed from the whole event log on every read."""
 import json
 import os
+import pathlib
 from contextlib import asynccontextmanager
 from decimal import Decimal
 
 from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse, Response
+from fastapi.responses import FileResponse, JSONResponse, Response
 from pydantic import ValidationError
 
 from app import core, db
 from app.models import parse_event
+
+
+PAGE = pathlib.Path(__file__).parent / "static" / "index.html"
+EXAMPLES = {  # shown in /docs so an event can be tried from the browser
+    "race": {"type": "race", "race_id": "DEMO-1", "release_at": "2026-06-01T07:00:00Z",
+             "entries": [{"ring": "DEMO-A", "loft_id": "DEMO-L1"}], "distances_m": {"DEMO-L1": 60000}},
+    "arrival": {"type": "arrival", "timer_id": "DEMO-L1", "seq": 1, "race_id": "DEMO-1", "ring": "DEMO-A",
+                "clock": "2026-06-01T08:00:00Z"},
+    "power_on": {"type": "power_on", "timer_id": "DEMO-L1", "seq": 2, "clock": "2000-01-01T00:00:00Z"},
+    "clock_check": {"type": "clock_check", "timer_id": "DEMO-L1", "seq": 3, "clock": "2000-01-01T01:00:00Z",
+                    "true_time": "2026-06-01T10:00:00Z"},
+    "ring_replaced": {"type": "ring_replaced", "old_ring": "DEMO-A", "new_ring": "DEMO-B"},
+}
+EVENT_BODY = {"requestBody": {"required": True, "content": {"application/json": {
+    "schema": {"type": "object"}, "examples": {k: {"value": v} for k, v in EXAMPLES.items()}}}}}
 
 
 def create_app(database_url: str | None = None) -> FastAPI:
@@ -23,7 +39,11 @@ def create_app(database_url: str | None = None) -> FastAPI:
 
     app = FastAPI(title="Pigeon race season", lifespan=lifespan)
 
-    @app.post("/events")
+    @app.get("/", include_in_schema=False)
+    def page():
+        return FileResponse(PAGE)
+
+    @app.post("/events", openapi_extra=EVENT_BODY)
     async def post_event(request: Request):
         body = await request.body()
         try:

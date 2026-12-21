@@ -144,3 +144,22 @@ def test_ing7_unstorable_text_is_422_not_500(client):
         assert r.status_code == 422, body[:60]
     ok = '{"type":"ring_replaced","old_ring":"\\ud83d\\udd4a","new_ring":"b"}'  # a valid pair (dove) is fine
     assert client.post("/events", content=ok, headers={"content-type": "application/json"}).status_code == 200
+
+
+def test_api7_page_is_self_contained_and_explains_every_flag(client):
+    r = client.get("/")
+    assert r.status_code == 200 and r.headers["content-type"].startswith("text/html")
+    assert "http://" not in r.text and "https://" not in r.text  # works offline
+    assert "innerHTML" not in r.text  # ids come from outside: text only
+    from app import core
+    import inspect
+    import re
+    for code in re.findall(r'"code": "(\w+)"', inspect.getsource(core.clock_audit)):
+        assert code + ":" in r.text, code
+
+
+def test_api7_docs_examples_are_valid_events(client):
+    from app.main import EXAMPLES
+    for ev in EXAMPLES.values():
+        assert post(client, ev).status_code == 200
+    assert client.get("/races/DEMO-1/results").json() == [{"ring": "DEMO-A", "speed_m_per_min": 1000.0}]
