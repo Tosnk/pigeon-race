@@ -163,3 +163,20 @@ def test_api7_docs_examples_are_valid_events(client):
     for ev in EXAMPLES.values():
         assert post(client, ev).status_code == 200
     assert client.get("/races/DEMO-1/results").json() == [{"ring": "DEMO-A", "speed_m_per_min": 1000.0}]
+
+
+def test_ing7_extreme_values_are_422(client):
+    ok = {"L1": 1000, "L2": 1000}
+    bad = [race(race_id="x" * 501), race(distances=dict(ok, L1=-1)), race(distances=dict(ok, L1=10 ** 10)),
+           arr("t" * 6000, 1, "A", t("07:30"))]
+    for e in bad:
+        assert post(client, e).status_code == 422
+    body = json.dumps(race()).replace("30000", "1e-999999999")
+    assert client.post("/events", content=body).status_code == 422
+
+
+def test_api3_ids_with_a_slash_are_reachable(client):
+    for e in [race("2026/01"), arr("L1", 1, "A", t("07:30"), "2026/01"), pon("T/1", 1)]:
+        assert post(client, e).status_code == 200
+    assert client.get("/races/2026%2F01/results").json() == [{"ring": "A", "speed_m_per_min": 1000.0}]
+    assert client.get("/timers/T%2F1/clock-audit").json()["timer_id"] == "T/1"

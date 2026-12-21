@@ -83,3 +83,11 @@ def test_sim5_every_simulator_id_is_namespaced(mode):
         for en in e.get("entries", []):
             ids |= {en["ring"], en["loft_id"]}
     assert ids and all(i.startswith("SIM-") for i in ids)
+
+
+def test_sim4_resumes_from_the_last_race_already_in_the_app():
+    assert sim.first_live_index([]) == 0
+    assert sim.first_live_index(["SIM-2026-R01", "MY-1"]) == 0
+    # the last known race may be half-sent, so it is sent again (duplicates are harmless)
+    assert sim.first_live_index(["SIM-2026-L001", "SIM-2026-L003", "SIM-2026-L002"]) == 2
+    assert sim.first_live_index([sim.live_race_id(i) for i in range(1500)]) == 1499

@@ -1,0 +1,50 @@
+{
+ "name": "foreign_timer_is_not_home",
+ "source": "hand-written by the lead after red team",
+ "category": "hand",
+ "trap": "Timer L9 is outside this race and timer L2 is silent; inference must not turn L9 into B's home loft.",
+ "race_id": "R1",
+ "events": [
+  {
+   "type": "race",
+   "race_id": "R1",
+   "release_at": "2026-06-01T07:00:00Z",
+   "entries": [
+    {
+     "ring": "A",
+     "loft_id": "L1"
+    },
+    {
+     "ring": "B",
+     "loft_id": "L2"
+    }
+   ],
+   "distances_m": {
+    "L1": 30000,
+    "L2": 40000
+   }
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L1",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "A",
+   "clock": "2026-06-01T07:30:00Z"
+  },
+  {
+   "type": "arrival",
+   "timer_id": "L9",
+   "seq": 1,
+   "race_id": "R1",
+   "ring": "B",
+   "clock": "2026-06-01T07:20:00Z"
+  }
+ ],
+ "expected": [
+  {
+   "ring": "A",
+   "speed_m_per_min": 1000.0
+  }
+ ]
+}

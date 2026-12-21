@@ -126,6 +126,22 @@ def test_map2_large_inference_is_fast():
     assert len(out) == n and all(s == "1000.00" for _, s in out)
 
 
+def test_map2_evidence_from_other_races_breaks_a_tie():
+    r2 = race("R2", release_at="2026-06-08T07:00:00Z")
+    day2 = lambda hm: t(hm, "2026-06-08")  # noqa: E731
+    # R2 alone is a tie: T-1 and T-2 both saw only A. R1 shows which timer stands where.
+    r1 = [race(), arr("T-1", 1, "A", t("07:30")), arr("T-2", 1, "B", t("07:40"))]
+    ev = [r2, arr("T-2", 5, "A", day2("07:20"), "R2"), arr("T-1", 5, "A", day2("07:30"), "R2")]
+    assert res(ev, "R2") == []
+    assert res(r1 + ev, "R2") == [("A", "1000.00")]
+
+
+def test_map4_foreign_timer_is_never_home_when_ids_match():
+    # B is lost; a timer outside this race saw it. Timer L2 has not sent anything yet.
+    ev = [race(), arr("L1", 1, "A", t("07:30")), arr("L9", 1, "B", t("07:20"))]
+    assert res(ev) == [("A", "1000.00")]
+
+
 def test_map3_neighbour_visit_not_counted():
     ev = [race(), arr("L1", 1, "B", t("07:20")), arr("L2", 1, "B", t("07:50"))]
     assert res(ev) == [("B", "800.00")]
@@ -150,6 +166,11 @@ def test_rng2_component_with_two_entries_is_ambiguous():
     ev = [race(entries=[{"ring": "A", "loft_id": "L1"}, {"ring": "B", "loft_id": "L1"}]), rep("A", "X"), rep("B", "X"),
           arr("L1", 1, "X", t("07:30"))]
     assert res(ev) == []
+
+
+def test_rng2_ring_literally_in_entries_wins():
+    ev = [race(), rep("A", "B"), arr("L1", 1, "A", t("07:30")), arr("L2", 1, "B", t("07:40"))]
+    assert res(ev) == [("A", "1000.00"), ("B", "1000.00")]
 
 
 def test_rng3_unknown_ring_ignored():
@@ -198,6 +219,11 @@ def test_arr4_half_up_rounding_and_exact_division():
     assert res(ev) == [("A", "1428.71")]
 
 
+def test_arr4_huge_values_do_not_break_rounding():
+    ev = [race(entries=[{"ring": "A", "loft_id": "L1"}], distances={"L1": 10 ** 30}), arr("L1", 1, "A", t("08:00"))]
+    assert [r for r, _ in res(ev)] == ["A"]
+
+
 def test_arr5_sort_by_exact_speed_then_ring():
     # Z: 1000.004..., A: 1000.001... -> both show 1000.00, Z first by exact speed
     ev = [race(entries=[{"ring": "Z", "loft_id": "L1"}, {"ring": "A", "loft_id": "L2"}, {"ring": "M", "loft_id": "L3"}],
@@ -244,3 +270,9 @@ def test_ing4_arrival_before_race_counts_once_race_arrives():
     ev = [arr("L1", 1, "A", t("07:30"))]
     assert core.compute_results(ev, "R1") is None
     assert res(ev + [race()]) == [("A", "1000.00")]
+
+
+def test_ing5_lenient_iso_forms():
+    want = parse_ts("2026-06-01T07:30:00Z")
+    for v in ("2026-06-01T07:30Z", "2026-06-01T09:30:00+0200", "2026-06-01T07:30:00", "2026-06-01 07:30:00Z"):
+        assert parse_ts(v) == want, v
